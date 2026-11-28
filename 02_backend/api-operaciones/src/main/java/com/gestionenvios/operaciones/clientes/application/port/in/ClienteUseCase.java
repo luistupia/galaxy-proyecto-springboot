@@ -18,4 +18,6 @@ public interface ClienteUseCase {
             int numeroPagina,
             int tamanioPagina
     );
+
+    Cliente buscarClientePorId(UUID clienteId);
 }

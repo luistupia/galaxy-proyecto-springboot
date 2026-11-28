@@ -1,0 +1,223 @@
+package com.gestionenvios.operaciones.envios.infrastructure.rest;
+
+import com.gestionenvios.operaciones.envios.application.model.EnvioDetalle;
+import com.gestionenvios.operaciones.envios.application.port.in.EnvioUseCase;
+import com.gestionenvios.operaciones.envios.domain.model.Envio;
+import com.gestionenvios.operaciones.envios.domain.model.Paquete;
+import com.gestionenvios.operaciones.envios.infrastructure.rest.dto.ActualizarDestinatarioRequest;
+import com.gestionenvios.operaciones.envios.infrastructure.rest.dto.EnvioResponse;
+import com.gestionenvios.operaciones.envios.infrastructure.rest.dto.PaqueteResponse;
+import com.gestionenvios.operaciones.envios.infrastructure.rest.dto.RegistrarEnvioRequest;
+import com.gestionenvios.operaciones.envios.infrastructure.rest.dto.RegistrarPaqueteRequest;
+import com.gestionenvios.operaciones.envios.infrastructure.rest.mapper.EnvioRestMapper;
+import com.gestionenvios.operaciones.shared.rest.BaseResult;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.NotEmpty;
+import jakarta.validation.constraints.NotNull;
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ProblemDetail;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+@Tag(name = "Envíos", description = "Registro y consulta de envíos")
+@RestController
+@RequestMapping("/envios")
+@RequiredArgsConstructor
+public class EnvioController {
+
+    private final EnvioUseCase envioUseCase;
+    private final EnvioRestMapper envioRestMapper;
+
+    @Operation(summary = "Registrar envío", description = "Registra un envío")
+    @ApiResponses({
+            @ApiResponse(
+                responseCode = "201", 
+                description = "Envío registrado"
+            ),
+            @ApiResponse(
+                responseCode = "400", 
+                description = "Datos de registro inválidos", 
+                content = @Content(mediaType = "application/problem+json", 
+                schema = @Schema(implementation = ProblemDetail.class))
+            )
+    })
+    @PostMapping
+    public ResponseEntity<BaseResult<EnvioResponse>> registrarEnvio(
+            @Valid @RequestBody RegistrarEnvioRequest request) {
+
+        Envio envio = envioRestMapper.toDomain(request);
+
+        List<Paquete> paquetes = envioRestMapper
+                .toDomainPaquetes(request.paquetes());
+
+        EnvioDetalle registrado = envioUseCase.registrarEnvio(
+                envio,
+                paquetes);
+
+        EnvioResponse response = envioRestMapper.toResponse(registrado);
+
+        return ResponseEntity.status(HttpStatus.CREATED).body(
+                new BaseResult<>(
+                        HttpStatus.CREATED.value(),
+                        "Envío registrado correctamente",
+                        response));
+    }
+
+    @Operation(
+        summary = "Agregar paquete",
+        description = "Agrega un paquete a un envío."
+    )
+    @ApiResponses({
+            @ApiResponse(                    
+                    responseCode = "201",
+                    description = "Paquete registrado"
+            ),
+            @ApiResponse(
+                    responseCode = "400",
+                    description = "Datos inválidos",
+                    content = @Content(
+                            mediaType = "application/problem+json",
+                            schema = @Schema(implementation = ProblemDetail.class)
+                    )
+            ),
+            @ApiResponse(
+                    responseCode = "404",
+                    description = "Envío no encontrado",
+                    content = @Content(
+                            mediaType = "application/problem+json",
+                            schema = @Schema(implementation = ProblemDetail.class)
+                    )
+            ),
+            @ApiResponse(
+                    responseCode = "409",
+                    description = "El envío ya no admite paquetes",
+                    content = @Content(
+                            mediaType = "application/problem+json",
+                            schema = @Schema(implementation = ProblemDetail.class)
+                    )
+            )
+    })
+    @PostMapping("/codigo/{codigoSeguimiento}/paquetes")
+    public ResponseEntity<BaseResult<List<PaqueteResponse>>> agregarPaquetes(
+            @PathVariable("codigoSeguimiento") String codigoSeguimiento,
+            @RequestBody @NotEmpty
+            List<@NotNull @Valid RegistrarPaqueteRequest> request) {
+
+        var paquetes = envioRestMapper.toDomainPaquetes(request);
+
+        var registrados = envioUseCase.agregarPaquetes(
+                codigoSeguimiento,
+                paquetes
+        );
+
+        var response = registrados.stream()
+                .map(envioRestMapper::toResponse)
+                .toList();
+
+        return ResponseEntity.status(HttpStatus.CREATED).body(
+                new BaseResult<>(
+                        201,
+                        "Paquetes registrados correctamente",
+                        response
+                )
+        );
+    }
+
+    @Operation(
+        summary = "Consultar envío", 
+        description = "Busca por código de seguimiento")
+    @ApiResponses({
+            @ApiResponse(
+                responseCode = "200", 
+                description = "Envío encontrado"),
+            @ApiResponse(
+                responseCode = "400", 
+                description = "Parámetros inválidos", 
+                content = @Content(mediaType = "application/problem+json", 
+                schema = @Schema(implementation = ProblemDetail.class))),
+            @ApiResponse(
+                responseCode = "404", 
+                description = "Envío no encontrado", 
+                content = @Content(
+                    mediaType = "application/problem+json", 
+                    schema = @Schema(implementation = ProblemDetail.class))
+                )
+    })
+    @GetMapping("/{codigoSeguimiento}")
+    public ResponseEntity<BaseResult<EnvioResponse>> buscarEnvioPorCodigoSeguimiento(
+            @Parameter(description = "Código de seguimiento", example = "1000000001") 
+            @PathVariable String codigoSeguimiento,
+
+            @Parameter(description = "Indica si se incluyen los paquetes", example = "true") 
+            @RequestParam(defaultValue = "false") boolean incluirPaquetes) {
+
+        EnvioDetalle detalle = envioUseCase.buscarEnvioPorCodigoSeguimiento(
+                codigoSeguimiento,
+                incluirPaquetes);
+
+        return ResponseEntity.ok(
+                new BaseResult<>(
+                        HttpStatus.OK.value(),
+                        "Envío encontrado",
+                        envioRestMapper.toResponse(detalle)));
+    }
+
+
+    @Operation(
+        summary = "Actualizar destinatario", 
+        description = "Actualiza los datos de entrega.")
+    @ApiResponses({
+            @ApiResponse(
+                responseCode = "200", 
+                description = "Destinatario actualizado correctamente"
+            ),
+            @ApiResponse(
+                responseCode = "400", 
+                description = "Datos inválidos", 
+                content = @Content(mediaType = "application/problem+json", 
+                schema = @Schema(implementation = ProblemDetail.class))),
+            @ApiResponse(
+                responseCode = "404", 
+                description = "Envío no encontrado", 
+                content = @Content(
+                    mediaType = "application/problem+json", 
+                    schema = @Schema(implementation = ProblemDetail.class))
+                ),
+            @ApiResponse(
+                responseCode = "409", 
+                description = "El envío ya no está en estado INGRESADO", 
+                content = @Content(
+                    mediaType = "application/problem+json", 
+                    schema = @Schema(implementation = ProblemDetail.class))
+                )
+    })
+    @PutMapping("/{codigoSeguimiento}/destinatario")
+    public ResponseEntity<BaseResult<EnvioResponse>> actualizarDestinatario(
+            @Parameter(description = "Código de seguimiento del envío", example = "1000000001")
+            @PathVariable String codigoSeguimiento,
+            @Valid @RequestBody ActualizarDestinatarioRequest request) {
+
+        EnvioDetalle actualizado = envioUseCase.actualizarDestinatario(
+                codigoSeguimiento,
+                envioRestMapper.toDomain(request)
+        );
+
+        return ResponseEntity.ok(
+                new BaseResult<>(
+                        HttpStatus.OK.value(),
+                        "Destinatario actualizado correctamente",
+                        envioRestMapper.toResponse(actualizado)
+                )
+        );
+    }
+}

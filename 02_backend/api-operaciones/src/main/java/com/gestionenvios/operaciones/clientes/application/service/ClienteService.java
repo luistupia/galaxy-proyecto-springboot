@@ -85,4 +85,12 @@ public class ClienteService implements ClienteUseCase {
                 tamanioPagina
         );
     }
+
+    @Override
+    public Cliente buscarClientePorId(UUID clienteId) {
+
+        return clienteRepositoryPort.buscarClientePorId(clienteId)
+                .orElseThrow(
+                        () -> ClienteNoEncontradoException.porId(clienteId));
+    }
 }

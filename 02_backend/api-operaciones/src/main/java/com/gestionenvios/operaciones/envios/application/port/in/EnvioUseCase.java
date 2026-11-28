@@ -1,0 +1,26 @@
+package com.gestionenvios.operaciones.envios.application.port.in;
+
+import com.gestionenvios.operaciones.envios.application.model.EnvioDetalle;
+import com.gestionenvios.operaciones.envios.domain.model.Envio;
+import com.gestionenvios.operaciones.envios.domain.model.Paquete;
+
+import java.util.List;
+
+public interface EnvioUseCase {
+
+    EnvioDetalle registrarEnvio(
+            Envio envio,
+            List<Paquete> paquetes);
+
+    EnvioDetalle buscarEnvioPorCodigoSeguimiento(
+            String codigoSeguimiento,
+            boolean incluirPaquetes);
+
+    List<Paquete> agregarPaquetes(
+            String codigoSeguimiento,
+            List<Paquete> paquetes);
+
+    EnvioDetalle actualizarDestinatario(
+            String codigoSeguimiento,
+            Envio datosDestinatario);
+}

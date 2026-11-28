@@ -1,0 +1,76 @@
+package com.gestionenvios.operaciones.envios.domain.model;
+
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+
+import java.time.OffsetDateTime;
+import java.util.UUID;
+
+@Getter
+@AllArgsConstructor
+public class Envio {
+
+    private UUID id;
+    private String codigoSeguimiento;
+    private UUID clienteId;
+    private String nombreRemitente;
+    private String contenido;
+    private String nombreDestinatario;
+    private String telefonoDestinatario;
+    private String direccionEntrega;
+    private String referenciaEntrega;
+    private String ciudadEntrega;
+    private EstadoEnvio estado;
+    private UUID registradoPor;
+    private OffsetDateTime fechaRegistro;
+
+    public static Envio registrar(
+            UUID clienteId,
+            String nombreRemitente,
+            String contenido,
+            String nombreDestinatario,
+            String telefonoDestinatario,
+            String direccionEntrega,
+            String referenciaEntrega,
+            String ciudadEntrega,
+            UUID registradoPor) {
+
+        return new Envio(
+                null,
+                null,
+                clienteId,
+                nombreRemitente,
+                contenido,
+                nombreDestinatario,
+                telefonoDestinatario,
+                direccionEntrega,
+                referenciaEntrega,
+                ciudadEntrega,
+                EstadoEnvio.INGRESADO,
+                registradoPor,
+                OffsetDateTime.now());
+    }
+    
+    public Envio conDatos(
+            String nombreDestinatario,
+            String telefonoDestinatario,
+            String direccionEntrega,
+            String ciudadEntrega,
+            String referenciaEntrega) {
+
+        return new Envio(
+                this.id,
+                this.codigoSeguimiento,
+                this.clienteId,
+                this.nombreRemitente,
+                this.contenido,
+                nombreDestinatario,
+                telefonoDestinatario,
+                direccionEntrega,
+                ciudadEntrega,
+                referenciaEntrega,
+                this.estado,
+                this.registradoPor,
+                this.fechaRegistro);
+    }
+}

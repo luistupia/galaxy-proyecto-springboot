@@ -1,4 +1,4 @@
-package com.gestionenvios.operaciones.empleados.infrastructure.persistence;
+package com.gestionenvios.operaciones.empleados.infrastructure.persistence.adapter;
 
 import com.gestionenvios.operaciones.empleados.application.port.out.EmpleadoRepositoryPort;
 import com.gestionenvios.operaciones.empleados.domain.model.Empleado;

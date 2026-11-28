@@ -1,4 +1,4 @@
-package com.gestionenvios.operaciones.clientes.infrastructure.persistence;
+package com.gestionenvios.operaciones.clientes.infrastructure.persistence.adapter;
 
 import com.gestionenvios.operaciones.clientes.domain.model.Cliente;
 import com.gestionenvios.operaciones.clientes.application.port.out.ClienteRepositoryPort;
