@@ -1,0 +1,2822 @@
+{
+  "schemaVersion": 1,
+  "ok": false,
+  "command": "finalize",
+  "status": "fail",
+  "type": "workflow",
+  "quality": "standard",
+  "startedAt": "2026-11-25T17:49:36.055Z",
+  "specification": {
+    "path": "D:\\Cursos\\SpringBoot_Galaxy_112026\\PROYECTO_FINAL\\01_database\\.archify\\workflow-gestion-envios-20261125-124314\\candidate.json",
+    "sha256": "7eda7d792c8b7ceab0e4c5b44f80f66c9f21ecc5a2c5fff7eb7705ccdb640d69",
+    "bytes": 7517
+  },
+  "artifact": {
+    "path": "D:\\Cursos\\SpringBoot_Galaxy_112026\\PROYECTO_FINAL\\01_database\\.archify\\workflow-gestion-envios-20261125-124314\\gestion-envios.html",
+    "sha256": "0d763cae6cfcbb5d0ed99861bf6da3b07cf189f583e701fa9ec4f389b82caae8",
+    "bytes": 973650
+  },
+  "stages": {
+    "validate": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": null,
+      "execution": "embedded-in-deliver",
+      "command": [
+        "C:\\Users\\Home\\AppData\\Local\\Author Software\\nvm\\installs\\v24.22.2\\node.exe",
+        "C:\\Users\\Home\\.agents\\skills\\archify\\bin\\archify.mjs",
+        "deliver",
+        "workflow",
+        "D:\\Cursos\\SpringBoot_Galaxy_112026\\PROYECTO_FINAL\\01_database\\.archify\\workflow-gestion-envios-20261125-124314\\candidate.json",
+        "D:\\Cursos\\SpringBoot_Galaxy_112026\\PROYECTO_FINAL\\01_database\\.archify\\workflow-gestion-envios-20261125-124314\\gestion-envios.html",
+        "--quality",
+        "standard",
+        "--json"
+      ],
+      "receipt": {
+        "schemaVersion": 1,
+        "ok": true,
+        "command": "validate",
+        "specification": {
+          "sha256": "7eda7d792c8b7ceab0e4c5b44f80f66c9f21ecc5a2c5fff7eb7705ccdb640d69",
+          "bytes": 7517
+        },
+        "validation": {
+          "checksPassed": 9,
+          "checkCount": 9,
+          "compositionProfile": "standard",
+          "compositionStatus": "pass",
+          "errors": 0,
+          "warnings": 10,
+          "compositionIssues": [
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "from": "confirmar",
+                "to": "en_ruta",
+                "label": "confirma salida",
+                "collectionIndex": 3,
+                "artifactIndex": 4
+              },
+              "otherRelationship": {
+                "from": "decision_entrega",
+                "to": "registrar_motivo",
+                "label": "No",
+                "collectionIndex": 8,
+                "artifactIndex": 9
+              },
+              "point": [
+                1218,
+                1754
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "from": "confirmar",
+                "to": "en_ruta",
+                "label": "confirma salida",
+                "collectionIndex": 3,
+                "artifactIndex": 4
+              },
+              "otherRelationship": {
+                "from": "decision_todos",
+                "to": "entregar",
+                "label": "No: siguiente envío",
+                "collectionIndex": 17,
+                "artifactIndex": 18
+              },
+              "point": [
+                1218,
+                1202
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "from": "confirmar",
+                "to": "en_ruta",
+                "label": "confirma salida",
+                "collectionIndex": 3,
+                "artifactIndex": 4
+              },
+              "otherRelationship": {
+                "from": "registrar_motivo",
+                "to": "no_entregado",
+                "label": "motivo",
+                "collectionIndex": 27,
+                "artifactIndex": 28
+              },
+              "point": [
+                922,
+                1830
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "from": "confirmar",
+                "to": "en_ruta",
+                "label": "confirma salida",
+                "collectionIndex": 3,
+                "artifactIndex": 4
+              },
+              "otherRelationship": {
+                "from": "registrar_receptor",
+                "to": "entregado",
+                "label": "quién recibió",
+                "collectionIndex": 29,
+                "artifactIndex": 30
+              },
+              "point": [
+                922,
+                1834
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "from": "decision_hay_no",
+                "to": "crear_manifiesto",
+                "label": "Sí: nuevo intento (conserva historial)",
+                "collectionIndex": 10,
+                "artifactIndex": 11
+              },
+              "otherRelationship": {
+                "from": "decision_todos",
+                "to": "entregar",
+                "label": "No: siguiente envío",
+                "collectionIndex": 17,
+                "artifactIndex": 18
+              },
+              "point": [
+                1226,
+                1202
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "from": "en_ruta",
+                "to": "entregar",
+                "label": "por envío",
+                "collectionIndex": 19,
+                "artifactIndex": 20
+              },
+              "otherRelationship": {
+                "from": "registrar_motivo",
+                "to": "no_entregado",
+                "label": "motivo",
+                "collectionIndex": 27,
+                "artifactIndex": 28
+              },
+              "point": [
+                997,
+                1164
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "from": "en_ruta",
+                "to": "entregar",
+                "label": "por envío",
+                "collectionIndex": 19,
+                "artifactIndex": 20
+              },
+              "otherRelationship": {
+                "from": "registrar_receptor",
+                "to": "entregado",
+                "label": "quién recibió",
+                "collectionIndex": 29,
+                "artifactIndex": 30
+              },
+              "point": [
+                997,
+                1042
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "from": "preparado",
+                "to": "consultar",
+                "label": "",
+                "collectionIndex": 24,
+                "artifactIndex": 25
+              },
+              "otherRelationship": {
+                "from": "registrar_motivo",
+                "to": "no_entregado",
+                "label": "motivo",
+                "collectionIndex": 27,
+                "artifactIndex": 28
+              },
+              "point": [
+                922,
+                1164
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "from": "preparado",
+                "to": "consultar",
+                "label": "",
+                "collectionIndex": 24,
+                "artifactIndex": 25
+              },
+              "otherRelationship": {
+                "from": "registrar_receptor",
+                "to": "entregado",
+                "label": "quién recibió",
+                "collectionIndex": 29,
+                "artifactIndex": 30
+              },
+              "point": [
+                922,
+                1042
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/desktop-readability",
+              "nodeId": "registrar_paquetes",
+              "owner": {
+                "kind": "node",
+                "id": "registrar_paquetes"
+              },
+              "viewportWidth": 1440,
+              "viewportHeight": 900,
+              "availableDiagramWidth": 930,
+              "budgetBasis": "legacy-930",
+              "readerContract": "declared-wide-v1",
+              "requestedTargetPx": null,
+              "requestedTargetMet": null,
+              "budgetLimit": "legacy",
+              "viewBoxWidth": 1402,
+              "scale": 0.6633380884450785,
+              "text": "Descripción y peso de cada uno",
+              "detail": "context",
+              "sourceFontPx": 6.2,
+              "projectedFontPx": 4.112696148359487,
+              "minimumProjectedFontPx": 6
+            }
+          ]
+        }
+      }
+    },
+    "deliver": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": 3579,
+      "command": [
+        "C:\\Users\\Home\\AppData\\Local\\Author Software\\nvm\\installs\\v24.22.2\\node.exe",
+        "C:\\Users\\Home\\.agents\\skills\\archify\\bin\\archify.mjs",
+        "deliver",
+        "workflow",
+        "D:\\Cursos\\SpringBoot_Galaxy_112026\\PROYECTO_FINAL\\01_database\\.archify\\workflow-gestion-envios-20261125-124314\\candidate.json",
+        "D:\\Cursos\\SpringBoot_Galaxy_112026\\PROYECTO_FINAL\\01_database\\.archify\\workflow-gestion-envios-20261125-124314\\gestion-envios.html",
+        "--quality",
+        "standard",
+        "--json"
+      ],
+      "receipt": {
+        "schemaVersion": 1,
+        "receiptId": "f8732600-664e-4b14-9250-2afd9823e13a",
+        "ok": true,
+        "command": "deliver",
+        "type": "workflow",
+        "input": "D:\\Cursos\\SpringBoot_Galaxy_112026\\PROYECTO_FINAL\\01_database\\.archify\\workflow-gestion-envios-20261125-124314\\candidate.json",
+        "output": "D:\\Cursos\\SpringBoot_Galaxy_112026\\PROYECTO_FINAL\\01_database\\.archify\\workflow-gestion-envios-20261125-124314\\gestion-envios.html",
+        "specification": {
+          "sha256": "7eda7d792c8b7ceab0e4c5b44f80f66c9f21ecc5a2c5fff7eb7705ccdb640d69",
+          "bytes": 7517
+        },
+        "artifact": {
+          "sha256": "0d763cae6cfcbb5d0ed99861bf6da3b07cf189f583e701fa9ec4f389b82caae8",
+          "bytes": 973650
+        },
+        "validation": {
+          "checksPassed": 9,
+          "checkCount": 9,
+          "compositionProfile": "standard",
+          "compositionStatus": "pass",
+          "errors": 0,
+          "warnings": 10,
+          "compositionIssues": [
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "from": "confirmar",
+                "to": "en_ruta",
+                "label": "confirma salida",
+                "collectionIndex": 3,
+                "artifactIndex": 4
+              },
+              "otherRelationship": {
+                "from": "decision_entrega",
+                "to": "registrar_motivo",
+                "label": "No",
+                "collectionIndex": 8,
+                "artifactIndex": 9
+              },
+              "point": [
+                1218,
+                1754
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "from": "confirmar",
+                "to": "en_ruta",
+                "label": "confirma salida",
+                "collectionIndex": 3,
+                "artifactIndex": 4
+              },
+              "otherRelationship": {
+                "from": "decision_todos",
+                "to": "entregar",
+                "label": "No: siguiente envío",
+                "collectionIndex": 17,
+                "artifactIndex": 18
+              },
+              "point": [
+                1218,
+                1202
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "from": "confirmar",
+                "to": "en_ruta",
+                "label": "confirma salida",
+                "collectionIndex": 3,
+                "artifactIndex": 4
+              },
+              "otherRelationship": {
+                "from": "registrar_motivo",
+                "to": "no_entregado",
+                "label": "motivo",
+                "collectionIndex": 27,
+                "artifactIndex": 28
+              },
+              "point": [
+                922,
+                1830
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "from": "confirmar",
+                "to": "en_ruta",
+                "label": "confirma salida",
+                "collectionIndex": 3,
+                "artifactIndex": 4
+              },
+              "otherRelationship": {
+                "from": "registrar_receptor",
+                "to": "entregado",
+                "label": "quién recibió",
+                "collectionIndex": 29,
+                "artifactIndex": 30
+              },
+              "point": [
+                922,
+                1834
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "from": "decision_hay_no",
+                "to": "crear_manifiesto",
+                "label": "Sí: nuevo intento (conserva historial)",
+                "collectionIndex": 10,
+                "artifactIndex": 11
+              },
+              "otherRelationship": {
+                "from": "decision_todos",
+                "to": "entregar",
+                "label": "No: siguiente envío",
+                "collectionIndex": 17,
+                "artifactIndex": 18
+              },
+              "point": [
+                1226,
+                1202
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "from": "en_ruta",
+                "to": "entregar",
+                "label": "por envío",
+                "collectionIndex": 19,
+                "artifactIndex": 20
+              },
+              "otherRelationship": {
+                "from": "registrar_motivo",
+                "to": "no_entregado",
+                "label": "motivo",
+                "collectionIndex": 27,
+                "artifactIndex": 28
+              },
+              "point": [
+                997,
+                1164
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "from": "en_ruta",
+                "to": "entregar",
+                "label": "por envío",
+                "collectionIndex": 19,
+                "artifactIndex": 20
+              },
+              "otherRelationship": {
+                "from": "registrar_receptor",
+                "to": "entregado",
+                "label": "quién recibió",
+                "collectionIndex": 29,
+                "artifactIndex": 30
+              },
+              "point": [
+                997,
+                1042
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "from": "preparado",
+                "to": "consultar",
+                "label": "",
+                "collectionIndex": 24,
+                "artifactIndex": 25
+              },
+              "otherRelationship": {
+                "from": "registrar_motivo",
+                "to": "no_entregado",
+                "label": "motivo",
+                "collectionIndex": 27,
+                "artifactIndex": 28
+              },
+              "point": [
+                922,
+                1164
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "from": "preparado",
+                "to": "consultar",
+                "label": "",
+                "collectionIndex": 24,
+                "artifactIndex": 25
+              },
+              "otherRelationship": {
+                "from": "registrar_receptor",
+                "to": "entregado",
+                "label": "quién recibió",
+                "collectionIndex": 29,
+                "artifactIndex": 30
+              },
+              "point": [
+                922,
+                1042
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/desktop-readability",
+              "nodeId": "registrar_paquetes",
+              "owner": {
+                "kind": "node",
+                "id": "registrar_paquetes"
+              },
+              "viewportWidth": 1440,
+              "viewportHeight": 900,
+              "availableDiagramWidth": 930,
+              "budgetBasis": "legacy-930",
+              "readerContract": "declared-wide-v1",
+              "requestedTargetPx": null,
+              "requestedTargetMet": null,
+              "budgetLimit": "legacy",
+              "viewBoxWidth": 1402,
+              "scale": 0.6633380884450785,
+              "text": "Descripción y peso de cada uno",
+              "detail": "context",
+              "sourceFontPx": 6.2,
+              "projectedFontPx": 4.112696148359487,
+              "minimumProjectedFontPx": 6
+            }
+          ]
+        },
+        "update": {
+          "status": "unavailable",
+          "installedVersion": null,
+          "availableVersion": null,
+          "releaseNotes": null,
+          "checkedAt": null,
+          "source": null,
+          "noticeRequired": false,
+          "noticeText": null,
+          "reason": "disabled"
+        }
+      }
+    },
+    "check": {
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": 563,
+      "command": [
+        "C:\\Users\\Home\\AppData\\Local\\Author Software\\nvm\\installs\\v24.22.2\\node.exe",
+        "C:\\Users\\Home\\.agents\\skills\\archify\\bin\\archify.mjs",
+        "check",
+        "D:\\Cursos\\SpringBoot_Galaxy_112026\\PROYECTO_FINAL\\01_database\\.archify\\workflow-gestion-envios-20261125-124314\\gestion-envios.html",
+        "--require-provenance"
+      ],
+      "receipt": {
+        "ok": true,
+        "file": "D:\\Cursos\\SpringBoot_Galaxy_112026\\PROYECTO_FINAL\\01_database\\.archify\\workflow-gestion-envios-20261125-124314\\gestion-envios.html",
+        "artifact": {
+          "sha256": "0d763cae6cfcbb5d0ed99861bf6da3b07cf189f583e701fa9ec4f389b82caae8",
+          "bytes": 973650
+        },
+        "checks": [
+          {
+            "name": "single_svg",
+            "ok": true,
+            "details": [
+              "found 1 <svg> block(s)"
+            ]
+          },
+          {
+            "name": "finite_svg",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "orthogonal_arrows",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "label_route_clearance",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "relationship_crossings",
+            "ok": true,
+            "details": [
+              "[composition/proper-crossing] standard relationship \"confirmar\" -> \"en_ruta\" crosses relationship \"decision_entrega\" -> \"registrar_motivo\" at [1218, 1754]",
+              "[composition/proper-crossing] standard relationship \"confirmar\" -> \"en_ruta\" crosses relationship \"decision_todos\" -> \"entregar\" at [1218, 1202]",
+              "[composition/proper-crossing] standard relationship \"confirmar\" -> \"en_ruta\" crosses relationship \"registrar_motivo\" -> \"no_entregado\" at [922, 1830]",
+              "[composition/proper-crossing] standard relationship \"confirmar\" -> \"en_ruta\" crosses relationship \"registrar_receptor\" -> \"entregado\" at [922, 1834]",
+              "[composition/proper-crossing] standard relationship \"decision_hay_no\" -> \"crear_manifiesto\" crosses relationship \"decision_todos\" -> \"entregar\" at [1226, 1202]",
+              "[composition/proper-crossing] standard relationship \"en_ruta\" -> \"entregar\" crosses relationship \"registrar_motivo\" -> \"no_entregado\" at [997, 1164]",
+              "[composition/proper-crossing] standard relationship \"en_ruta\" -> \"entregar\" crosses relationship \"registrar_receptor\" -> \"entregado\" at [997, 1042]",
+              "[composition/proper-crossing] standard relationship \"preparado\" -> \"consultar\" crosses relationship \"registrar_motivo\" -> \"no_entregado\" at [922, 1164]",
+              "[composition/proper-crossing] standard relationship \"preparado\" -> \"consultar\" crosses relationship \"registrar_receptor\" -> \"entregado\" at [922, 1042]"
+            ]
+          },
+          {
+            "name": "relationship_corridors",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "container_border_runs",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "route_rhythm",
+            "ok": true,
+            "details": []
+          },
+          {
+            "name": "legend_clearance",
+            "ok": true,
+            "details": []
+          }
+        ],
+        "composition": {
+          "schemaVersion": 1,
+          "profile": "standard",
+          "status": "pass",
+          "summary": {
+            "errors": 0,
+            "warnings": 10
+          },
+          "metrics": {
+            "properCrossings": 9,
+            "resolvedCrossovers": 0,
+            "ambiguousCorridors": 0,
+            "arrowheadCollisions": 0,
+            "containerBorderRuns": 0,
+            "labelRouteClearanceIssues": 0,
+            "labelCanvasOverflowIssues": 0,
+            "minLabelRouteClearance": 4,
+            "desktopReadabilityIssues": 1,
+            "viewportHeightIssues": 0,
+            "minProjectedNodeTextPx": 4.112696148359487,
+            "maxBends": 0,
+            "routesOverSuggestedBends": 0,
+            "maxStretch": 1,
+            "routesOverSuggestedStretch": 0,
+            "minSegmentPx": 8,
+            "minInteriorSegmentPx": null,
+            "shortSegmentCount": 20,
+            "shortEndpointSegmentCount": 20,
+            "shortInteriorSegmentCount": 0,
+            "microSegmentCount": 0
+          },
+          "suggestedLimits": {
+            "bendsPerRelationship": 2,
+            "stretch": 1.35,
+            "segmentPx": 16,
+            "microSegmentPx": 8
+          },
+          "routeReview": {
+            "crossings": [],
+            "detours": []
+          },
+          "leadingSpace": {
+            "measured": false,
+            "reviewSuggested": false
+          },
+          "desktopReadability": {
+            "budgetBasis": "legacy-930",
+            "readerContract": "declared-wide-v1",
+            "availableDiagramWidth": 930,
+            "actualBudgetPx": 930,
+            "limit": "legacy",
+            "requestedTargetPx": null,
+            "requestedTargetMet": null,
+            "hardFloorPx": 6,
+            "hardFloorMet": false,
+            "minimumOwner": {
+              "kind": "node",
+              "id": "registrar_paquetes"
+            },
+            "minimumSourceTextPx": 6.2,
+            "minimumProjectedTextPx": 4.112696148359487,
+            "semanticTextCount": 59
+          },
+          "issues": [
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "from": "confirmar",
+                "to": "en_ruta",
+                "label": "confirma salida",
+                "collectionIndex": 3,
+                "artifactIndex": 4
+              },
+              "otherRelationship": {
+                "from": "decision_entrega",
+                "to": "registrar_motivo",
+                "label": "No",
+                "collectionIndex": 8,
+                "artifactIndex": 9
+              },
+              "point": [
+                1218,
+                1754
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "from": "confirmar",
+                "to": "en_ruta",
+                "label": "confirma salida",
+                "collectionIndex": 3,
+                "artifactIndex": 4
+              },
+              "otherRelationship": {
+                "from": "decision_todos",
+                "to": "entregar",
+                "label": "No: siguiente envío",
+                "collectionIndex": 17,
+                "artifactIndex": 18
+              },
+              "point": [
+                1218,
+                1202
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "from": "confirmar",
+                "to": "en_ruta",
+                "label": "confirma salida",
+                "collectionIndex": 3,
+                "artifactIndex": 4
+              },
+              "otherRelationship": {
+                "from": "registrar_motivo",
+                "to": "no_entregado",
+                "label": "motivo",
+                "collectionIndex": 27,
+                "artifactIndex": 28
+              },
+              "point": [
+                922,
+                1830
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "from": "confirmar",
+                "to": "en_ruta",
+                "label": "confirma salida",
+                "collectionIndex": 3,
+                "artifactIndex": 4
+              },
+              "otherRelationship": {
+                "from": "registrar_receptor",
+                "to": "entregado",
+                "label": "quién recibió",
+                "collectionIndex": 29,
+                "artifactIndex": 30
+              },
+              "point": [
+                922,
+                1834
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "from": "decision_hay_no",
+                "to": "crear_manifiesto",
+                "label": "Sí: nuevo intento (conserva historial)",
+                "collectionIndex": 10,
+                "artifactIndex": 11
+              },
+              "otherRelationship": {
+                "from": "decision_todos",
+                "to": "entregar",
+                "label": "No: siguiente envío",
+                "collectionIndex": 17,
+                "artifactIndex": 18
+              },
+              "point": [
+                1226,
+                1202
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "from": "en_ruta",
+                "to": "entregar",
+                "label": "por envío",
+                "collectionIndex": 19,
+                "artifactIndex": 20
+              },
+              "otherRelationship": {
+                "from": "registrar_motivo",
+                "to": "no_entregado",
+                "label": "motivo",
+                "collectionIndex": 27,
+                "artifactIndex": 28
+              },
+              "point": [
+                997,
+                1164
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "from": "en_ruta",
+                "to": "entregar",
+                "label": "por envío",
+                "collectionIndex": 19,
+                "artifactIndex": 20
+              },
+              "otherRelationship": {
+                "from": "registrar_receptor",
+                "to": "entregado",
+                "label": "quién recibió",
+                "collectionIndex": 29,
+                "artifactIndex": 30
+              },
+              "point": [
+                997,
+                1042
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "from": "preparado",
+                "to": "consultar",
+                "label": "",
+                "collectionIndex": 24,
+                "artifactIndex": 25
+              },
+              "otherRelationship": {
+                "from": "registrar_motivo",
+                "to": "no_entregado",
+                "label": "motivo",
+                "collectionIndex": 27,
+                "artifactIndex": 28
+              },
+              "point": [
+                922,
+                1164
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/proper-crossing",
+              "relationship": {
+                "from": "preparado",
+                "to": "consultar",
+                "label": "",
+                "collectionIndex": 24,
+                "artifactIndex": 25
+              },
+              "otherRelationship": {
+                "from": "registrar_receptor",
+                "to": "entregado",
+                "label": "quién recibió",
+                "collectionIndex": 29,
+                "artifactIndex": 30
+              },
+              "point": [
+                922,
+                1042
+              ]
+            },
+            {
+              "severity": "warning",
+              "code": "composition/desktop-readability",
+              "nodeId": "registrar_paquetes",
+              "owner": {
+                "kind": "node",
+                "id": "registrar_paquetes"
+              },
+              "viewportWidth": 1440,
+              "viewportHeight": 900,
+              "availableDiagramWidth": 930,
+              "budgetBasis": "legacy-930",
+              "readerContract": "declared-wide-v1",
+              "requestedTargetPx": null,
+              "requestedTargetMet": null,
+              "budgetLimit": "legacy",
+              "viewBoxWidth": 1402,
+              "scale": 0.6633380884450785,
+              "text": "Descripción y peso de cada uno",
+              "detail": "context",
+              "sourceFontPx": 6.2,
+              "projectedFontPx": 4.112696148359487,
+              "minimumProjectedFontPx": 6
+            }
+          ]
+        },
+        "provenance": "current",
+        "deliveryReceiptId": "f8732600-664e-4b14-9250-2afd9823e13a"
+      }
+    },
+    "browser-check": {
+      "status": "fail",
+      "exitCode": 1,
+      "durationMs": 4376,
+      "command": [
+        "C:\\Users\\Home\\AppData\\Local\\Author Software\\nvm\\installs\\v24.22.2\\node.exe",
+        "C:\\Users\\Home\\.agents\\skills\\archify\\bin\\archify.mjs",
+        "browser-check",
+        "D:\\Cursos\\SpringBoot_Galaxy_112026\\PROYECTO_FINAL\\01_database\\.archify\\workflow-gestion-envios-20261125-124314\\gestion-envios.html",
+        "--json",
+        "--require-provenance"
+      ],
+      "execution": "in-process",
+      "receipt": {
+        "schemaVersion": 1,
+        "ok": false,
+        "command": "browser-check",
+        "evidenceKind": "automated-browser",
+        "status": "fail",
+        "visualReview": "not-requested",
+        "provenance": "current",
+        "deliveryReceiptId": "f8732600-664e-4b14-9250-2afd9823e13a",
+        "artifact": {
+          "path": "D:\\Cursos\\SpringBoot_Galaxy_112026\\PROYECTO_FINAL\\01_database\\.archify\\workflow-gestion-envios-20261125-124314\\gestion-envios.html",
+          "sha256": "0d763cae6cfcbb5d0ed99861bf6da3b07cf189f583e701fa9ec4f389b82caae8",
+          "bytes": 973650
+        },
+        "state": {
+          "detail": "read",
+          "motion": "still"
+        },
+        "chrome": {
+          "status": "available",
+          "executable": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe"
+        },
+        "diagnostics": [
+          {
+            "code": "viewer/viewport-overflow",
+            "severity": "error",
+            "message": "The rendered artifact overflows the 1440x900 light viewport.",
+            "subject": {
+              "artifact": "D:\\Cursos\\SpringBoot_Galaxy_112026\\PROYECTO_FINAL\\01_database\\.archify\\workflow-gestion-envios-20261125-124314\\gestion-envios.html",
+              "viewport": {
+                "width": 1440,
+                "height": 900,
+                "theme": "light"
+              }
+            },
+            "evidence": {
+              "innerWidth": 1440,
+              "innerHeight": 900,
+              "scrollWidth": 1440,
+              "scrollHeight": 2088,
+              "overflowX": false,
+              "overflowY": true,
+              "overflowDisposition": "unexpected-overflow",
+              "readerLayout": "adaptive",
+              "readerOverflow": "authored",
+              "readerFit": "width-first",
+              "pageComposition": {
+                "bodyPaddingPx": 12,
+                "headerPx": 52,
+                "diagramChromePx": 78,
+                "svgPx": 1945,
+                "cardsPx": 0,
+                "viewBoxHeight": 2026
+              },
+              "pageCompositionMeasurement": "CSS pixels at this viewport; body padding, header, diagram chrome, SVG and cards stack vertically and sum to scrollHeight",
+              "workflowLanes": [
+                {
+                  "frameId": "lane-1",
+                  "heightPx": 1008,
+                  "nodeCount": 11,
+                  "nodeIds": [
+                    "sistema_codigo",
+                    "sistema_ingresado",
+                    "preparado",
+                    "sistema_asociacion",
+                    "cerrado",
+                    "decision_hay_no",
+                    "decision_todos",
+                    "en_ruta",
+                    "entregado",
+                    "fin",
+                    "no_entregado"
+                  ],
+                  "nodeSpanPx": 664,
+                  "spaceAboveNodesPx": 340,
+                  "spaceBelowNodesPx": 4
+                },
+                {
+                  "frameId": "lane-2",
+                  "heightPx": 394,
+                  "nodeCount": 6,
+                  "nodeIds": [
+                    "confirmar",
+                    "consultar",
+                    "decision_entrega",
+                    "entregar",
+                    "registrar_motivo",
+                    "registrar_receptor"
+                  ],
+                  "nodeSpanPx": 280,
+                  "spaceAboveNodesPx": 109,
+                  "spaceBelowNodesPx": 4
+                },
+                {
+                  "frameId": "lane-0",
+                  "heightPx": 336,
+                  "nodeCount": 11,
+                  "nodeIds": [
+                    "buscar",
+                    "inicio",
+                    "decision_cliente",
+                    "registrar_cliente",
+                    "decision_paquetes",
+                    "registrar_envio",
+                    "describir_contenido",
+                    "registrar_paquetes",
+                    "agregar_envios",
+                    "crear_manifiesto",
+                    "decision_mas_envios"
+                  ],
+                  "nodeSpanPx": 242,
+                  "spaceAboveNodesPx": 90,
+                  "spaceBelowNodesPx": 4
+                }
+              ],
+              "measurement": "CSS pixels; rendered node boxes geometrically contained in each lane frame; spaces include headers and routing, not guaranteed removable space"
+            },
+            "supportedFixes": [
+              "the page is 1188px too tall (12px body padding + 52px header + 78px diagram chrome + 1945px SVG + 0px cards = 2088px against 900px); the Reader already narrowed the stage to its 1346px minimum, so the SVG height only follows meta.viewBox: keep every node and relationship and reduce the viewBox height to at most 788 (from 2026) by tightening vertical gaps and empty rows",
+              "run validate workflow <source.json> --layout-json and compare the tallest rendered lane frames with source lanes, col and yOffset; frame IDs are rendered indices, not source lane IDs",
+              "where ownership and explicit geometry permit, distribute stacked steps across logical columns and meaningful lanes before increasing yOffset; preserve nodes, branches, labels and hard pins",
+              "read references/authoring-contract.md#workflow-viewport-repair, then validate and deliver the changed source before rerunning browser-check on the new artifact; this is inspection guidance, not a verified coordinate fix"
+            ]
+          },
+          {
+            "code": "viewer/viewport-overflow",
+            "severity": "error",
+            "message": "The rendered artifact overflows the 1440x900 dark viewport.",
+            "subject": {
+              "artifact": "D:\\Cursos\\SpringBoot_Galaxy_112026\\PROYECTO_FINAL\\01_database\\.archify\\workflow-gestion-envios-20261125-124314\\gestion-envios.html",
+              "viewport": {
+                "width": 1440,
+                "height": 900,
+                "theme": "dark"
+              }
+            },
+            "evidence": {
+              "innerWidth": 1440,
+              "innerHeight": 900,
+              "scrollWidth": 1440,
+              "scrollHeight": 2088,
+              "overflowX": false,
+              "overflowY": true,
+              "overflowDisposition": "unexpected-overflow",
+              "readerLayout": "adaptive",
+              "readerOverflow": "authored",
+              "readerFit": "width-first",
+              "pageComposition": {
+                "bodyPaddingPx": 12,
+                "headerPx": 52,
+                "diagramChromePx": 78,
+                "svgPx": 1945,
+                "cardsPx": 0,
+                "viewBoxHeight": 2026
+              },
+              "pageCompositionMeasurement": "CSS pixels at this viewport; body padding, header, diagram chrome, SVG and cards stack vertically and sum to scrollHeight",
+              "workflowLanes": [
+                {
+                  "frameId": "lane-1",
+                  "heightPx": 1008,
+                  "nodeCount": 11,
+                  "nodeIds": [
+                    "sistema_codigo",
+                    "sistema_ingresado",
+                    "preparado",
+                    "sistema_asociacion",
+                    "cerrado",
+                    "decision_hay_no",
+                    "decision_todos",
+                    "en_ruta",
+                    "entregado",
+                    "fin",
+                    "no_entregado"
+                  ],
+                  "nodeSpanPx": 664,
+                  "spaceAboveNodesPx": 340,
+                  "spaceBelowNodesPx": 4
+                },
+                {
+                  "frameId": "lane-2",
+                  "heightPx": 394,
+                  "nodeCount": 6,
+                  "nodeIds": [
+                    "confirmar",
+                    "consultar",
+                    "decision_entrega",
+                    "entregar",
+                    "registrar_motivo",
+                    "registrar_receptor"
+                  ],
+                  "nodeSpanPx": 280,
+                  "spaceAboveNodesPx": 109,
+                  "spaceBelowNodesPx": 4
+                },
+                {
+                  "frameId": "lane-0",
+                  "heightPx": 336,
+                  "nodeCount": 11,
+                  "nodeIds": [
+                    "buscar",
+                    "inicio",
+                    "decision_cliente",
+                    "registrar_cliente",
+                    "decision_paquetes",
+                    "registrar_envio",
+                    "describir_contenido",
+                    "registrar_paquetes",
+                    "agregar_envios",
+                    "crear_manifiesto",
+                    "decision_mas_envios"
+                  ],
+                  "nodeSpanPx": 242,
+                  "spaceAboveNodesPx": 90,
+                  "spaceBelowNodesPx": 4
+                }
+              ],
+              "measurement": "CSS pixels; rendered node boxes geometrically contained in each lane frame; spaces include headers and routing, not guaranteed removable space"
+            },
+            "supportedFixes": [
+              "the page is 1188px too tall (12px body padding + 52px header + 78px diagram chrome + 1945px SVG + 0px cards = 2088px against 900px); the Reader already narrowed the stage to its 1346px minimum, so the SVG height only follows meta.viewBox: keep every node and relationship and reduce the viewBox height to at most 788 (from 2026) by tightening vertical gaps and empty rows",
+              "run validate workflow <source.json> --layout-json and compare the tallest rendered lane frames with source lanes, col and yOffset; frame IDs are rendered indices, not source lane IDs",
+              "where ownership and explicit geometry permit, distribute stacked steps across logical columns and meaningful lanes before increasing yOffset; preserve nodes, branches, labels and hard pins",
+              "read references/authoring-contract.md#workflow-viewport-repair, then validate and deliver the changed source before rerunning browser-check on the new artifact; this is inspection guidance, not a verified coordinate fix"
+            ]
+          },
+          {
+            "code": "viewer/projected-text-readability",
+            "severity": "error",
+            "message": "Projected context text is below the readability floor at 1440x900.",
+            "subject": {
+              "artifact": "D:\\Cursos\\SpringBoot_Galaxy_112026\\PROYECTO_FINAL\\01_database\\.archify\\workflow-gestion-envios-20261125-124314\\gestion-envios.html",
+              "viewport": {
+                "width": 1440,
+                "height": 900,
+                "theme": "light"
+              }
+            },
+            "evidence": {
+              "text": "Descripción y peso de cada uno",
+              "detail": "context",
+              "owner": {
+                "kind": "node",
+                "id": "registrar_paquetes"
+              },
+              "minimumProjectedNodeTextPx": 5.952353780313837,
+              "minimumRequiredNodeTextPx": 6
+            },
+            "supportedFixes": [
+              "increase projected node text to at least 6px at 1440x900, then rerun browser-check"
+            ]
+          }
+        ],
+        "containment": {
+          "status": "fail",
+          "policy": "fit-or-reader-declared-readable-vertical-scroll",
+          "viewports": [
+            {
+              "width": 1440,
+              "height": 900,
+              "theme": "light",
+              "innerWidth": 1440,
+              "innerHeight": 900,
+              "scrollWidth": 1440,
+              "scrollHeight": 2088,
+              "overflowX": false,
+              "overflowY": true,
+              "verticalScrollAccepted": false,
+              "overflowDisposition": "unexpected-overflow",
+              "readerLayout": "adaptive",
+              "readerOverflow": "authored",
+              "readerFit": "width-first",
+              "ok": false,
+              "readerWidth": 1376,
+              "diagramWidth": 1346,
+              "pageComposition": {
+                "bodyPaddingPx": 12,
+                "headerPx": 52,
+                "diagramChromePx": 78,
+                "svgPx": 1945,
+                "cardsPx": 0,
+                "viewBoxHeight": 2026
+              },
+              "viewBoxWidth": 1402,
+              "workflowLanes": [
+                {
+                  "frameId": "lane-1",
+                  "heightPx": 1008,
+                  "nodeCount": 11,
+                  "nodeIds": [
+                    "sistema_codigo",
+                    "sistema_ingresado",
+                    "preparado",
+                    "sistema_asociacion",
+                    "cerrado",
+                    "decision_hay_no",
+                    "decision_todos",
+                    "en_ruta",
+                    "entregado",
+                    "fin",
+                    "no_entregado"
+                  ],
+                  "nodeSpanPx": 664,
+                  "spaceAboveNodesPx": 340,
+                  "spaceBelowNodesPx": 4
+                },
+                {
+                  "frameId": "lane-2",
+                  "heightPx": 394,
+                  "nodeCount": 6,
+                  "nodeIds": [
+                    "confirmar",
+                    "consultar",
+                    "decision_entrega",
+                    "entregar",
+                    "registrar_motivo",
+                    "registrar_receptor"
+                  ],
+                  "nodeSpanPx": 280,
+                  "spaceAboveNodesPx": 109,
+                  "spaceBelowNodesPx": 4
+                },
+                {
+                  "frameId": "lane-0",
+                  "heightPx": 336,
+                  "nodeCount": 11,
+                  "nodeIds": [
+                    "buscar",
+                    "inicio",
+                    "decision_cliente",
+                    "registrar_cliente",
+                    "decision_paquetes",
+                    "registrar_envio",
+                    "describir_contenido",
+                    "registrar_paquetes",
+                    "agregar_envios",
+                    "crear_manifiesto",
+                    "decision_mas_envios"
+                  ],
+                  "nodeSpanPx": 242,
+                  "spaceAboveNodesPx": 90,
+                  "spaceBelowNodesPx": 4
+                }
+              ],
+              "minimumProjectedNodeTextPx": 5.952353780313837,
+              "minimumProjectedNonEdgeTextPx": 5.952353780313837,
+              "minimumProjectedEdgeTextPx": 7.680456490727532,
+              "minimumProjectedNodeText": "Descripción y peso de cada uno",
+              "minimumProjectedNodeTextDetail": "context",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "node",
+                "id": "registrar_paquetes"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": false,
+              "hasLegend": false,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 54,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            },
+            {
+              "width": 1600,
+              "height": 1000,
+              "theme": "light",
+              "innerWidth": 1600,
+              "innerHeight": 1000,
+              "scrollWidth": 1600,
+              "scrollHeight": 2385,
+              "overflowX": false,
+              "overflowY": true,
+              "verticalScrollAccepted": true,
+              "overflowDisposition": "readable-vertical-scroll",
+              "readerLayout": "adaptive",
+              "readerOverflow": "authored",
+              "readerFit": "width-first",
+              "ok": true,
+              "readerWidth": 1536,
+              "diagramWidth": 1506,
+              "pageComposition": {
+                "bodyPaddingPx": 64,
+                "headerPx": 60,
+                "diagramChromePx": 84,
+                "svgPx": 2176,
+                "cardsPx": 0,
+                "viewBoxHeight": 2026
+              },
+              "viewBoxWidth": 1402,
+              "workflowLanes": [
+                {
+                  "frameId": "lane-1",
+                  "heightPx": 1128,
+                  "nodeCount": 11,
+                  "nodeIds": [
+                    "sistema_codigo",
+                    "sistema_ingresado",
+                    "preparado",
+                    "sistema_asociacion",
+                    "cerrado",
+                    "decision_hay_no",
+                    "decision_todos",
+                    "en_ruta",
+                    "entregado",
+                    "fin",
+                    "no_entregado"
+                  ],
+                  "nodeSpanPx": 743,
+                  "spaceAboveNodesPx": 380,
+                  "spaceBelowNodesPx": 4
+                },
+                {
+                  "frameId": "lane-2",
+                  "heightPx": 440,
+                  "nodeCount": 6,
+                  "nodeIds": [
+                    "confirmar",
+                    "consultar",
+                    "decision_entrega",
+                    "entregar",
+                    "registrar_motivo",
+                    "registrar_receptor"
+                  ],
+                  "nodeSpanPx": 314,
+                  "spaceAboveNodesPx": 122,
+                  "spaceBelowNodesPx": 4
+                },
+                {
+                  "frameId": "lane-0",
+                  "heightPx": 376,
+                  "nodeCount": 11,
+                  "nodeIds": [
+                    "buscar",
+                    "inicio",
+                    "decision_cliente",
+                    "registrar_cliente",
+                    "decision_paquetes",
+                    "registrar_envio",
+                    "describir_contenido",
+                    "registrar_paquetes",
+                    "agregar_envios",
+                    "crear_manifiesto",
+                    "decision_mas_envios"
+                  ],
+                  "nodeSpanPx": 271,
+                  "spaceAboveNodesPx": 101,
+                  "spaceBelowNodesPx": 4
+                }
+              ],
+              "minimumProjectedNodeTextPx": 6.2,
+              "minimumProjectedNonEdgeTextPx": 6.2,
+              "minimumProjectedEdgeTextPx": 8,
+              "minimumProjectedNodeText": "Descripción y peso de cada uno",
+              "minimumProjectedNodeTextDetail": "context",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "node",
+                "id": "registrar_paquetes"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": false,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 54,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            },
+            {
+              "width": 1920,
+              "height": 1080,
+              "theme": "light",
+              "innerWidth": 1920,
+              "innerHeight": 1080,
+              "scrollWidth": 1920,
+              "scrollHeight": 2847,
+              "overflowX": false,
+              "overflowY": true,
+              "verticalScrollAccepted": true,
+              "overflowDisposition": "readable-vertical-scroll",
+              "readerLayout": "adaptive",
+              "readerOverflow": "authored",
+              "readerFit": "width-first",
+              "ok": true,
+              "readerWidth": 1856,
+              "diagramWidth": 1826,
+              "pageComposition": {
+                "bodyPaddingPx": 64,
+                "headerPx": 60,
+                "diagramChromePx": 84,
+                "svgPx": 2639,
+                "cardsPx": 0,
+                "viewBoxHeight": 2026
+              },
+              "viewBoxWidth": 1402,
+              "workflowLanes": [
+                {
+                  "frameId": "lane-1",
+                  "heightPx": 1368,
+                  "nodeCount": 11,
+                  "nodeIds": [
+                    "sistema_codigo",
+                    "sistema_ingresado",
+                    "preparado",
+                    "sistema_asociacion",
+                    "cerrado",
+                    "decision_hay_no",
+                    "decision_todos",
+                    "en_ruta",
+                    "entregado",
+                    "fin",
+                    "no_entregado"
+                  ],
+                  "nodeSpanPx": 901,
+                  "spaceAboveNodesPx": 461,
+                  "spaceBelowNodesPx": 5
+                },
+                {
+                  "frameId": "lane-2",
+                  "heightPx": 534,
+                  "nodeCount": 6,
+                  "nodeIds": [
+                    "confirmar",
+                    "consultar",
+                    "decision_entrega",
+                    "entregar",
+                    "registrar_motivo",
+                    "registrar_receptor"
+                  ],
+                  "nodeSpanPx": 380,
+                  "spaceAboveNodesPx": 148,
+                  "spaceBelowNodesPx": 5
+                },
+                {
+                  "frameId": "lane-0",
+                  "heightPx": 456,
+                  "nodeCount": 11,
+                  "nodeIds": [
+                    "buscar",
+                    "inicio",
+                    "decision_cliente",
+                    "registrar_cliente",
+                    "decision_paquetes",
+                    "registrar_envio",
+                    "describir_contenido",
+                    "registrar_paquetes",
+                    "agregar_envios",
+                    "crear_manifiesto",
+                    "decision_mas_envios"
+                  ],
+                  "nodeSpanPx": 328,
+                  "spaceAboveNodesPx": 122,
+                  "spaceBelowNodesPx": 5
+                }
+              ],
+              "minimumProjectedNodeTextPx": 6.2,
+              "minimumProjectedNonEdgeTextPx": 6.2,
+              "minimumProjectedEdgeTextPx": 8,
+              "minimumProjectedNodeText": "Descripción y peso de cada uno",
+              "minimumProjectedNodeTextDetail": "context",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "node",
+                "id": "registrar_paquetes"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": false,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 54,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            },
+            {
+              "width": 2048,
+              "height": 1320,
+              "theme": "light",
+              "innerWidth": 2048,
+              "innerHeight": 1320,
+              "scrollWidth": 2048,
+              "scrollHeight": 2929,
+              "overflowX": false,
+              "overflowY": true,
+              "verticalScrollAccepted": true,
+              "overflowDisposition": "readable-vertical-scroll",
+              "readerLayout": "adaptive",
+              "readerOverflow": "authored",
+              "readerFit": "width-first",
+              "ok": true,
+              "readerWidth": 1920,
+              "diagramWidth": 1870,
+              "pageComposition": {
+                "bodyPaddingPx": 64,
+                "headerPx": 68,
+                "diagramChromePx": 94,
+                "svgPx": 2702,
+                "cardsPx": 0,
+                "viewBoxHeight": 2026
+              },
+              "viewBoxWidth": 1402,
+              "workflowLanes": [
+                {
+                  "frameId": "lane-1",
+                  "heightPx": 1400,
+                  "nodeCount": 11,
+                  "nodeIds": [
+                    "sistema_codigo",
+                    "sistema_ingresado",
+                    "preparado",
+                    "sistema_asociacion",
+                    "cerrado",
+                    "decision_hay_no",
+                    "decision_todos",
+                    "en_ruta",
+                    "entregado",
+                    "fin",
+                    "no_entregado"
+                  ],
+                  "nodeSpanPx": 923,
+                  "spaceAboveNodesPx": 472,
+                  "spaceBelowNodesPx": 5
+                },
+                {
+                  "frameId": "lane-2",
+                  "heightPx": 547,
+                  "nodeCount": 6,
+                  "nodeIds": [
+                    "confirmar",
+                    "consultar",
+                    "decision_entrega",
+                    "entregar",
+                    "registrar_motivo",
+                    "registrar_receptor"
+                  ],
+                  "nodeSpanPx": 389,
+                  "spaceAboveNodesPx": 152,
+                  "spaceBelowNodesPx": 5
+                },
+                {
+                  "frameId": "lane-0",
+                  "heightPx": 467,
+                  "nodeCount": 11,
+                  "nodeIds": [
+                    "buscar",
+                    "inicio",
+                    "decision_cliente",
+                    "registrar_cliente",
+                    "decision_paquetes",
+                    "registrar_envio",
+                    "describir_contenido",
+                    "registrar_paquetes",
+                    "agregar_envios",
+                    "crear_manifiesto",
+                    "decision_mas_envios"
+                  ],
+                  "nodeSpanPx": 336,
+                  "spaceAboveNodesPx": 125,
+                  "spaceBelowNodesPx": 5
+                }
+              ],
+              "minimumProjectedNodeTextPx": 6.2,
+              "minimumProjectedNonEdgeTextPx": 6.2,
+              "minimumProjectedEdgeTextPx": 8,
+              "minimumProjectedNodeText": "Descripción y peso de cada uno",
+              "minimumProjectedNodeTextDetail": "context",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "node",
+                "id": "registrar_paquetes"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": false,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 44,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            }
+          ]
+        },
+        "themeStates": {
+          "status": "pass",
+          "viewports": [
+            {
+              "width": 1440,
+              "height": 900,
+              "requestedTheme": "light",
+              "resolvedTheme": "light",
+              "ok": true
+            },
+            {
+              "width": 1600,
+              "height": 1000,
+              "requestedTheme": "light",
+              "resolvedTheme": "light",
+              "ok": true
+            },
+            {
+              "width": 1920,
+              "height": 1080,
+              "requestedTheme": "light",
+              "resolvedTheme": "light",
+              "ok": true
+            },
+            {
+              "width": 2048,
+              "height": 1320,
+              "requestedTheme": "light",
+              "resolvedTheme": "light",
+              "ok": true
+            },
+            {
+              "width": 1440,
+              "height": 900,
+              "requestedTheme": "dark",
+              "resolvedTheme": "dark",
+              "ok": true
+            },
+            {
+              "width": 2048,
+              "height": 1320,
+              "requestedTheme": "dark",
+              "resolvedTheme": "dark",
+              "ok": true
+            }
+          ]
+        },
+        "readability": {
+          "status": "fail",
+          "minimumProjectedNodeTextPx": 6,
+          "viewports": [
+            {
+              "width": 1440,
+              "height": 900,
+              "theme": "light",
+              "innerWidth": 1440,
+              "innerHeight": 900,
+              "scrollWidth": 1440,
+              "scrollHeight": 2088,
+              "overflowX": false,
+              "overflowY": true,
+              "verticalScrollAccepted": false,
+              "overflowDisposition": "unexpected-overflow",
+              "readerLayout": "adaptive",
+              "readerOverflow": "authored",
+              "readerFit": "width-first",
+              "ok": false,
+              "readerWidth": 1376,
+              "diagramWidth": 1346,
+              "pageComposition": {
+                "bodyPaddingPx": 12,
+                "headerPx": 52,
+                "diagramChromePx": 78,
+                "svgPx": 1945,
+                "cardsPx": 0,
+                "viewBoxHeight": 2026
+              },
+              "viewBoxWidth": 1402,
+              "workflowLanes": [
+                {
+                  "frameId": "lane-1",
+                  "heightPx": 1008,
+                  "nodeCount": 11,
+                  "nodeIds": [
+                    "sistema_codigo",
+                    "sistema_ingresado",
+                    "preparado",
+                    "sistema_asociacion",
+                    "cerrado",
+                    "decision_hay_no",
+                    "decision_todos",
+                    "en_ruta",
+                    "entregado",
+                    "fin",
+                    "no_entregado"
+                  ],
+                  "nodeSpanPx": 664,
+                  "spaceAboveNodesPx": 340,
+                  "spaceBelowNodesPx": 4
+                },
+                {
+                  "frameId": "lane-2",
+                  "heightPx": 394,
+                  "nodeCount": 6,
+                  "nodeIds": [
+                    "confirmar",
+                    "consultar",
+                    "decision_entrega",
+                    "entregar",
+                    "registrar_motivo",
+                    "registrar_receptor"
+                  ],
+                  "nodeSpanPx": 280,
+                  "spaceAboveNodesPx": 109,
+                  "spaceBelowNodesPx": 4
+                },
+                {
+                  "frameId": "lane-0",
+                  "heightPx": 336,
+                  "nodeCount": 11,
+                  "nodeIds": [
+                    "buscar",
+                    "inicio",
+                    "decision_cliente",
+                    "registrar_cliente",
+                    "decision_paquetes",
+                    "registrar_envio",
+                    "describir_contenido",
+                    "registrar_paquetes",
+                    "agregar_envios",
+                    "crear_manifiesto",
+                    "decision_mas_envios"
+                  ],
+                  "nodeSpanPx": 242,
+                  "spaceAboveNodesPx": 90,
+                  "spaceBelowNodesPx": 4
+                }
+              ],
+              "minimumProjectedNodeTextPx": 5.952353780313837,
+              "minimumProjectedNonEdgeTextPx": 5.952353780313837,
+              "minimumProjectedEdgeTextPx": 7.680456490727532,
+              "minimumProjectedNodeText": "Descripción y peso de cada uno",
+              "minimumProjectedNodeTextDetail": "context",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "node",
+                "id": "registrar_paquetes"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": false,
+              "hasLegend": false,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 54,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            },
+            {
+              "width": 1600,
+              "height": 1000,
+              "theme": "light",
+              "innerWidth": 1600,
+              "innerHeight": 1000,
+              "scrollWidth": 1600,
+              "scrollHeight": 2385,
+              "overflowX": false,
+              "overflowY": true,
+              "verticalScrollAccepted": true,
+              "overflowDisposition": "readable-vertical-scroll",
+              "readerLayout": "adaptive",
+              "readerOverflow": "authored",
+              "readerFit": "width-first",
+              "ok": true,
+              "readerWidth": 1536,
+              "diagramWidth": 1506,
+              "pageComposition": {
+                "bodyPaddingPx": 64,
+                "headerPx": 60,
+                "diagramChromePx": 84,
+                "svgPx": 2176,
+                "cardsPx": 0,
+                "viewBoxHeight": 2026
+              },
+              "viewBoxWidth": 1402,
+              "workflowLanes": [
+                {
+                  "frameId": "lane-1",
+                  "heightPx": 1128,
+                  "nodeCount": 11,
+                  "nodeIds": [
+                    "sistema_codigo",
+                    "sistema_ingresado",
+                    "preparado",
+                    "sistema_asociacion",
+                    "cerrado",
+                    "decision_hay_no",
+                    "decision_todos",
+                    "en_ruta",
+                    "entregado",
+                    "fin",
+                    "no_entregado"
+                  ],
+                  "nodeSpanPx": 743,
+                  "spaceAboveNodesPx": 380,
+                  "spaceBelowNodesPx": 4
+                },
+                {
+                  "frameId": "lane-2",
+                  "heightPx": 440,
+                  "nodeCount": 6,
+                  "nodeIds": [
+                    "confirmar",
+                    "consultar",
+                    "decision_entrega",
+                    "entregar",
+                    "registrar_motivo",
+                    "registrar_receptor"
+                  ],
+                  "nodeSpanPx": 314,
+                  "spaceAboveNodesPx": 122,
+                  "spaceBelowNodesPx": 4
+                },
+                {
+                  "frameId": "lane-0",
+                  "heightPx": 376,
+                  "nodeCount": 11,
+                  "nodeIds": [
+                    "buscar",
+                    "inicio",
+                    "decision_cliente",
+                    "registrar_cliente",
+                    "decision_paquetes",
+                    "registrar_envio",
+                    "describir_contenido",
+                    "registrar_paquetes",
+                    "agregar_envios",
+                    "crear_manifiesto",
+                    "decision_mas_envios"
+                  ],
+                  "nodeSpanPx": 271,
+                  "spaceAboveNodesPx": 101,
+                  "spaceBelowNodesPx": 4
+                }
+              ],
+              "minimumProjectedNodeTextPx": 6.2,
+              "minimumProjectedNonEdgeTextPx": 6.2,
+              "minimumProjectedEdgeTextPx": 8,
+              "minimumProjectedNodeText": "Descripción y peso de cada uno",
+              "minimumProjectedNodeTextDetail": "context",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "node",
+                "id": "registrar_paquetes"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": false,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 54,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            },
+            {
+              "width": 1920,
+              "height": 1080,
+              "theme": "light",
+              "innerWidth": 1920,
+              "innerHeight": 1080,
+              "scrollWidth": 1920,
+              "scrollHeight": 2847,
+              "overflowX": false,
+              "overflowY": true,
+              "verticalScrollAccepted": true,
+              "overflowDisposition": "readable-vertical-scroll",
+              "readerLayout": "adaptive",
+              "readerOverflow": "authored",
+              "readerFit": "width-first",
+              "ok": true,
+              "readerWidth": 1856,
+              "diagramWidth": 1826,
+              "pageComposition": {
+                "bodyPaddingPx": 64,
+                "headerPx": 60,
+                "diagramChromePx": 84,
+                "svgPx": 2639,
+                "cardsPx": 0,
+                "viewBoxHeight": 2026
+              },
+              "viewBoxWidth": 1402,
+              "workflowLanes": [
+                {
+                  "frameId": "lane-1",
+                  "heightPx": 1368,
+                  "nodeCount": 11,
+                  "nodeIds": [
+                    "sistema_codigo",
+                    "sistema_ingresado",
+                    "preparado",
+                    "sistema_asociacion",
+                    "cerrado",
+                    "decision_hay_no",
+                    "decision_todos",
+                    "en_ruta",
+                    "entregado",
+                    "fin",
+                    "no_entregado"
+                  ],
+                  "nodeSpanPx": 901,
+                  "spaceAboveNodesPx": 461,
+                  "spaceBelowNodesPx": 5
+                },
+                {
+                  "frameId": "lane-2",
+                  "heightPx": 534,
+                  "nodeCount": 6,
+                  "nodeIds": [
+                    "confirmar",
+                    "consultar",
+                    "decision_entrega",
+                    "entregar",
+                    "registrar_motivo",
+                    "registrar_receptor"
+                  ],
+                  "nodeSpanPx": 380,
+                  "spaceAboveNodesPx": 148,
+                  "spaceBelowNodesPx": 5
+                },
+                {
+                  "frameId": "lane-0",
+                  "heightPx": 456,
+                  "nodeCount": 11,
+                  "nodeIds": [
+                    "buscar",
+                    "inicio",
+                    "decision_cliente",
+                    "registrar_cliente",
+                    "decision_paquetes",
+                    "registrar_envio",
+                    "describir_contenido",
+                    "registrar_paquetes",
+                    "agregar_envios",
+                    "crear_manifiesto",
+                    "decision_mas_envios"
+                  ],
+                  "nodeSpanPx": 328,
+                  "spaceAboveNodesPx": 122,
+                  "spaceBelowNodesPx": 5
+                }
+              ],
+              "minimumProjectedNodeTextPx": 6.2,
+              "minimumProjectedNonEdgeTextPx": 6.2,
+              "minimumProjectedEdgeTextPx": 8,
+              "minimumProjectedNodeText": "Descripción y peso de cada uno",
+              "minimumProjectedNodeTextDetail": "context",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "node",
+                "id": "registrar_paquetes"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": false,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 54,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            },
+            {
+              "width": 2048,
+              "height": 1320,
+              "theme": "light",
+              "innerWidth": 2048,
+              "innerHeight": 1320,
+              "scrollWidth": 2048,
+              "scrollHeight": 2929,
+              "overflowX": false,
+              "overflowY": true,
+              "verticalScrollAccepted": true,
+              "overflowDisposition": "readable-vertical-scroll",
+              "readerLayout": "adaptive",
+              "readerOverflow": "authored",
+              "readerFit": "width-first",
+              "ok": true,
+              "readerWidth": 1920,
+              "diagramWidth": 1870,
+              "pageComposition": {
+                "bodyPaddingPx": 64,
+                "headerPx": 68,
+                "diagramChromePx": 94,
+                "svgPx": 2702,
+                "cardsPx": 0,
+                "viewBoxHeight": 2026
+              },
+              "viewBoxWidth": 1402,
+              "workflowLanes": [
+                {
+                  "frameId": "lane-1",
+                  "heightPx": 1400,
+                  "nodeCount": 11,
+                  "nodeIds": [
+                    "sistema_codigo",
+                    "sistema_ingresado",
+                    "preparado",
+                    "sistema_asociacion",
+                    "cerrado",
+                    "decision_hay_no",
+                    "decision_todos",
+                    "en_ruta",
+                    "entregado",
+                    "fin",
+                    "no_entregado"
+                  ],
+                  "nodeSpanPx": 923,
+                  "spaceAboveNodesPx": 472,
+                  "spaceBelowNodesPx": 5
+                },
+                {
+                  "frameId": "lane-2",
+                  "heightPx": 547,
+                  "nodeCount": 6,
+                  "nodeIds": [
+                    "confirmar",
+                    "consultar",
+                    "decision_entrega",
+                    "entregar",
+                    "registrar_motivo",
+                    "registrar_receptor"
+                  ],
+                  "nodeSpanPx": 389,
+                  "spaceAboveNodesPx": 152,
+                  "spaceBelowNodesPx": 5
+                },
+                {
+                  "frameId": "lane-0",
+                  "heightPx": 467,
+                  "nodeCount": 11,
+                  "nodeIds": [
+                    "buscar",
+                    "inicio",
+                    "decision_cliente",
+                    "registrar_cliente",
+                    "decision_paquetes",
+                    "registrar_envio",
+                    "describir_contenido",
+                    "registrar_paquetes",
+                    "agregar_envios",
+                    "crear_manifiesto",
+                    "decision_mas_envios"
+                  ],
+                  "nodeSpanPx": 336,
+                  "spaceAboveNodesPx": 125,
+                  "spaceBelowNodesPx": 5
+                }
+              ],
+              "minimumProjectedNodeTextPx": 6.2,
+              "minimumProjectedNonEdgeTextPx": 6.2,
+              "minimumProjectedEdgeTextPx": 8,
+              "minimumProjectedNodeText": "Descripción y peso de cada uno",
+              "minimumProjectedNodeTextDetail": "context",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "node",
+                "id": "registrar_paquetes"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": false,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 44,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            }
+          ]
+        },
+        "viewerChrome": {
+          "status": "pass",
+          "viewports": [
+            {
+              "width": 1440,
+              "height": 900,
+              "theme": "light",
+              "innerWidth": 1440,
+              "innerHeight": 900,
+              "scrollWidth": 1440,
+              "scrollHeight": 2088,
+              "overflowX": false,
+              "overflowY": true,
+              "verticalScrollAccepted": false,
+              "overflowDisposition": "unexpected-overflow",
+              "readerLayout": "adaptive",
+              "readerOverflow": "authored",
+              "readerFit": "width-first",
+              "ok": false,
+              "readerWidth": 1376,
+              "diagramWidth": 1346,
+              "pageComposition": {
+                "bodyPaddingPx": 12,
+                "headerPx": 52,
+                "diagramChromePx": 78,
+                "svgPx": 1945,
+                "cardsPx": 0,
+                "viewBoxHeight": 2026
+              },
+              "viewBoxWidth": 1402,
+              "workflowLanes": [
+                {
+                  "frameId": "lane-1",
+                  "heightPx": 1008,
+                  "nodeCount": 11,
+                  "nodeIds": [
+                    "sistema_codigo",
+                    "sistema_ingresado",
+                    "preparado",
+                    "sistema_asociacion",
+                    "cerrado",
+                    "decision_hay_no",
+                    "decision_todos",
+                    "en_ruta",
+                    "entregado",
+                    "fin",
+                    "no_entregado"
+                  ],
+                  "nodeSpanPx": 664,
+                  "spaceAboveNodesPx": 340,
+                  "spaceBelowNodesPx": 4
+                },
+                {
+                  "frameId": "lane-2",
+                  "heightPx": 394,
+                  "nodeCount": 6,
+                  "nodeIds": [
+                    "confirmar",
+                    "consultar",
+                    "decision_entrega",
+                    "entregar",
+                    "registrar_motivo",
+                    "registrar_receptor"
+                  ],
+                  "nodeSpanPx": 280,
+                  "spaceAboveNodesPx": 109,
+                  "spaceBelowNodesPx": 4
+                },
+                {
+                  "frameId": "lane-0",
+                  "heightPx": 336,
+                  "nodeCount": 11,
+                  "nodeIds": [
+                    "buscar",
+                    "inicio",
+                    "decision_cliente",
+                    "registrar_cliente",
+                    "decision_paquetes",
+                    "registrar_envio",
+                    "describir_contenido",
+                    "registrar_paquetes",
+                    "agregar_envios",
+                    "crear_manifiesto",
+                    "decision_mas_envios"
+                  ],
+                  "nodeSpanPx": 242,
+                  "spaceAboveNodesPx": 90,
+                  "spaceBelowNodesPx": 4
+                }
+              ],
+              "minimumProjectedNodeTextPx": 5.952353780313837,
+              "minimumProjectedNonEdgeTextPx": 5.952353780313837,
+              "minimumProjectedEdgeTextPx": 7.680456490727532,
+              "minimumProjectedNodeText": "Descripción y peso de cada uno",
+              "minimumProjectedNodeTextDetail": "context",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "node",
+                "id": "registrar_paquetes"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": false,
+              "hasLegend": false,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 54,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            },
+            {
+              "width": 1600,
+              "height": 1000,
+              "theme": "light",
+              "innerWidth": 1600,
+              "innerHeight": 1000,
+              "scrollWidth": 1600,
+              "scrollHeight": 2385,
+              "overflowX": false,
+              "overflowY": true,
+              "verticalScrollAccepted": true,
+              "overflowDisposition": "readable-vertical-scroll",
+              "readerLayout": "adaptive",
+              "readerOverflow": "authored",
+              "readerFit": "width-first",
+              "ok": true,
+              "readerWidth": 1536,
+              "diagramWidth": 1506,
+              "pageComposition": {
+                "bodyPaddingPx": 64,
+                "headerPx": 60,
+                "diagramChromePx": 84,
+                "svgPx": 2176,
+                "cardsPx": 0,
+                "viewBoxHeight": 2026
+              },
+              "viewBoxWidth": 1402,
+              "workflowLanes": [
+                {
+                  "frameId": "lane-1",
+                  "heightPx": 1128,
+                  "nodeCount": 11,
+                  "nodeIds": [
+                    "sistema_codigo",
+                    "sistema_ingresado",
+                    "preparado",
+                    "sistema_asociacion",
+                    "cerrado",
+                    "decision_hay_no",
+                    "decision_todos",
+                    "en_ruta",
+                    "entregado",
+                    "fin",
+                    "no_entregado"
+                  ],
+                  "nodeSpanPx": 743,
+                  "spaceAboveNodesPx": 380,
+                  "spaceBelowNodesPx": 4
+                },
+                {
+                  "frameId": "lane-2",
+                  "heightPx": 440,
+                  "nodeCount": 6,
+                  "nodeIds": [
+                    "confirmar",
+                    "consultar",
+                    "decision_entrega",
+                    "entregar",
+                    "registrar_motivo",
+                    "registrar_receptor"
+                  ],
+                  "nodeSpanPx": 314,
+                  "spaceAboveNodesPx": 122,
+                  "spaceBelowNodesPx": 4
+                },
+                {
+                  "frameId": "lane-0",
+                  "heightPx": 376,
+                  "nodeCount": 11,
+                  "nodeIds": [
+                    "buscar",
+                    "inicio",
+                    "decision_cliente",
+                    "registrar_cliente",
+                    "decision_paquetes",
+                    "registrar_envio",
+                    "describir_contenido",
+                    "registrar_paquetes",
+                    "agregar_envios",
+                    "crear_manifiesto",
+                    "decision_mas_envios"
+                  ],
+                  "nodeSpanPx": 271,
+                  "spaceAboveNodesPx": 101,
+                  "spaceBelowNodesPx": 4
+                }
+              ],
+              "minimumProjectedNodeTextPx": 6.2,
+              "minimumProjectedNonEdgeTextPx": 6.2,
+              "minimumProjectedEdgeTextPx": 8,
+              "minimumProjectedNodeText": "Descripción y peso de cada uno",
+              "minimumProjectedNodeTextDetail": "context",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "node",
+                "id": "registrar_paquetes"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": false,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 54,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            },
+            {
+              "width": 1920,
+              "height": 1080,
+              "theme": "light",
+              "innerWidth": 1920,
+              "innerHeight": 1080,
+              "scrollWidth": 1920,
+              "scrollHeight": 2847,
+              "overflowX": false,
+              "overflowY": true,
+              "verticalScrollAccepted": true,
+              "overflowDisposition": "readable-vertical-scroll",
+              "readerLayout": "adaptive",
+              "readerOverflow": "authored",
+              "readerFit": "width-first",
+              "ok": true,
+              "readerWidth": 1856,
+              "diagramWidth": 1826,
+              "pageComposition": {
+                "bodyPaddingPx": 64,
+                "headerPx": 60,
+                "diagramChromePx": 84,
+                "svgPx": 2639,
+                "cardsPx": 0,
+                "viewBoxHeight": 2026
+              },
+              "viewBoxWidth": 1402,
+              "workflowLanes": [
+                {
+                  "frameId": "lane-1",
+                  "heightPx": 1368,
+                  "nodeCount": 11,
+                  "nodeIds": [
+                    "sistema_codigo",
+                    "sistema_ingresado",
+                    "preparado",
+                    "sistema_asociacion",
+                    "cerrado",
+                    "decision_hay_no",
+                    "decision_todos",
+                    "en_ruta",
+                    "entregado",
+                    "fin",
+                    "no_entregado"
+                  ],
+                  "nodeSpanPx": 901,
+                  "spaceAboveNodesPx": 461,
+                  "spaceBelowNodesPx": 5
+                },
+                {
+                  "frameId": "lane-2",
+                  "heightPx": 534,
+                  "nodeCount": 6,
+                  "nodeIds": [
+                    "confirmar",
+                    "consultar",
+                    "decision_entrega",
+                    "entregar",
+                    "registrar_motivo",
+                    "registrar_receptor"
+                  ],
+                  "nodeSpanPx": 380,
+                  "spaceAboveNodesPx": 148,
+                  "spaceBelowNodesPx": 5
+                },
+                {
+                  "frameId": "lane-0",
+                  "heightPx": 456,
+                  "nodeCount": 11,
+                  "nodeIds": [
+                    "buscar",
+                    "inicio",
+                    "decision_cliente",
+                    "registrar_cliente",
+                    "decision_paquetes",
+                    "registrar_envio",
+                    "describir_contenido",
+                    "registrar_paquetes",
+                    "agregar_envios",
+                    "crear_manifiesto",
+                    "decision_mas_envios"
+                  ],
+                  "nodeSpanPx": 328,
+                  "spaceAboveNodesPx": 122,
+                  "spaceBelowNodesPx": 5
+                }
+              ],
+              "minimumProjectedNodeTextPx": 6.2,
+              "minimumProjectedNonEdgeTextPx": 6.2,
+              "minimumProjectedEdgeTextPx": 8,
+              "minimumProjectedNodeText": "Descripción y peso de cada uno",
+              "minimumProjectedNodeTextDetail": "context",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "node",
+                "id": "registrar_paquetes"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": false,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 54,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            },
+            {
+              "width": 2048,
+              "height": 1320,
+              "theme": "light",
+              "innerWidth": 2048,
+              "innerHeight": 1320,
+              "scrollWidth": 2048,
+              "scrollHeight": 2929,
+              "overflowX": false,
+              "overflowY": true,
+              "verticalScrollAccepted": true,
+              "overflowDisposition": "readable-vertical-scroll",
+              "readerLayout": "adaptive",
+              "readerOverflow": "authored",
+              "readerFit": "width-first",
+              "ok": true,
+              "readerWidth": 1920,
+              "diagramWidth": 1870,
+              "pageComposition": {
+                "bodyPaddingPx": 64,
+                "headerPx": 68,
+                "diagramChromePx": 94,
+                "svgPx": 2702,
+                "cardsPx": 0,
+                "viewBoxHeight": 2026
+              },
+              "viewBoxWidth": 1402,
+              "workflowLanes": [
+                {
+                  "frameId": "lane-1",
+                  "heightPx": 1400,
+                  "nodeCount": 11,
+                  "nodeIds": [
+                    "sistema_codigo",
+                    "sistema_ingresado",
+                    "preparado",
+                    "sistema_asociacion",
+                    "cerrado",
+                    "decision_hay_no",
+                    "decision_todos",
+                    "en_ruta",
+                    "entregado",
+                    "fin",
+                    "no_entregado"
+                  ],
+                  "nodeSpanPx": 923,
+                  "spaceAboveNodesPx": 472,
+                  "spaceBelowNodesPx": 5
+                },
+                {
+                  "frameId": "lane-2",
+                  "heightPx": 547,
+                  "nodeCount": 6,
+                  "nodeIds": [
+                    "confirmar",
+                    "consultar",
+                    "decision_entrega",
+                    "entregar",
+                    "registrar_motivo",
+                    "registrar_receptor"
+                  ],
+                  "nodeSpanPx": 389,
+                  "spaceAboveNodesPx": 152,
+                  "spaceBelowNodesPx": 5
+                },
+                {
+                  "frameId": "lane-0",
+                  "heightPx": 467,
+                  "nodeCount": 11,
+                  "nodeIds": [
+                    "buscar",
+                    "inicio",
+                    "decision_cliente",
+                    "registrar_cliente",
+                    "decision_paquetes",
+                    "registrar_envio",
+                    "describir_contenido",
+                    "registrar_paquetes",
+                    "agregar_envios",
+                    "crear_manifiesto",
+                    "decision_mas_envios"
+                  ],
+                  "nodeSpanPx": 336,
+                  "spaceAboveNodesPx": 125,
+                  "spaceBelowNodesPx": 5
+                }
+              ],
+              "minimumProjectedNodeTextPx": 6.2,
+              "minimumProjectedNonEdgeTextPx": 6.2,
+              "minimumProjectedEdgeTextPx": 8,
+              "minimumProjectedNodeText": "Descripción y peso de cada uno",
+              "minimumProjectedNodeTextDetail": "context",
+              "minimumProjectedNodeTextOwner": {
+                "kind": "node",
+                "id": "registrar_paquetes"
+              },
+              "minimumRequiredNodeTextPx": 6,
+              "readabilityOk": true,
+              "hasLegend": false,
+              "hasNavigationDock": true,
+              "legendDockIntersectionArea": 0,
+              "dockStageIntersectionArea": 0,
+              "dockStageGap": 10,
+              "requiredDockStageGap": 10,
+              "viewerChromeStageOk": true,
+              "viewerChromeReserve": 44,
+              "viewerChromeActive": true,
+              "viewerChromeOk": true,
+              "resolvedTheme": "light"
+            }
+          ]
+        },
+        "captures": {
+          "status": "not-requested",
+          "screenshots": [],
+          "contactSheet": null
+        },
+        "sidecars": {
+          "receipt": "gestion-envios.browser-check.json",
+          "files": []
+        }
+      }
+    }
+  },
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  },
+  "diagnostics": [
+    {
+      "code": "viewer/viewport-overflow",
+      "severity": "error",
+      "message": "The rendered artifact overflows 2 viewport/theme combinations.",
+      "subject": {},
+      "evidence": {
+        "overflows": [
+          {
+            "detection": "browser-measurement",
+            "subject": {
+              "viewport": {
+                "width": 1440,
+                "height": 900,
+                "theme": "light"
+              }
+            },
+            "evidence": {
+              "scrollWidth": 1440,
+              "scrollHeight": 2088,
+              "overflowX": false,
+              "overflowY": true,
+              "overflowDisposition": "unexpected-overflow",
+              "pageComposition": {
+                "bodyPaddingPx": 12,
+                "headerPx": 52,
+                "diagramChromePx": 78,
+                "svgPx": 1945,
+                "cardsPx": 0,
+                "viewBoxHeight": 2026
+              },
+              "pageCompositionMeasurement": "CSS pixels at this viewport; body padding, header, diagram chrome, SVG and cards stack vertically and sum to scrollHeight",
+              "workflowLanes": [
+                {
+                  "frameId": "lane-1",
+                  "heightPx": 1008,
+                  "nodeCount": 11,
+                  "nodeIds": [
+                    "sistema_codigo",
+                    "sistema_ingresado",
+                    "preparado",
+                    "sistema_asociacion",
+                    "cerrado",
+                    "decision_hay_no",
+                    "decision_todos",
+                    "en_ruta",
+                    "entregado",
+                    "fin",
+                    "no_entregado"
+                  ],
+                  "nodeSpanPx": 664,
+                  "spaceAboveNodesPx": 340,
+                  "spaceBelowNodesPx": 4
+                },
+                {
+                  "frameId": "lane-2",
+                  "heightPx": 394,
+                  "nodeCount": 6,
+                  "nodeIds": [
+                    "confirmar",
+                    "consultar",
+                    "decision_entrega",
+                    "entregar",
+                    "registrar_motivo",
+                    "registrar_receptor"
+                  ],
+                  "nodeSpanPx": 280,
+                  "spaceAboveNodesPx": 109,
+                  "spaceBelowNodesPx": 4
+                },
+                {
+                  "frameId": "lane-0",
+                  "heightPx": 336,
+                  "nodeCount": 11,
+                  "nodeIds": [
+                    "buscar",
+                    "inicio",
+                    "decision_cliente",
+                    "registrar_cliente",
+                    "decision_paquetes",
+                    "registrar_envio",
+                    "describir_contenido",
+                    "registrar_paquetes",
+                    "agregar_envios",
+                    "crear_manifiesto",
+                    "decision_mas_envios"
+                  ],
+                  "nodeSpanPx": 242,
+                  "spaceAboveNodesPx": 90,
+                  "spaceBelowNodesPx": 4
+                }
+              ],
+              "measurement": "CSS pixels; rendered node boxes geometrically contained in each lane frame; spaces include headers and routing, not guaranteed removable space"
+            }
+          },
+          {
+            "detection": "browser-measurement",
+            "subject": {
+              "viewport": {
+                "width": 1440,
+                "height": 900,
+                "theme": "dark"
+              }
+            },
+            "evidence": {
+              "scrollWidth": 1440,
+              "scrollHeight": 2088,
+              "overflowX": false,
+              "overflowY": true,
+              "overflowDisposition": "unexpected-overflow",
+              "pageComposition": {
+                "bodyPaddingPx": 12,
+                "headerPx": 52,
+                "diagramChromePx": 78,
+                "svgPx": 1945,
+                "cardsPx": 0,
+                "viewBoxHeight": 2026
+              },
+              "pageCompositionMeasurement": "CSS pixels at this viewport; body padding, header, diagram chrome, SVG and cards stack vertically and sum to scrollHeight",
+              "workflowLanes": [
+                {
+                  "frameId": "lane-1",
+                  "heightPx": 1008,
+                  "nodeCount": 11,
+                  "nodeIds": [
+                    "sistema_codigo",
+                    "sistema_ingresado",
+                    "preparado",
+                    "sistema_asociacion",
+                    "cerrado",
+                    "decision_hay_no",
+                    "decision_todos",
+                    "en_ruta",
+                    "entregado",
+                    "fin",
+                    "no_entregado"
+                  ],
+                  "nodeSpanPx": 664,
+                  "spaceAboveNodesPx": 340,
+                  "spaceBelowNodesPx": 4
+                },
+                {
+                  "frameId": "lane-2",
+                  "heightPx": 394,
+                  "nodeCount": 6,
+                  "nodeIds": [
+                    "confirmar",
+                    "consultar",
+                    "decision_entrega",
+                    "entregar",
+                    "registrar_motivo",
+                    "registrar_receptor"
+                  ],
+                  "nodeSpanPx": 280,
+                  "spaceAboveNodesPx": 109,
+                  "spaceBelowNodesPx": 4
+                },
+                {
+                  "frameId": "lane-0",
+                  "heightPx": 336,
+                  "nodeCount": 11,
+                  "nodeIds": [
+                    "buscar",
+                    "inicio",
+                    "decision_cliente",
+                    "registrar_cliente",
+                    "decision_paquetes",
+                    "registrar_envio",
+                    "describir_contenido",
+                    "registrar_paquetes",
+                    "agregar_envios",
+                    "crear_manifiesto",
+                    "decision_mas_envios"
+                  ],
+                  "nodeSpanPx": 242,
+                  "spaceAboveNodesPx": 90,
+                  "spaceBelowNodesPx": 4
+                }
+              ],
+              "measurement": "CSS pixels; rendered node boxes geometrically contained in each lane frame; spaces include headers and routing, not guaranteed removable space"
+            }
+          }
+        ]
+      },
+      "supportedFixes": [
+        "contain the rendered layout within 1440x900 (smallest reported viewport), then rerun browser-check"
+      ]
+    },
+    {
+      "code": "viewer/projected-text-readability",
+      "severity": "error",
+      "message": "Projected context text is below the readability floor at 1440x900.",
+      "subject": {
+        "artifact": "D:\\Cursos\\SpringBoot_Galaxy_112026\\PROYECTO_FINAL\\01_database\\.archify\\workflow-gestion-envios-20261125-124314\\gestion-envios.html",
+        "viewport": {
+          "width": 1440,
+          "height": 900,
+          "theme": "light"
+        }
+      },
+      "evidence": {
+        "text": "Descripción y peso de cada uno",
+        "detail": "context",
+        "owner": {
+          "kind": "node",
+          "id": "registrar_paquetes"
+        },
+        "minimumProjectedNodeTextPx": 5.952353780313837,
+        "minimumRequiredNodeTextPx": 6
+      },
+      "supportedFixes": [
+        "increase projected node text to at least 6px at 1440x900, then rerun browser-check"
+      ]
+    }
+  ],
+  "evidence": {
+    "receipt": "D:\\Cursos\\SpringBoot_Galaxy_112026\\PROYECTO_FINAL\\01_database\\.archify\\workflow-gestion-envios-20261125-124314\\gestion-envios.finalize.json",
+    "summaryReceipt": "D:\\Cursos\\SpringBoot_Galaxy_112026\\PROYECTO_FINAL\\01_database\\.archify\\workflow-gestion-envios-20261125-124314\\gestion-envios.finalize-summary.json",
+    "browserCheckReceipt": "D:\\Cursos\\SpringBoot_Galaxy_112026\\PROYECTO_FINAL\\01_database\\.archify\\workflow-gestion-envios-20261125-124314\\gestion-envios.browser-check.json"
+  },
+  "visualReview": "not-requested",
+  "failedStage": "browser-check",
+  "finishedAt": "2026-11-25T17:49:45.820Z",
+  "durationMs": 9765,
+  "update": {
+    "status": "current",
+    "installedVersion": "3.3.2",
+    "availableVersion": "3.3.1",
+    "releaseNotes": null,
+    "checkedAt": "2026-11-25T17:44:05.590Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  }
+}

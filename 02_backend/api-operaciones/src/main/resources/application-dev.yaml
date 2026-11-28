@@ -1,0 +1,13 @@
+server:
+  servlet:
+    context-path: /api
+  port: 8081
+spring:
+  application:
+    name: api-operaciones
+  datasource:
+    url: jdbc:postgresql://localhost:5432/db_gestion_envios
+    username: postgres
+    password: Abcd.123
+  jpa:
+    show-sql: true

@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "workflow",
+  "quality": "standard",
+  "specification": {
+    "path": "D:\\Cursos\\SpringBoot_Galaxy_112026\\PROYECTO_FINAL\\01_database\\.archify\\workflow-gestion-envios-20261125-124314\\candidate.json",
+    "sha256": "733c7c43041bff6cb589c9158d7d769f3c2f415147b53381a50877dc41dbbfae",
+    "bytes": 7075
+  },
+  "artifact": {
+    "path": "D:\\Cursos\\SpringBoot_Galaxy_112026\\PROYECTO_FINAL\\01_database\\.archify\\workflow-gestion-envios-20261125-124314\\gestion-envios.html",
+    "sha256": "a30c5c8e47d16b105a93d1c1a9a685e5c428307b5db56ae704f22ec0c726fc31",
+    "bytes": 971918
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "D:\\Cursos\\SpringBoot_Galaxy_112026\\PROYECTO_FINAL\\01_database\\.archify\\workflow-gestion-envios-20261125-124314\\review-2\\gestion-envios.finalize.json",
+    "summaryReceipt": "D:\\Cursos\\SpringBoot_Galaxy_112026\\PROYECTO_FINAL\\01_database\\.archify\\workflow-gestion-envios-20261125-124314\\review-2\\gestion-envios.finalize-summary.json",
+    "browserCheckReceipt": "D:\\Cursos\\SpringBoot_Galaxy_112026\\PROYECTO_FINAL\\01_database\\.archify\\workflow-gestion-envios-20261125-124314\\review-2\\gestion-envios.browser-check.json"
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.3.2",
+    "availableVersion": "3.3.1",
+    "releaseNotes": null,
+    "checkedAt": "2026-11-25T17:44:05.590Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 10954,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  }
+}

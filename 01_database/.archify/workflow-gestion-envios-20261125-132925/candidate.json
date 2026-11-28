@@ -1,0 +1,45 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Gestión y seguimiento de envíos",
+    "locale": "es",
+    "quality_profile": "showcase",
+    "output": ".archify/workflow-gestion-envios-20261125-132925/gestion-envios.html",
+    "legend": { "mode": "hidden" }
+  },
+  "lanes": [
+    { "id": "operador", "label": "Operador" },
+    { "id": "repartidor", "label": "Repartidor" }
+  ],
+  "mainPath": [
+    "inicio", "envio", "decision_paquetes", "manifiesto",
+    "consultar", "entrega", "decision_entrega", "fin"
+  ],
+  "nodes": [
+    { "id": "inicio", "lane": "operador", "col": 0, "yOffset": -40, "type": "external", "icon": "start", "label": "Inicio" },
+    { "id": "envio", "lane": "operador", "col": 1, "yOffset": -40, "type": "external", "icon": "person", "label": "Registrar envío", "sublabel": "Cliente y datos" },
+    { "id": "decision_paquetes", "lane": "operador", "col": 2, "yOffset": -40, "type": "external", "icon": "decision", "label": "¿Varios paquetes?" },
+    { "id": "paquetes", "lane": "operador", "col": 2, "yOffset": 40, "type": "external", "icon": "person", "label": "Registrar paquetes", "sublabel": "Contenido y cantidad" },
+    { "id": "manifiesto", "lane": "operador", "col": 3, "yOffset": -40, "type": "external", "icon": "person", "label": "Crear manifiesto", "sublabel": "Repartidor y envíos" },
+
+    { "id": "consultar", "lane": "repartidor", "col": 3, "yOffset": -40, "type": "frontend", "icon": "person", "label": "Consultar envíos", "sublabel": "Asignados en su app" },
+    { "id": "entrega", "lane": "repartidor", "col": 4, "yOffset": -40, "type": "frontend", "icon": "person", "label": "Realizar entrega" },
+    { "id": "decision_entrega", "lane": "repartidor", "col": 4, "yOffset": 40, "type": "frontend", "icon": "decision", "label": "¿Entregado?" },
+    { "id": "no_entregado", "lane": "repartidor", "col": 5, "yOffset": 40, "type": "frontend", "icon": "person", "label": "Registrar no entregado", "sublabel": "Novedad" },
+    { "id": "fin", "lane": "repartidor", "col": 5, "yOffset": -40, "type": "frontend", "icon": "stop", "label": "Fin" }
+  ],
+  "edges": [
+    { "from": "inicio", "to": "envio" },
+    { "from": "envio", "to": "decision_paquetes" },
+    { "from": "decision_paquetes", "to": "paquetes", "label": "Sí" },
+    { "from": "decision_paquetes", "to": "manifiesto", "label": "No" },
+    { "from": "paquetes", "to": "manifiesto" },
+    { "from": "manifiesto", "to": "consultar" },
+    { "from": "consultar", "to": "entrega" },
+    { "from": "entrega", "to": "decision_entrega" },
+    { "from": "decision_entrega", "to": "fin", "label": "Sí" },
+    { "from": "decision_entrega", "to": "no_entregado", "label": "No" },
+    { "from": "no_entregado", "to": "fin" }
+  ]
+}

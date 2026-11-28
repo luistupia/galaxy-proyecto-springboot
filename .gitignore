@@ -1,0 +1,117 @@
+# ============================================================
+# .gitignore — Proyecto Final (Spring Boot + PostgreSQL)
+# ============================================================
+
+# ---------- Maven / Java ----------
+target/
+!.mvn/wrapper/maven-wrapper.jar
+!.mvn/wrapper/maven-wrapper.properties
+
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+dependency-reduced-pom.xml
+buildNumber.properties
+.mvn/timing.properties
+.mvn/wrapper/maven-wrapper.properties
+
+# Compilados
+*.class
+*.jar
+*.war
+*.ear
+*.nar
+
+# ---------- Logos y temporal ----------
+*.log
+logs/
+log/
+*.tmp
+*.swp
+*.swo
+*~
+
+# ---------- Enmascarado / Cobertura de pruebas ----------
+*.exec
+*.coverage
+jacoco.exec
+coverage/
+test-output/
+
+# ---------- IDE: IntelliJ IDEA ----------
+.idea/
+*.iws
+*.iml
+*.ipr
+out/
+
+# ---------- IDE: Eclipse ----------
+.classpath
+.project
+.settings/
+bin/
+
+# ---------- IDE: VS Code ----------
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+
+# ---------- Sistema operativo ----------
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.lnk
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Linux
+*~
+
+# ---------- Spring Boot / Java runtime ----------
+*.pid
+spring-shell.log
+
+# ---------- Secrets y configuración local ----------
+# Nunca subir credenciales reales ni overrides locales
+application-local.yaml
+application-local.yml
+application-local.properties
+application-*.local.*
+*.local.yaml
+*.local.yml
+.env
+.env.*
+!.env.example
+secrets.yaml
+secrets.yml
+credentials.json
+*.pem
+*.key
+*.p12
+*.jks
+!*.jks.example
+
+# ---------- Base de datos (dumps / backups) ----------
+*.sql.gz
+*.sql.zip
+dump/
+backups/
+
+# ---------- Frontend (si se añade más adelante) ----------
+node_modules/
+dist/
+build/
+.npm
+.pnpm-store/
+.cache/
+.parcel-cache/

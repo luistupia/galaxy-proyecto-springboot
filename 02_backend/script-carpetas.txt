@@ -1,0 +1,20 @@
+$feature = "empleados"
+$base = "src/main/java/com/gestionenvios/operaciones/$feature"
+
+$carpetas = @(
+    "application/port/in"
+    "application/port/out"
+    "application/service"
+    "domain/exception"
+    "domain/model"
+    "infrastructure/persistence/entity"
+    "infrastructure/persistence/mapper"
+    "infrastructure/persistence/repository"
+    "infrastructure/rest/dto"
+    "infrastructure/rest/exception"
+    "infrastructure/rest/mapper"
+)
+
+foreach ($carpeta in $carpetas) {
+    New-Item -ItemType Directory -Path "$base/$carpeta" -Force | Out-Null
+}

@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "3cc5fa26-cc9b-4cc4-b613-09d1ad5d478b",
+  "status": "current",
+  "command": "deliver",
+  "type": "workflow",
+  "input": "D:\\Cursos\\SpringBoot_Galaxy_112026\\PROYECTO_FINAL\\01_database\\.archify\\workflow-gestion-envios-20261125-124314\\candidate.json",
+  "output": "D:\\Cursos\\SpringBoot_Galaxy_112026\\PROYECTO_FINAL\\01_database\\.archify\\workflow-gestion-envios-20261125-124314\\gestion-envios.html",
+  "specification": {
+    "sha256": "bd9e9a3c1b9da36770bce0dbf4acf30ee2051c3c26958048bfd5144bdf71eaa5",
+    "bytes": 3505
+  },
+  "artifact": {
+    "sha256": "8af3569faa13758e8674992c83795dfb0777c7d751e5fa123f49b441d5fb1a98",
+    "bytes": 944691
+  }
+}
