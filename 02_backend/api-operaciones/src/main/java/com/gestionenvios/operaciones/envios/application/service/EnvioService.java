@@ -1,6 +1,7 @@
 package com.gestionenvios.operaciones.envios.application.service;
 
 import com.gestionenvios.operaciones.envios.application.model.EnvioDetalle;
+import com.gestionenvios.operaciones.envios.application.model.EnvioListado;
 import com.gestionenvios.operaciones.envios.application.port.in.EnvioUseCase;
 import com.gestionenvios.operaciones.envios.application.port.out.*;
 import com.gestionenvios.operaciones.envios.domain.exception.EnvioNoAdmitePaquetesException;
@@ -12,10 +13,13 @@ import com.gestionenvios.operaciones.envios.domain.model.Envio;
 import com.gestionenvios.operaciones.envios.domain.model.EstadoEnvio;
 import com.gestionenvios.operaciones.envios.domain.model.MovimientoEnvio;
 import com.gestionenvios.operaciones.envios.domain.model.Paquete;
+import com.gestionenvios.operaciones.shared.model.Pagina;
+
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.OffsetDateTime;
 import java.util.List;
 
 @Service
@@ -156,5 +160,27 @@ public class EnvioService implements EnvioUseCase {
         Envio guardado = envioRepositoryPort.guardarEnvio(actualizado);
 
         return new EnvioDetalle(guardado, null);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public Pagina<EnvioListado> listarEnvios(
+            String filtro,
+            EstadoEnvio estado,
+            String ciudadEntrega,
+            OffsetDateTime fechaDesde,
+            OffsetDateTime fechaHasta,
+            int numeroPagina,
+            int tamanioPagina) {
+
+        return envioRepositoryPort.listarEnvios(
+                filtro,
+                estado,
+                ciudadEntrega,
+                fechaDesde,
+                fechaHasta,
+                numeroPagina,
+                tamanioPagina
+        );
     }
 }

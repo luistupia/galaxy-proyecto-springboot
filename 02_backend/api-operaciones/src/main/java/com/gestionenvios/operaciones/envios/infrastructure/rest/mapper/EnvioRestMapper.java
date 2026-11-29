@@ -1,9 +1,11 @@
 package com.gestionenvios.operaciones.envios.infrastructure.rest.mapper;
 
 import com.gestionenvios.operaciones.envios.application.model.EnvioDetalle;
+import com.gestionenvios.operaciones.envios.application.model.EnvioListado;
 import com.gestionenvios.operaciones.envios.domain.model.Envio;
 import com.gestionenvios.operaciones.envios.domain.model.Paquete;
 import com.gestionenvios.operaciones.envios.infrastructure.rest.dto.ActualizarDestinatarioRequest;
+import com.gestionenvios.operaciones.envios.infrastructure.rest.dto.EnvioListadoResponse;
 import com.gestionenvios.operaciones.envios.infrastructure.rest.dto.EnvioResponse;
 import com.gestionenvios.operaciones.envios.infrastructure.rest.dto.PaqueteResponse;
 import com.gestionenvios.operaciones.envios.infrastructure.rest.dto.RegistrarEnvioRequest;
@@ -41,4 +43,6 @@ public interface EnvioRestMapper {
     @Mapping(target = "ciudadEntrega", source = "ciudadEntrega")
     @Mapping(target = "referenciaEntrega", source = "referenciaEntrega")
     Envio toDomain(ActualizarDestinatarioRequest request);
+
+    EnvioListadoResponse toResponse(EnvioListado listado);
 }

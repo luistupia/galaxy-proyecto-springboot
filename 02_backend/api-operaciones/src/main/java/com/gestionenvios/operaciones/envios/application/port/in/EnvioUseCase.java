@@ -1,9 +1,13 @@
 package com.gestionenvios.operaciones.envios.application.port.in;
 
 import com.gestionenvios.operaciones.envios.application.model.EnvioDetalle;
+import com.gestionenvios.operaciones.envios.application.model.EnvioListado;
 import com.gestionenvios.operaciones.envios.domain.model.Envio;
+import com.gestionenvios.operaciones.envios.domain.model.EstadoEnvio;
 import com.gestionenvios.operaciones.envios.domain.model.Paquete;
+import com.gestionenvios.operaciones.shared.model.Pagina;
 
+import java.time.OffsetDateTime;
 import java.util.List;
 
 public interface EnvioUseCase {
@@ -23,4 +27,14 @@ public interface EnvioUseCase {
     EnvioDetalle actualizarDestinatario(
             String codigoSeguimiento,
             Envio datosDestinatario);
+
+    Pagina<EnvioListado> listarEnvios(
+        String filtro,
+        EstadoEnvio estado,
+        String ciudadEntrega,
+        OffsetDateTime fechaDesde,
+        OffsetDateTime fechaHasta,
+        int numeroPagina,
+        int tamanioPagina
+    );
 }
