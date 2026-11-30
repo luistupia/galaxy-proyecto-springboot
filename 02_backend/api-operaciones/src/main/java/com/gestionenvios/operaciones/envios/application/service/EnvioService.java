@@ -21,6 +21,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.time.OffsetDateTime;
 import java.util.List;
+import java.util.UUID;
 
 @Service
 @RequiredArgsConstructor
@@ -182,5 +183,40 @@ public class EnvioService implements EnvioUseCase {
                 numeroPagina,
                 tamanioPagina
         );
+    }
+
+    @Override
+    @Transactional
+    public void asignarEnviosAManifiesto(
+            UUID manifiestoId,
+            List<String> codigosSeguimiento,
+            UUID registradoPor) {
+
+        if (!consultarOperadorEnvioPort.existeOperadorActivo(registradoPor)) {
+            throw RegistroEnvioInvalidoException.operadorNoValido();
+        }
+
+        var codigos = codigosSeguimiento.stream()
+                .distinct()
+                .sorted()
+                .toList();
+
+        for (String codigo : codigos) {
+            Envio envio = envioRepositoryPort
+                    .buscarEnvioPorCodigoParaActualizar(codigo)
+                    .orElseThrow(
+                            () -> EnvioNoEncontradoException
+                                    .porCodigoSeguimiento(codigo));
+
+            Envio asignado = envio.asignarARepartidor();
+            envioRepositoryPort.guardarEnvio(asignado);
+
+            MovimientoEnvio movimiento = MovimientoEnvio.registrarAsignacion(
+                    envio.getId(),
+                    manifiestoId,
+                    registradoPor);
+
+            movimientoEnvioRepositoryPort.guardarMovimiento(movimiento);
+        }
     }
 }

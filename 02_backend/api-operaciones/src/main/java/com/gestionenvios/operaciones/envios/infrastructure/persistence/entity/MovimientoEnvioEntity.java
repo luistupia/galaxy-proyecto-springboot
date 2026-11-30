@@ -27,7 +27,7 @@ public class MovimientoEnvioEntity {
     private UUID manifiestoId;
 
     @Enumerated(EnumType.STRING)
-    @Column(nullable = false, length = 20)
+    @Column(nullable = false, length = 30)
     private EstadoEnvio estado;
 
     @Column(name = "registrado_por", nullable = false)

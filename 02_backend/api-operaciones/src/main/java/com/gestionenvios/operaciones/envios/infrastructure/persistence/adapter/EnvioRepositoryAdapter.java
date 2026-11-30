@@ -89,4 +89,12 @@ public class EnvioRepositoryAdapter implements EnvioRepositoryPort {
                 pagina.getTotalPages()
         );
     }
+
+    @Override
+    public Optional<Envio> buscarEnvioPorCodigoParaActualizar(
+            String codigoSeguimiento) {
+
+        return envioRepository.buscarPorCodigoParaActualizar(codigoSeguimiento)
+                .map(envioMapper::toDomain);
+    }
 }

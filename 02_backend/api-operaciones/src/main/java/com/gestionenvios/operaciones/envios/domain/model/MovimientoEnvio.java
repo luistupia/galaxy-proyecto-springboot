@@ -33,4 +33,20 @@ public class MovimientoEnvio {
                 null,
                 OffsetDateTime.now());
     }
+
+    public static MovimientoEnvio registrarAsignacion(
+            UUID envioId,
+            UUID manifiestoId,
+            UUID registradoPor) {
+
+        return new MovimientoEnvio(
+                null,
+                envioId,
+                manifiestoId,
+                EstadoEnvio.ASIGNADO_A_REPARTIDOR,
+                registradoPor,
+                null,
+                "Asignado a repartidor",
+                OffsetDateTime.now());
+    }
 }

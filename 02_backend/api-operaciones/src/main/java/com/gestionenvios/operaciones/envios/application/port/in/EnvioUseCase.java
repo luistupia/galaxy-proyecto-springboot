@@ -9,6 +9,7 @@ import com.gestionenvios.operaciones.shared.model.Pagina;
 
 import java.time.OffsetDateTime;
 import java.util.List;
+import java.util.UUID;
 
 public interface EnvioUseCase {
 
@@ -37,4 +38,9 @@ public interface EnvioUseCase {
         int numeroPagina,
         int tamanioPagina
     );
+
+    void asignarEnviosAManifiesto(
+            UUID manifiestoId,
+            List<String> codigosSeguimiento,
+            UUID registradoPor);
 }

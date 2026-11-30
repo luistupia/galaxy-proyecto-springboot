@@ -1,10 +1,6 @@
 package com.gestionenvios.operaciones.envios.infrastructure.rest.exception;
 
-import com.gestionenvios.operaciones.envios.domain.exception.EnvioNoAdmitePaquetesException;
-import com.gestionenvios.operaciones.envios.domain.exception.EnvioNoEditableException;
-import com.gestionenvios.operaciones.envios.domain.exception.EnvioNoEncontradoException;
-import com.gestionenvios.operaciones.envios.domain.exception.EnvioSinContenidoException;
-import com.gestionenvios.operaciones.envios.domain.exception.RegistroEnvioInvalidoException;
+import com.gestionenvios.operaciones.envios.domain.exception.*;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
@@ -75,6 +71,22 @@ public class EnvioExceptionHandler {
         );
 
         problema.setTitle("Envío no editable");
+        problema.setInstance(URI.create(request.getRequestURI()));
+
+        return problema;
+    }
+
+    @ExceptionHandler(EnvioNoDisponibleParaDespachoException.class)
+    public ProblemDetail envioNoDisponibleParaDespacho(
+            EnvioNoDisponibleParaDespachoException exception,
+            HttpServletRequest request) {
+
+        ProblemDetail problema = ProblemDetail.forStatusAndDetail(
+                HttpStatus.CONFLICT,
+                exception.getMessage()
+        );
+
+        problema.setTitle("Envío no disponible para despacho");
         problema.setInstance(URI.create(request.getRequestURI()));
 
         return problema;

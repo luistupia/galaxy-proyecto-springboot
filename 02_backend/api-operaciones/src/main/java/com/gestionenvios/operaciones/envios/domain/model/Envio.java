@@ -6,6 +6,8 @@ import lombok.Getter;
 import java.time.OffsetDateTime;
 import java.util.UUID;
 
+import com.gestionenvios.operaciones.envios.domain.exception.EnvioNoDisponibleParaDespachoException;
+
 @Getter
 @AllArgsConstructor
 public class Envio {
@@ -70,6 +72,27 @@ public class Envio {
                 ciudadEntrega,
                 referenciaEntrega,
                 this.estado,
+                this.registradoPor,
+                this.fechaRegistro);
+    }
+
+    public Envio asignarARepartidor() {
+        if (this.estado != EstadoEnvio.INGRESADO) {
+            throw new EnvioNoDisponibleParaDespachoException(this.codigoSeguimiento);
+        }
+
+        return new Envio(
+                this.id,
+                this.codigoSeguimiento,
+                this.clienteId,
+                this.nombreRemitente,
+                this.contenido,
+                this.nombreDestinatario,
+                this.telefonoDestinatario,
+                this.direccionEntrega,
+                this.ciudadEntrega,
+                this.referenciaEntrega,
+                EstadoEnvio.ASIGNADO_A_REPARTIDOR,
                 this.registradoPor,
                 this.fechaRegistro);
     }

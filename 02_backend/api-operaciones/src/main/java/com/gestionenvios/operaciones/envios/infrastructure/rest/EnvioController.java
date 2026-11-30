@@ -257,12 +257,12 @@ public class EnvioController {
             @RequestParam(required = false) EstadoEnvio estado,
 
             @Parameter(description = "Ciudad de entrega", example = "Lima")
-            @RequestParam(name = "ciudadEntrega", required = false)
+            @RequestParam(required = false)
             String ciudadEntrega,
 
             @Parameter(
                     description = "Fecha inicial",
-                    example = "2026-11-28T00:00:00-05:00"
+                    example = "2026-11-28"
             )
             @RequestParam(required = false)
             @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)
@@ -270,7 +270,7 @@ public class EnvioController {
 
             @Parameter(
                     description = "Fecha final",
-                    example = "2026-11-29T00:00:00-05:00"
+                    example = "2026-11-29"
             )
             @RequestParam(required = false)
             @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME)

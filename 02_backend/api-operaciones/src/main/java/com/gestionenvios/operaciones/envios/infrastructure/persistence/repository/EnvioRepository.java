@@ -4,9 +4,12 @@ import com.gestionenvios.operaciones.envios.domain.model.EstadoEnvio;
 import com.gestionenvios.operaciones.envios.infrastructure.persistence.entity.EnvioEntity;
 import com.gestionenvios.operaciones.envios.infrastructure.persistence.projection.EnvioListadoProjection;
 
+import jakarta.persistence.LockModeType;
+
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Lock;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
@@ -33,19 +36,16 @@ public interface EnvioRepository extends JpaRepository<EnvioEntity, UUID> {
             FROM EnvioEntity e
             JOIN ClienteEntity c ON c.id = e.clienteId
             WHERE (
-                e.codigoSeguimiento LIKE CONCAT('%', :filtro, '%')
-                OR LOWER(e.nombreDestinatario)
-                    LIKE LOWER(CONCAT('%', :filtro, '%'))
-                OR LOWER(c.nombreCompleto)
-                    LIKE LOWER(CONCAT('%', :filtro, '%'))
+                :filtro IS NULL
+                OR :filtro = ''
+                OR LOWER(e.codigoSeguimiento)  LIKE LOWER(CONCAT('%', :filtro, '%'))
+                OR LOWER(e.nombreDestinatario) LIKE LOWER(CONCAT('%', :filtro, '%'))
+                OR LOWER(c.nombreCompleto)     LIKE LOWER(CONCAT('%', :filtro, '%'))
             )
             AND (:estado IS NULL OR e.estado = :estado)
-            AND (
-                :ciudadEntrega IS NULL
-                OR LOWER(e.ciudadEntrega) = LOWER(:ciudadEntrega)
-            )
-            AND (:fechaDesde IS NULL OR e.fechaRegistro >= :fechaDesde)
-            AND (:fechaHasta IS NULL OR e.fechaRegistro < :fechaHasta)
+            AND (:ciudadEntrega IS NULL OR LOWER(e.ciudadEntrega) = LOWER(:ciudadEntrega))
+            AND (CAST(:fechaDesde AS OffsetDateTime) IS NULL OR e.fechaRegistro >= :fechaDesde)
+            AND (CAST(:fechaHasta AS OffsetDateTime) IS NULL OR e.fechaRegistro <  :fechaHasta)
             """)
     Page<EnvioListadoProjection> buscarEnvios(
             @Param("filtro") String filtro,
@@ -54,5 +54,14 @@ public interface EnvioRepository extends JpaRepository<EnvioEntity, UUID> {
             @Param("fechaDesde") OffsetDateTime fechaDesde,
             @Param("fechaHasta") OffsetDateTime fechaHasta,
             Pageable paginacion
+    );
+
+    @Lock(LockModeType.PESSIMISTIC_WRITE)
+    @Query("""
+            SELECT e FROM EnvioEntity e
+            WHERE e.codigoSeguimiento = :codigoSeguimiento
+            """)
+    Optional<EnvioEntity> buscarPorCodigoParaActualizar(
+            @Param("codigoSeguimiento") String codigoSeguimiento
     );
 }
