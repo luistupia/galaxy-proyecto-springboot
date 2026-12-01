@@ -1,5 +1,6 @@
 package com.gestionenvios.operaciones.despacho.infrastructure.rest.exception;
 
+import com.gestionenvios.operaciones.despacho.domain.exception.CierreManifiestoInvalidoException;
 import com.gestionenvios.operaciones.despacho.domain.exception.InicioRepartoInvalidoException;
 import com.gestionenvios.operaciones.despacho.domain.exception.ManifiestoNoEncontradoException;
 import com.gestionenvios.operaciones.despacho.domain.exception.RegistroEntregaInvalidoException;
@@ -87,6 +88,21 @@ public class DespachoExceptionHandler {
                 exception.getMessage());
 
         problema.setTitle("No se puede registrar la entrega");
+        problema.setInstance(URI.create(request.getRequestURI()));
+
+        return problema;
+    }
+
+    @ExceptionHandler(CierreManifiestoInvalidoException.class)
+    public ProblemDetail cierreManifiestoInvalido(
+            CierreManifiestoInvalidoException exception,
+            HttpServletRequest request) {
+
+        ProblemDetail problema = ProblemDetail.forStatusAndDetail(
+                HttpStatus.CONFLICT,
+                exception.getMessage());
+
+        problema.setTitle("No se puede cerrar el manifiesto");
         problema.setInstance(URI.create(request.getRequestURI()));
 
         return problema;

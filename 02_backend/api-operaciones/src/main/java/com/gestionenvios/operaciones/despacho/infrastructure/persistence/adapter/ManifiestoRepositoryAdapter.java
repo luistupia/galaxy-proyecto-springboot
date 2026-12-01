@@ -84,4 +84,9 @@ public class ManifiestoRepositoryAdapter implements ManifiestoRepositoryPort {
         return manifiestoRepository.buscarParaActualizar(manifiestoId)
                 .map(manifiestoMapper::toDomain);
     }
+
+    @Override
+    public long contarEnviosFinalizados(UUID manifiestoId) {
+        return manifiestoRepository.contarEnviosFinalizados(manifiestoId);
+    }
 }

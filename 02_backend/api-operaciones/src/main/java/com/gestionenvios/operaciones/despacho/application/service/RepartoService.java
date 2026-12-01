@@ -4,6 +4,7 @@ import com.gestionenvios.operaciones.despacho.application.port.in.RepartoUseCase
 import com.gestionenvios.operaciones.despacho.application.port.out.ConsultarRepartidorDespachoPort;
 import com.gestionenvios.operaciones.despacho.application.port.out.ManifiestoRepositoryPort;
 import com.gestionenvios.operaciones.despacho.application.port.out.RepartoEnviosPort;
+import com.gestionenvios.operaciones.despacho.domain.exception.CierreManifiestoInvalidoException;
 import com.gestionenvios.operaciones.despacho.domain.exception.InicioRepartoInvalidoException;
 import com.gestionenvios.operaciones.despacho.domain.exception.ManifiestoNoEncontradoException;
 import com.gestionenvios.operaciones.despacho.domain.exception.RegistroEntregaInvalidoException;
@@ -156,5 +157,40 @@ public class RepartoService implements RepartoUseCase {
         }
 
         return envio;
+    }
+
+    @Override
+    @Transactional
+    public Manifiesto cerrarManifiesto(
+            UUID manifiestoId,
+            UUID repartidorId) {
+
+        if (!consultarRepartidorDespachoPort.existeRepartidorActivo(repartidorId)) {
+            throw new CierreManifiestoInvalidoException(
+                    "El repartidor no existe o está inactivo");
+        }
+
+        Manifiesto manifiesto = manifiestoRepositoryPort
+                .buscarManifiestoParaActualizar(manifiestoId)
+                .orElseThrow(
+                        () -> ManifiestoNoEncontradoException.porId(manifiestoId));
+
+        if (!manifiesto.getRepartidorId().equals(repartidorId)) {
+            throw new CierreManifiestoInvalidoException(
+                    "El manifiesto pertenece a otro repartidor");
+        }
+
+        Manifiesto cerrado = manifiesto.cerrar();
+
+        long finalizados = manifiestoRepositoryPort
+                .contarEnviosFinalizados(manifiestoId);
+
+        if (manifiesto.getTotalEnvios() <= 0
+                || finalizados != manifiesto.getTotalEnvios()) {
+            throw new CierreManifiestoInvalidoException(
+                    "Todos los envíos deben tener un resultado antes de cerrar");
+        }
+
+        return manifiestoRepositoryPort.guardarManifiesto(cerrado);
     }
 }

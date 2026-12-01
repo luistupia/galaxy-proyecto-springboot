@@ -2,6 +2,7 @@ package com.gestionenvios.operaciones.envios.application.port.in;
 
 import com.gestionenvios.operaciones.envios.application.model.EnvioDetalle;
 import com.gestionenvios.operaciones.envios.application.model.EnvioListado;
+import com.gestionenvios.operaciones.envios.application.model.EnvioTracking;
 import com.gestionenvios.operaciones.envios.domain.model.Envio;
 import com.gestionenvios.operaciones.envios.domain.model.EstadoEnvio;
 import com.gestionenvios.operaciones.envios.domain.model.Paquete;
@@ -42,4 +43,6 @@ public interface EnvioUseCase {
             UUID manifiestoId,
             List<String> codigosSeguimiento,
             UUID registradoPor);
+
+    EnvioTracking consultarTracking(String codigoSeguimiento);
 }

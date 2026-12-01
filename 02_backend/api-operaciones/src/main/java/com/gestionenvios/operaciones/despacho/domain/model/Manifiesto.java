@@ -8,6 +8,7 @@ import java.util.UUID;
 
 import com.gestionenvios.operaciones.despacho.domain.exception.InicioRepartoInvalidoException;
 import com.gestionenvios.operaciones.despacho.domain.exception.RetiroManifiestoInvalidoException;
+import com.gestionenvios.operaciones.despacho.domain.exception.CierreManifiestoInvalidoException;
 
 @Getter
 @AllArgsConstructor
@@ -71,6 +72,22 @@ public class Manifiesto {
                 EstadoManifiesto.EN_RUTA,
                 this.fechaCreacion,
                 OffsetDateTime.now(),
+                this.totalEnvios);
+    }
+
+    public Manifiesto cerrar() {
+        if (this.estado != EstadoManifiesto.EN_RUTA) {
+            throw new CierreManifiestoInvalidoException(
+                    "El manifiesto debe estar EN_RUTA para cerrarlo");
+        }
+
+        return new Manifiesto(
+                this.id,
+                this.repartidorId,
+                this.zona,                
+                EstadoManifiesto.CERRADO,
+                this.fechaCreacion,
+                this.fechaSalida,
                 this.totalEnvios);
     }
 }

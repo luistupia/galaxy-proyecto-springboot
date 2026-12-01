@@ -2,6 +2,7 @@ package com.gestionenvios.operaciones.envios.application.service;
 
 import com.gestionenvios.operaciones.envios.application.model.EnvioDetalle;
 import com.gestionenvios.operaciones.envios.application.model.EnvioListado;
+import com.gestionenvios.operaciones.envios.application.model.EnvioTracking;
 import com.gestionenvios.operaciones.envios.application.port.in.EnvioUseCase;
 import com.gestionenvios.operaciones.envios.application.port.out.*;
 import com.gestionenvios.operaciones.envios.domain.exception.EnvioNoAdmitePaquetesException;
@@ -219,4 +220,25 @@ public class EnvioService implements EnvioUseCase {
         }
     }
 
+    @Override
+    @Transactional(readOnly = true)
+    public EnvioTracking consultarTracking(String codigoSeguimiento) {
+
+        var envio = envioRepositoryPort
+                .buscarEnvioPorCodigoSeguimiento(codigoSeguimiento)
+                .orElseThrow(
+                        () -> EnvioNoEncontradoException
+                                .porCodigoSeguimiento(codigoSeguimiento));
+
+        var paquetes = paqueteRepositoryPort
+                .listarPaquetesPorEnvioId(envio.getId());
+
+        var movimientos = movimientoEnvioRepositoryPort
+                .listarMovimientosPorCodigoSeguimiento(codigoSeguimiento);
+
+        return new EnvioTracking(
+                envio,
+                paquetes,
+                movimientos);
+    }
 }

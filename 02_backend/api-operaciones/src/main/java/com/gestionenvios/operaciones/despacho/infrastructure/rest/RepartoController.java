@@ -1,6 +1,7 @@
 package com.gestionenvios.operaciones.despacho.infrastructure.rest;
 
 import com.gestionenvios.operaciones.despacho.application.port.in.RepartoUseCase;
+import com.gestionenvios.operaciones.despacho.infrastructure.rest.dto.CerrarManifiestoRequest;
 import com.gestionenvios.operaciones.despacho.infrastructure.rest.dto.IniciarRepartoRequest;
 import com.gestionenvios.operaciones.despacho.infrastructure.rest.dto.ManifiestoResponse;
 import com.gestionenvios.operaciones.despacho.infrastructure.rest.dto.RegistrarEntregaRequest;
@@ -105,5 +106,28 @@ public class RepartoController {
                         HttpStatus.OK.value(),
                         "No entrega registrada correctamente",
                         null));
+    }
+
+    @Operation(summary = "Cerrar manifiesto", description = "Cierra el manifiesto cuando todos sus envíos tienen resultado.")
+    @ApiResponses({
+            @ApiResponse(responseCode = "200", description = "Manifiesto cerrado"),
+            @ApiResponse(responseCode = "400", description = "Datos inválidos", content = @Content(mediaType = "application/problem+json", schema = @Schema(implementation = ProblemDetail.class))),
+            @ApiResponse(responseCode = "404", description = "Manifiesto no encontrado", content = @Content(mediaType = "application/problem+json", schema = @Schema(implementation = ProblemDetail.class))),
+            @ApiResponse(responseCode = "409", description = "El manifiesto no permite el cierre", content = @Content(mediaType = "application/problem+json", schema = @Schema(implementation = ProblemDetail.class)))
+    })
+    @PostMapping("/{id}/cierre")
+    public ResponseEntity<BaseResult<ManifiestoResponse>> cerrarManifiesto(
+            @Parameter(description = "ID del manifiesto") @PathVariable("id") UUID manifiestoId,
+            @Valid @RequestBody CerrarManifiestoRequest request) {
+
+        var manifiesto = repartoUseCase.cerrarManifiesto(
+                manifiestoId,
+                request.repartidorId());
+
+        return ResponseEntity.ok(
+                new BaseResult<>(
+                        HttpStatus.OK.value(),
+                        "Manifiesto cerrado correctamente",
+                        manifiestoRestMapper.toResponse(manifiesto)));
     }
 }

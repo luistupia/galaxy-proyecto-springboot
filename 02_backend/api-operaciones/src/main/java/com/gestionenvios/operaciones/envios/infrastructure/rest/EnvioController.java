@@ -9,6 +9,7 @@ import com.gestionenvios.operaciones.envios.domain.model.Paquete;
 import com.gestionenvios.operaciones.envios.infrastructure.rest.dto.ActualizarDestinatarioRequest;
 import com.gestionenvios.operaciones.envios.infrastructure.rest.dto.EnvioListadoResponse;
 import com.gestionenvios.operaciones.envios.infrastructure.rest.dto.EnvioResponse;
+import com.gestionenvios.operaciones.envios.infrastructure.rest.dto.EnvioTrackingResponse;
 import com.gestionenvios.operaciones.envios.infrastructure.rest.dto.PaqueteResponse;
 import com.gestionenvios.operaciones.envios.infrastructure.rest.dto.RegistrarEnvioRequest;
 import com.gestionenvios.operaciones.envios.infrastructure.rest.dto.RegistrarPaqueteRequest;
@@ -199,5 +200,23 @@ public class EnvioController {
                         HttpStatus.OK.value(),
                         "Consulta de envíos realizada correctamente",
                         response));
+    }
+
+    @Operation(summary = "Consultar tracking", description = "Obtiene el envío, sus paquetes y el historial de movimientos.")
+    @ApiResponses({
+            @ApiResponse(responseCode = "200", description = "Tracking encontrado"),
+            @ApiResponse(responseCode = "404", description = "Envío no encontrado", content = @Content(mediaType = "application/problem+json", schema = @Schema(implementation = ProblemDetail.class)))
+    })
+    @GetMapping("/{codigoSeguimiento}/tracking")
+    public ResponseEntity<BaseResult<EnvioTrackingResponse>> consultarTracking(
+            @Parameter(description = "Código de seguimiento", example = "1000000001") @PathVariable("codigoSeguimiento") String codigoSeguimiento) {
+
+        var tracking = envioUseCase.consultarTracking(codigoSeguimiento);
+
+        return ResponseEntity.ok(
+                new BaseResult<>(
+                        HttpStatus.OK.value(),
+                        "Tracking consultado correctamente",
+                        envioRestMapper.toResponse(tracking)));
     }
 }

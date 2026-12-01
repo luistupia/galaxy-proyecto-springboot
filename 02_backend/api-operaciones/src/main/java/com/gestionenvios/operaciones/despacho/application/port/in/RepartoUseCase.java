@@ -21,4 +21,8 @@ public interface RepartoUseCase {
             String codigoSeguimiento,
             UUID repartidorId,
             String observacion);
+
+    Manifiesto cerrarManifiesto(
+            UUID manifiestoId,
+            UUID repartidorId);
 }

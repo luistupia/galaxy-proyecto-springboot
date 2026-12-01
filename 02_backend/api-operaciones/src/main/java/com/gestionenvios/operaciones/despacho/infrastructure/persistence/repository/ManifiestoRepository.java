@@ -103,4 +103,12 @@ public interface ManifiestoRepository extends JpaRepository<ManifiestoEntity, UU
             @Param("manifiestoId") UUID manifiestoId,
             @Param("repartidorId") UUID repartidorId);
 
+    @Query(value = """
+            SELECT COUNT(DISTINCT envio_id)
+            FROM movimientos_envio
+            WHERE manifiesto_id = :manifiestoId
+              AND estado IN ('ENTREGADO', 'NO_ENTREGADO')
+            """, nativeQuery = true)
+    long contarEnviosFinalizados(@Param("manifiestoId") UUID manifiestoId);
+
 }
