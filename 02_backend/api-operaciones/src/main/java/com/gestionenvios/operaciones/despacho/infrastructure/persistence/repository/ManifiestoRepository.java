@@ -11,6 +11,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Lock;
+import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
@@ -70,5 +71,36 @@ public interface ManifiestoRepository extends JpaRepository<ManifiestoEntity, UU
     @Query("SELECT m FROM ManifiestoEntity m WHERE m.id = :manifiestoId")
     Optional<ManifiestoEntity> buscarParaActualizar(
             @Param("manifiestoId") UUID manifiestoId);
+
+    @Modifying(flushAutomatically = true, clearAutomatically = true)
+    @Query(value = """
+            WITH actualizados AS (
+                UPDATE envios e
+                SET estado = 'EN_RUTA'
+                FROM movimientos_envio m
+                WHERE m.envio_id = e.id
+                  AND m.manifiesto_id = :manifiestoId
+                  AND m.estado = 'ASIGNADO_A_REPARTIDOR'
+                  AND e.estado = 'ASIGNADO_A_REPARTIDOR'
+                RETURNING e.id
+            )
+            INSERT INTO movimientos_envio (
+                envio_id,
+                manifiesto_id,
+                estado,
+                registrado_por,
+                fecha_movimiento
+            )
+            SELECT
+                id,
+                :manifiestoId,
+                'EN_RUTA',
+                :repartidorId,
+                NOW()
+            FROM actualizados
+            """, nativeQuery = true)
+    int iniciarReparto(
+            @Param("manifiestoId") UUID manifiestoId,
+            @Param("repartidorId") UUID repartidorId);
 
 }

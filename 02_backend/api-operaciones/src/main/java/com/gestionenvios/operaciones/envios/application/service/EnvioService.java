@@ -9,7 +9,6 @@ import com.gestionenvios.operaciones.envios.domain.exception.EnvioNoEditableExce
 import com.gestionenvios.operaciones.envios.domain.exception.EnvioNoEncontradoException;
 import com.gestionenvios.operaciones.envios.domain.exception.EnvioSinContenidoException;
 import com.gestionenvios.operaciones.envios.domain.exception.RegistroEnvioInvalidoException;
-import com.gestionenvios.operaciones.envios.domain.exception.RetiroEnvioDespachoInvalidoException;
 import com.gestionenvios.operaciones.envios.domain.model.Envio;
 import com.gestionenvios.operaciones.envios.domain.model.EstadoEnvio;
 import com.gestionenvios.operaciones.envios.domain.model.MovimientoEnvio;
@@ -220,36 +219,4 @@ public class EnvioService implements EnvioUseCase {
         }
     }
 
-    @Override
-    @Transactional
-    public void retirarEnvioDelManifiestoDespacho(
-            UUID manifiestoId,
-            String codigoSeguimiento,
-            UUID registradoPor) {
-
-        if (!consultarOperadorEnvioPort.existeOperadorActivo(registradoPor)) {
-            throw RegistroEnvioInvalidoException.operadorNoValido();
-        }
-
-        Envio envio = envioRepositoryPort
-                .buscarEnvioPorCodigoParaActualizar(codigoSeguimiento)
-                .orElseThrow(
-                        () -> EnvioNoEncontradoException
-                                .porCodigoSeguimiento(codigoSeguimiento));
-
-        if (!movimientoEnvioRepositoryPort.envioEstaEnManifiesto(
-                envio.getId(), manifiestoId)) {
-            throw new RetiroEnvioDespachoInvalidoException(
-                    codigoSeguimiento,
-                    manifiestoId);
-        }
-
-        Envio envioRetiradoEnvio = envio.retirarDelManifiestoDespacho();
-
-        movimientoEnvioRepositoryPort.eliminarAsignacion(
-                envio.getId(),
-                manifiestoId);
-
-        envioRepositoryPort.guardarEnvio(envioRetiradoEnvio);
-    }
 }

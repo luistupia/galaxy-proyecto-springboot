@@ -50,4 +50,53 @@ public class MovimientoEnvio {
                 OffsetDateTime.now());
     }
 
+    public static MovimientoEnvio registrarSalida(
+            UUID envioId,
+            UUID manifiestoId,
+            UUID registradoPor) {
+
+        return new MovimientoEnvio(
+                null,
+                envioId,
+                manifiestoId,
+                EstadoEnvio.EN_RUTA,
+                registradoPor,
+                null,
+                null,
+                OffsetDateTime.now());
+    }
+
+    public static MovimientoEnvio registrarEntrega(
+            UUID envioId,
+            UUID manifiestoId,
+            UUID repartidorId,
+            String recibidoPor) {
+
+        return new MovimientoEnvio(
+                null,
+                envioId,
+                manifiestoId,
+                EstadoEnvio.ENTREGADO,
+                repartidorId,
+                recibidoPor,
+                null,
+                OffsetDateTime.now());
+    }
+
+    public static MovimientoEnvio registrarNoEntrega(
+            UUID envioId,
+            UUID manifiestoId,
+            UUID repartidorId,
+            String observacion) {
+
+        return new MovimientoEnvio(
+                null,
+                envioId,
+                manifiestoId,
+                EstadoEnvio.NO_ENTREGADO,
+                repartidorId,
+                null,
+                observacion,
+                OffsetDateTime.now());
+    }
 }

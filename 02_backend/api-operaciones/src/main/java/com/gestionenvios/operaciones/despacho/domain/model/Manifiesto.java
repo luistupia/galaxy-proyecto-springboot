@@ -6,6 +6,7 @@ import lombok.Getter;
 import java.time.OffsetDateTime;
 import java.util.UUID;
 
+import com.gestionenvios.operaciones.despacho.domain.exception.InicioRepartoInvalidoException;
 import com.gestionenvios.operaciones.despacho.domain.exception.RetiroManifiestoInvalidoException;
 
 @Getter
@@ -49,5 +50,27 @@ public class Manifiesto {
                 this.fechaCreacion,
                 this.fechaSalida,
                 this.totalEnvios - 1);
+    }
+
+    public Manifiesto iniciarReparto() {
+
+        if (this.estado != EstadoManifiesto.PREPARADO) {
+            throw new InicioRepartoInvalidoException(
+                    "El manifiesto debe estar PREPARADO para iniciar reparto");
+        }
+
+        if (this.totalEnvios <= 0) {
+            throw new InicioRepartoInvalidoException(
+                    "El manifiesto debe tener al menos un envío");
+        }
+
+        return new Manifiesto(
+                this.id,
+                this.repartidorId,
+                this.zona,
+                EstadoManifiesto.EN_RUTA,
+                this.fechaCreacion,
+                OffsetDateTime.now(),
+                this.totalEnvios);
     }
 }

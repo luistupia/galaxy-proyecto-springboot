@@ -42,9 +42,4 @@ public interface EnvioUseCase {
             UUID manifiestoId,
             List<String> codigosSeguimiento,
             UUID registradoPor);
-
-    void retirarEnvioDelManifiestoDespacho(
-            UUID manifiestoId,
-            String codigoSeguimiento,
-            UUID registradoPor);
 }

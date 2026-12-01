@@ -8,6 +8,7 @@ import java.util.UUID;
 
 import com.gestionenvios.operaciones.envios.domain.exception.EnvioNoDisponibleParaDespachoException;
 import com.gestionenvios.operaciones.envios.domain.exception.RetiroEnvioDespachoInvalidoException;
+import com.gestionenvios.operaciones.envios.domain.exception.EstadoEnvioInvalidoException;
 
 @Getter
 @AllArgsConstructor
@@ -119,4 +120,35 @@ public class Envio {
                 this.fechaRegistro);
     }
 
+    public Envio registrarEntrega() {
+        return registrarGestionDespacho(EstadoEnvio.ENTREGADO);
+    }
+
+    public Envio registrarNoEntrega() {
+        return registrarGestionDespacho(EstadoEnvio.NO_ENTREGADO);
+    }
+
+    private Envio registrarGestionDespacho(EstadoEnvio nuevoEstado) {
+
+        if (this.estado != EstadoEnvio.EN_RUTA) {
+            throw new EstadoEnvioInvalidoException(
+                    "El envío " + this.codigoSeguimiento
+                            + " debe estar EN_RUTA para registrar la entrega");
+        }
+
+        return new Envio(
+                this.id,
+                this.codigoSeguimiento,
+                this.clienteId,
+                this.nombreRemitente,
+                this.contenido,
+                this.nombreDestinatario,
+                this.telefonoDestinatario,
+                this.direccionEntrega,
+                this.ciudadEntrega,
+                this.referenciaEntrega,
+                nuevoEstado,
+                this.registradoPor,
+                this.fechaRegistro);
+    }
 }

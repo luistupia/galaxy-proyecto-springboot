@@ -1,6 +1,8 @@
 package com.gestionenvios.operaciones.despacho.infrastructure.rest.exception;
 
+import com.gestionenvios.operaciones.despacho.domain.exception.InicioRepartoInvalidoException;
 import com.gestionenvios.operaciones.despacho.domain.exception.ManifiestoNoEncontradoException;
+import com.gestionenvios.operaciones.despacho.domain.exception.RegistroEntregaInvalidoException;
 import com.gestionenvios.operaciones.despacho.domain.exception.RegistroManifiestoInvalidoException;
 import com.gestionenvios.operaciones.despacho.domain.exception.RetiroManifiestoInvalidoException;
 
@@ -55,6 +57,36 @@ public class DespachoExceptionHandler {
                 exception.getMessage());
 
         problema.setTitle("No se puede retirar el envío");
+        problema.setInstance(URI.create(request.getRequestURI()));
+
+        return problema;
+    }
+
+    @ExceptionHandler(InicioRepartoInvalidoException.class)
+    public ProblemDetail inicioRepartoInvalido(
+            InicioRepartoInvalidoException exception,
+            HttpServletRequest request) {
+
+        ProblemDetail problema = ProblemDetail.forStatusAndDetail(
+                HttpStatus.CONFLICT,
+                exception.getMessage());
+
+        problema.setTitle("No se puede iniciar el reparto");
+        problema.setInstance(URI.create(request.getRequestURI()));
+
+        return problema;
+    }
+
+    @ExceptionHandler(RegistroEntregaInvalidoException.class)
+    public ProblemDetail registroEntregaInvalido(
+            RegistroEntregaInvalidoException exception,
+            HttpServletRequest request) {
+
+        ProblemDetail problema = ProblemDetail.forStatusAndDetail(
+                HttpStatus.CONFLICT,
+                exception.getMessage());
+
+        problema.setTitle("No se puede registrar la entrega");
         problema.setInstance(URI.create(request.getRequestURI()));
 
         return problema;

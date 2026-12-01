@@ -26,16 +26,4 @@ public class AsignarEnviosDespachoAdapter
                 codigosSeguimiento,
                 registradoPor);
     }
-
-    @Override
-    public void retirarEnvioDelManifiesto(
-            UUID manifiestoId,
-            String codigoSeguimiento,
-            UUID registradoPor) {
-
-        envioUseCase.retirarEnvioDelManifiestoDespacho(
-                manifiestoId,
-                codigoSeguimiento,
-                registradoPor);
-    }
 }

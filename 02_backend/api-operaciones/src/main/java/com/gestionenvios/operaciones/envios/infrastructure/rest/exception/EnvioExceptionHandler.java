@@ -67,8 +67,7 @@ public class EnvioExceptionHandler {
 
         ProblemDetail problema = ProblemDetail.forStatusAndDetail(
                 HttpStatus.CONFLICT,
-                exception.getMessage()
-        );
+                exception.getMessage());
 
         problema.setTitle("Envío no editable");
         problema.setInstance(URI.create(request.getRequestURI()));
@@ -83,8 +82,7 @@ public class EnvioExceptionHandler {
 
         ProblemDetail problema = ProblemDetail.forStatusAndDetail(
                 HttpStatus.CONFLICT,
-                exception.getMessage()
-        );
+                exception.getMessage());
 
         problema.setTitle("Envío no disponible para despacho");
         problema.setInstance(URI.create(request.getRequestURI()));
@@ -102,6 +100,21 @@ public class EnvioExceptionHandler {
                 exception.getMessage());
 
         problema.setTitle("No se puede retirar el envío");
+        problema.setInstance(URI.create(request.getRequestURI()));
+
+        return problema;
+    }
+
+    @ExceptionHandler(EstadoEnvioInvalidoException.class)
+    public ProblemDetail estadoEnvioInvalido(
+            EstadoEnvioInvalidoException exception,
+            HttpServletRequest request) {
+
+        ProblemDetail problema = ProblemDetail.forStatusAndDetail(
+                HttpStatus.CONFLICT,
+                exception.getMessage());
+
+        problema.setTitle("Estado del envío inválido");
         problema.setInstance(URI.create(request.getRequestURI()));
 
         return problema;
