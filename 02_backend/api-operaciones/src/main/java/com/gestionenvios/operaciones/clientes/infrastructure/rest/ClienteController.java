@@ -118,22 +118,9 @@ public class ClienteController {
 
             @Parameter(description = "Cantidad por página, entre 1 y 100", example = "10") @RequestParam(name = "size", defaultValue = "10") @Min(value = 1, message = "El tamaño debe ser al menos 1") @Max(value = 100, message = "El tamaño no puede superar 100") int tamanioPagina) {
 
-        Pagina<Cliente> pagina = clienteUseCase.listarClientes(
-                filtro,
-                numeroPagina - 1,
-                tamanioPagina);
-
-        var clientes = pagina.contenido()
-                .stream()
-                .map(clienteRestMapper::toResponse)
-                .toList();
-
-        Pagina<ClienteResponse> response = new Pagina<>(
-                clientes,
-                pagina.numeroPagina() + 1,
-                pagina.tamanioPagina(),
-                pagina.totalElementos(),
-                pagina.totalPaginas());
+        Pagina<ClienteResponse> response = clienteUseCase
+                .listarClientes(filtro, numeroPagina - 1, tamanioPagina)
+                .map(clienteRestMapper::toResponse);
 
         return ResponseEntity.ok(
                 new BaseResult<>(

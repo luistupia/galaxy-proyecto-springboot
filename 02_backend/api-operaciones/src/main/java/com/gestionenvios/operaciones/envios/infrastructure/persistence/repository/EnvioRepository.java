@@ -35,20 +35,13 @@ public interface EnvioRepository extends JpaRepository<EnvioEntity, UUID> {
                 e.fechaRegistro AS fechaRegistro
             FROM EnvioEntity e
             JOIN ClienteEntity c ON c.id = e.clienteId
-            WHERE (
-                :filtro IS NULL
-                OR :filtro = ''
-                OR LOWER(e.codigoSeguimiento)  LIKE LOWER(CONCAT('%', :filtro, '%'))
-                OR LOWER(e.nombreDestinatario) LIKE LOWER(CONCAT('%', :filtro, '%'))
-                OR LOWER(c.nombreCompleto)     LIKE LOWER(CONCAT('%', :filtro, '%'))
-            )
-            AND (:estado IS NULL OR e.estado = :estado)
-            AND (
-                CAST(:ciudadEntrega AS String) IS NULL
-                OR LOWER(e.ciudadEntrega) = LOWER(CAST(:ciudadEntrega AS String))
-            )
-            AND (e.fechaRegistro >= :fechaDesde)
-            AND (e.fechaRegistro < :fechaHasta)
+            WHERE (LOWER(e.codigoSeguimiento)  LIKE :filtro
+                OR LOWER(e.nombreDestinatario) LIKE :filtro
+                OR LOWER(c.nombreCompleto)     LIKE :filtro)
+              AND (:estado IS NULL OR e.estado = :estado)
+              AND (:ciudadEntrega = '' OR LOWER(e.ciudadEntrega) = :ciudadEntrega)
+              AND e.fechaRegistro >= :fechaDesde
+              AND e.fechaRegistro <  :fechaHasta
             """)
     Page<EnvioListadoProjection> buscarEnvios(
             @Param("filtro") String filtro,

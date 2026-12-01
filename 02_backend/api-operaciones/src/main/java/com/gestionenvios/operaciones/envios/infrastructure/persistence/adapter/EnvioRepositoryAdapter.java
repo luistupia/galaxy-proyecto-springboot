@@ -8,6 +8,7 @@ import com.gestionenvios.operaciones.envios.infrastructure.persistence.entity.En
 import com.gestionenvios.operaciones.envios.infrastructure.persistence.mapper.EnvioMapper;
 import com.gestionenvios.operaciones.envios.infrastructure.persistence.repository.EnvioRepository;
 import com.gestionenvios.operaciones.shared.model.Pagina;
+import com.gestionenvios.operaciones.shared.model.PaginaMapper;
 
 import lombok.RequiredArgsConstructor;
 
@@ -65,29 +66,19 @@ public class EnvioRepositoryAdapter implements EnvioRepositoryPort {
                         .and(Sort.by("id").descending())
         );
 
-        String textoBusqueda = filtro == null ? "" : filtro.strip();
+        String filtroBusqueda = "%" + (filtro == null ? "" : filtro.strip().toLowerCase()) + "%";
+        String ciudad = ciudadEntrega == null ? "" : ciudadEntrega.strip().toLowerCase();
 
-        String ciudadBusqueda = ciudadEntrega == null
-                || ciudadEntrega.isBlank()
-                ? null
-                : ciudadEntrega.strip();
-
-        var pagina = envioRepository.buscarEnvios(
-                textoBusqueda,
+        var enviosEntity = envioRepository.buscarEnvios(
+                filtroBusqueda,
                 estado,
-                ciudadBusqueda,
+                ciudad,
                 fechaDesde,
                 fechaHasta,
                 paginacion
-        ).map(envioMapper::toListado);
-
-        return new Pagina<>(
-                pagina.getContent(),
-                pagina.getNumber(),
-                pagina.getSize(),
-                pagina.getTotalElements(),
-                pagina.getTotalPages()
         );
+
+        return PaginaMapper.toPagina(enviosEntity, envioMapper::toListado);
     }
 
     @Override

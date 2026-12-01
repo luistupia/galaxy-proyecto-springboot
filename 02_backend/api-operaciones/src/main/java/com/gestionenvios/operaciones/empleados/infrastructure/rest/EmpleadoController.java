@@ -136,24 +136,9 @@ public class EmpleadoController {
 
             @Parameter(description = "Cantidad por página, entre 1 y 100", example = "10") @RequestParam(name = "size", defaultValue = "10") @Min(value = 1, message = "El tamaño debe ser mayor o igual a 1") @Max(value = 100, message = "El tamaño no debe superar 100") int tamanioPagina) {
 
-        Pagina<Empleado> pagina = empleadoUseCase.listarEmpleados(
-                filtro,
-                rol,
-                activo,
-                numeroPagina - 1,
-                tamanioPagina);
-
-        var empleados = pagina.contenido()
-                .stream()
-                .map(empleadoRestMapper::toResponse)
-                .toList();
-
-        Pagina<EmpleadoResponse> response = new Pagina<>(
-                empleados,
-                pagina.numeroPagina() + 1,
-                pagina.tamanioPagina(),
-                pagina.totalElementos(),
-                pagina.totalPaginas());
+        Pagina<EmpleadoResponse> response = empleadoUseCase
+                .listarEmpleados(filtro, rol, activo, numeroPagina - 1, tamanioPagina)
+                .map(empleadoRestMapper::toResponse);
 
         return ResponseEntity.ok(
                 new BaseResult<>(

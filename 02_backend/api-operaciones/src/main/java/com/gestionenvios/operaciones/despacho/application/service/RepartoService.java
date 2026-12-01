@@ -16,7 +16,6 @@ import com.gestionenvios.operaciones.envios.application.port.out.MovimientoEnvio
 import com.gestionenvios.operaciones.envios.domain.exception.EnvioNoEncontradoException;
 import com.gestionenvios.operaciones.envios.domain.model.Envio;
 import com.gestionenvios.operaciones.envios.domain.model.MovimientoEnvio;
-import com.gestionenvios.operaciones.shared.mail.CorreoPort;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.context.ApplicationEventPublisher;

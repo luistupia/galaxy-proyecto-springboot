@@ -8,7 +8,7 @@ import com.gestionenvios.operaciones.despacho.domain.model.Manifiesto;
 import com.gestionenvios.operaciones.despacho.infrastructure.persistence.mapper.ManifiestoMapper;
 import com.gestionenvios.operaciones.despacho.infrastructure.persistence.repository.ManifiestoRepository;
 import com.gestionenvios.operaciones.shared.model.Pagina;
-
+import com.gestionenvios.operaciones.shared.model.PaginaMapper;
 import lombok.RequiredArgsConstructor;
 
 import org.springframework.data.domain.PageRequest;
@@ -64,19 +64,14 @@ public class ManifiestoRepositoryAdapter implements ManifiestoRepositoryPort {
                 Sort.by("fechaCreacion").descending()
                         .and(Sort.by("id").descending()));
 
-        var pagina = manifiestoRepository.buscarManifiestos(
+        var manifiestosEntity = manifiestoRepository.buscarManifiestos(
                 repartidorId,
                 estado,
                 fechaDesde,
                 fechaHasta,
-                paginacion).map(manifiestoMapper::toListado);
+                paginacion);
 
-        return new Pagina<>(
-                pagina.getContent(),
-                pagina.getNumber(),
-                pagina.getSize(),
-                pagina.getTotalElements(),
-                pagina.getTotalPages());
+        return PaginaMapper.toPagina(manifiestosEntity, manifiestoMapper::toListado);
     }
 
     @Override

@@ -15,13 +15,14 @@ public interface EmpleadoRepository extends JpaRepository<EmpleadoEntity, UUID> 
     @Query("""
             SELECT e
             FROM EmpleadoEntity e
-            WHERE LOWER(e.nombreCompleto)
-                      LIKE LOWER(CONCAT('%', :filtro, '%'))
+            WHERE LOWER(e.nombreCompleto) LIKE :filtro
               AND (:rol IS NULL OR e.rol = :rol)
               AND (:activo IS NULL OR e.activo = :activo)
             """)
-    Page<EmpleadoEntity> buscarEmpleados( @Param("filtro") String filtro,
-                                    @Param("rol") RolEmpleado rol,
-                                    @Param("activo") Boolean activo, Pageable pageable);
+    Page<EmpleadoEntity> buscarEmpleados(
+            @Param("filtro") String filtro,
+            @Param("rol") RolEmpleado rol,
+            @Param("activo") Boolean activo,
+            Pageable pageable);
 
 }

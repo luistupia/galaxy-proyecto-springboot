@@ -6,6 +6,7 @@ import com.gestionenvios.operaciones.clientes.infrastructure.persistence.entity.
 import com.gestionenvios.operaciones.clientes.infrastructure.persistence.mapper.ClienteMapper;
 import com.gestionenvios.operaciones.clientes.infrastructure.persistence.repository.ClienteRepository;
 import com.gestionenvios.operaciones.shared.model.Pagina;
+import com.gestionenvios.operaciones.shared.model.PaginaMapper;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
@@ -13,7 +14,6 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Repository;
 
-import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -46,44 +46,19 @@ public class ClienteRepositoryAdapter implements ClienteRepositoryPort {
 
     @Override
     public Optional<Cliente> buscarClientePorId(UUID clienteId) {
-
         return clienteRepository.findById(clienteId)
                 .map(clienteMapper::toDomain);
     }
 
     @Override
-    public Pagina<Cliente> listarClientes(
-            String filtro,
-            int numeroPagina,
-            int tamanioPagina) {
-
+    public Pagina<Cliente> listarClientes(String filtro, int numeroPagina, int tamanioPagina) {
         Pageable paginacion = PageRequest.of(
-                numeroPagina,
-                tamanioPagina,
-                Sort.by("nombreCompleto").ascending()
-                        .and(Sort.by("id").ascending())
-        );
+                numeroPagina, tamanioPagina, Sort.by("nombreCompleto", "id"));
 
-        String filtroBusqueda = filtro == null ? "" : filtro.strip();
+        String filtroBusqueda = "%" + (filtro == null ? "" : filtro.strip().toLowerCase()) + "%";
 
-        Page<ClienteEntity> pagina = filtroBusqueda.isEmpty()
-                ? clienteRepository.findAll(paginacion)
-                : clienteRepository.buscarClientes(
-                filtroBusqueda,
-                paginacion
-        );
+        Page<ClienteEntity> clientesEntity = clienteRepository.buscarClientes(filtroBusqueda, paginacion);
 
-        List<Cliente> clientes = pagina.getContent()
-                .stream()
-                .map(clienteMapper::toDomain)
-                .toList();
-
-        return new Pagina<>(
-                clientes,
-                pagina.getNumber(),
-                pagina.getSize(),
-                pagina.getTotalElements(),
-                pagina.getTotalPages()
-        );
+        return PaginaMapper.toPagina(clientesEntity, clienteMapper::toDomain);
     }
 }

@@ -18,14 +18,9 @@ public interface ClienteRepository
     boolean existsByNumeroDocumento(String numeroDocumento);
 
     @Query("""
-        SELECT c
-        FROM ClienteEntity c
-        WHERE LOWER(c.nombreCompleto)
-                  LIKE LOWER(CONCAT('%', :filtro, '%'))
-           OR c.numeroDocumento LIKE CONCAT('%', :filtro, '%')
-        """)
-    Page<ClienteEntity> buscarClientes(
-            @Param("filtro") String filtro,
-            Pageable paginacion
-    );
+            SELECT c FROM ClienteEntity c
+            WHERE LOWER(c.nombreCompleto)  LIKE :filtro
+               OR LOWER(c.numeroDocumento) LIKE :filtro
+            """)
+    Page<ClienteEntity> buscarClientes(@Param("filtro") String filtro, Pageable pageable);
 }

@@ -127,25 +127,14 @@ public class DespachoController {
 
             @Parameter(description = "Cantidad por página, entre 1 y 100", example = "10") @RequestParam(name = "size", defaultValue = "10") @Min(value = 1, message = "El tamaño debe ser mayor o igual a 1") @Max(value = 100, message = "El tamaño no debe superar 100") int tamanioPagina) {
 
-        var pagina = despachoUseCase.listarManifiestos(
+        Pagina<ManifiestoListadoResponse> response = despachoUseCase.listarManifiestos(
                 repartidorId,
                 estado,
                 FechaUtils.desde(fechaDesde),
                 FechaUtils.hasta(fechaHasta),
                 numeroPagina - 1,
-                tamanioPagina);
-
-        var manifiestos = pagina.contenido()
-                .stream()
-                .map(manifiestoRestMapper::toResponse)
-                .toList();
-
-        var response = new Pagina<>(
-                manifiestos,
-                pagina.numeroPagina() + 1,
-                pagina.tamanioPagina(),
-                pagina.totalElementos(),
-                pagina.totalPaginas());
+                tamanioPagina)
+                .map(manifiestoRestMapper::toResponse);
 
         return ResponseEntity.ok(
                 new BaseResult<>(

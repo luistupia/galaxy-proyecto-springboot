@@ -1,7 +1,6 @@
 package com.gestionenvios.operaciones.envios.infrastructure.rest;
 
 import com.gestionenvios.operaciones.envios.application.model.EnvioDetalle;
-import com.gestionenvios.operaciones.envios.application.model.EnvioListado;
 import com.gestionenvios.operaciones.envios.application.port.in.EnvioUseCase;
 import com.gestionenvios.operaciones.envios.domain.model.Envio;
 import com.gestionenvios.operaciones.envios.domain.model.EstadoEnvio;
@@ -174,26 +173,14 @@ public class EnvioController {
         var desde = FechaUtils.desde(fechaDesde);
         var hasta = FechaUtils.hasta(fechaHasta);
 
-        Pagina<EnvioListado> pagina = envioUseCase.listarEnvios(
+        Pagina<EnvioListadoResponse> response = envioUseCase.listarEnvios(
                 filtro,
                 estado,
                 ciudadEntrega,
                 desde,
                 hasta,
                 numeroPagina - 1,
-                tamanioPagina);
-
-        var envios = pagina.contenido()
-                .stream()
-                .map(envioRestMapper::toResponse)
-                .toList();
-
-        Pagina<EnvioListadoResponse> response = new Pagina<>(
-                envios,
-                pagina.numeroPagina() + 1,
-                pagina.tamanioPagina(),
-                pagina.totalElementos(),
-                pagina.totalPaginas());
+                tamanioPagina).map(envioRestMapper::toResponse);
 
         return ResponseEntity.ok(
                 new BaseResult<>(
