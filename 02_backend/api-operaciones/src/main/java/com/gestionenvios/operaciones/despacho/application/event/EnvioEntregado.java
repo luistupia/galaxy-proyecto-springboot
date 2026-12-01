@@ -1,4 +1,6 @@
 package com.gestionenvios.operaciones.despacho.application.event;
 
-public class EnvioEntregado {
-}
+public record EnvioEntregado(
+        String codigoSeguimiento,
+        String destinatario
+) {}

@@ -1,0 +1,13 @@
+services:
+  api:
+    build: .
+    ports:
+      - "8081:8081"
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+      DB_URL: jdbc:postgresql://host.docker.internal:5432/db_gestion_envios
+      DB_USERNAME: postgres
+      DB_PASSWORD: ${DB_PASSWORD:?Define DB_PASSWORD}
+      MAILTRAP_TOKEN: ${MAILTRAP_TOKEN:?Define MAILTRAP_TOKEN}
+      MAILTRAP_SANDBOX_ID: "5066254"
+    restart: unless-stopped

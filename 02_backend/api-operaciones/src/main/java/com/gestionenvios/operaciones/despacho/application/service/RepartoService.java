@@ -1,5 +1,6 @@
 package com.gestionenvios.operaciones.despacho.application.service;
 
+import com.gestionenvios.operaciones.despacho.application.event.EnvioEntregado;
 import com.gestionenvios.operaciones.despacho.application.port.in.RepartoUseCase;
 import com.gestionenvios.operaciones.despacho.application.port.out.ConsultarRepartidorDespachoPort;
 import com.gestionenvios.operaciones.despacho.application.port.out.ManifiestoRepositoryPort;
@@ -15,13 +16,16 @@ import com.gestionenvios.operaciones.envios.application.port.out.MovimientoEnvio
 import com.gestionenvios.operaciones.envios.domain.exception.EnvioNoEncontradoException;
 import com.gestionenvios.operaciones.envios.domain.model.Envio;
 import com.gestionenvios.operaciones.envios.domain.model.MovimientoEnvio;
-
+import com.gestionenvios.operaciones.shared.mail.CorreoPort;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.UUID;
 
+@Slf4j
 @Service
 @RequiredArgsConstructor
 public class RepartoService implements RepartoUseCase {
@@ -31,6 +35,7 @@ public class RepartoService implements RepartoUseCase {
     private final RepartoEnviosPort repartoEnviosPort;
     private final EnvioRepositoryPort envioRepositoryPort;
     private final MovimientoEnvioRepositoryPort movimientoEnvioRepositoryPort;
+    private final ApplicationEventPublisher eventos;
 
     @Override
     @Transactional
@@ -90,6 +95,13 @@ public class RepartoService implements RepartoUseCase {
                 recibidoPor);
 
         movimientoEnvioRepositoryPort.guardarMovimiento(movimiento);
+
+        eventos.publishEvent(
+                new EnvioEntregado(
+                        codigoSeguimiento,
+                        "luis.tupiac@gmail.com"
+                )
+        );
     }
 
     @Override
@@ -115,6 +127,41 @@ public class RepartoService implements RepartoUseCase {
                 observacion);
 
         movimientoEnvioRepositoryPort.guardarMovimiento(movimiento);
+    }
+
+    @Override
+    @Transactional
+    public Manifiesto cerrarManifiesto(
+            UUID manifiestoId,
+            UUID repartidorId) {
+
+        if (!consultarRepartidorDespachoPort.existeRepartidorActivo(repartidorId)) {
+            throw new CierreManifiestoInvalidoException(
+                    "El repartidor no existe o está inactivo");
+        }
+
+        Manifiesto manifiesto = manifiestoRepositoryPort
+                .buscarManifiestoParaActualizar(manifiestoId)
+                .orElseThrow(
+                        () -> ManifiestoNoEncontradoException.porId(manifiestoId));
+
+        if (!manifiesto.getRepartidorId().equals(repartidorId)) {
+            throw new CierreManifiestoInvalidoException(
+                    "El manifiesto pertenece a otro repartidor");
+        }
+
+        Manifiesto cerrado = manifiesto.cerrar();
+
+        long finalizados = manifiestoRepositoryPort
+                .contarEnviosFinalizados(manifiestoId);
+
+        if (manifiesto.getTotalEnvios() <= 0
+                || finalizados != manifiesto.getTotalEnvios()) {
+            throw new CierreManifiestoInvalidoException(
+                    "Todos los envíos deben tener un resultado antes de cerrar");
+        }
+
+        return manifiestoRepositoryPort.guardarManifiesto(cerrado);
     }
 
     private void validarReparto(UUID manifiestoId, UUID repartidorId) {
@@ -157,40 +204,5 @@ public class RepartoService implements RepartoUseCase {
         }
 
         return envio;
-    }
-
-    @Override
-    @Transactional
-    public Manifiesto cerrarManifiesto(
-            UUID manifiestoId,
-            UUID repartidorId) {
-
-        if (!consultarRepartidorDespachoPort.existeRepartidorActivo(repartidorId)) {
-            throw new CierreManifiestoInvalidoException(
-                    "El repartidor no existe o está inactivo");
-        }
-
-        Manifiesto manifiesto = manifiestoRepositoryPort
-                .buscarManifiestoParaActualizar(manifiestoId)
-                .orElseThrow(
-                        () -> ManifiestoNoEncontradoException.porId(manifiestoId));
-
-        if (!manifiesto.getRepartidorId().equals(repartidorId)) {
-            throw new CierreManifiestoInvalidoException(
-                    "El manifiesto pertenece a otro repartidor");
-        }
-
-        Manifiesto cerrado = manifiesto.cerrar();
-
-        long finalizados = manifiestoRepositoryPort
-                .contarEnviosFinalizados(manifiestoId);
-
-        if (manifiesto.getTotalEnvios() <= 0
-                || finalizados != manifiesto.getTotalEnvios()) {
-            throw new CierreManifiestoInvalidoException(
-                    "Todos los envíos deben tener un resultado antes de cerrar");
-        }
-
-        return manifiestoRepositoryPort.guardarManifiesto(cerrado);
     }
 }
