@@ -7,6 +7,7 @@ import java.time.OffsetDateTime;
 import java.util.UUID;
 
 import com.gestionenvios.operaciones.envios.domain.exception.EnvioNoDisponibleParaDespachoException;
+import com.gestionenvios.operaciones.envios.domain.exception.RetiroEnvioDespachoInvalidoException;
 
 @Getter
 @AllArgsConstructor
@@ -52,7 +53,7 @@ public class Envio {
                 registradoPor,
                 OffsetDateTime.now());
     }
-    
+
     public Envio conDatos(
             String nombreDestinatario,
             String telefonoDestinatario,
@@ -96,4 +97,26 @@ public class Envio {
                 this.registradoPor,
                 this.fechaRegistro);
     }
+
+    public Envio retirarDelManifiestoDespacho() {
+        if (this.estado != EstadoEnvio.ASIGNADO_A_REPARTIDOR) {
+            throw new RetiroEnvioDespachoInvalidoException(this.codigoSeguimiento);
+        }
+
+        return new Envio(
+                this.id,
+                this.codigoSeguimiento,
+                this.clienteId,
+                this.nombreRemitente,
+                this.contenido,
+                this.nombreDestinatario,
+                this.telefonoDestinatario,
+                this.direccionEntrega,
+                this.ciudadEntrega,
+                this.referenciaEntrega,
+                EstadoEnvio.INGRESADO,
+                this.registradoPor,
+                this.fechaRegistro);
+    }
+
 }

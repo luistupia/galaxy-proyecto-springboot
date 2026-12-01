@@ -35,4 +35,7 @@ public class ManifiestoEntity {
 
     @Column(name = "fecha_salida")
     private OffsetDateTime fechaSalida;
+
+    @Column(name = "total_envios", nullable = false)
+    private int totalEnvios;
 }

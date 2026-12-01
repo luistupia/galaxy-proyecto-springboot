@@ -91,4 +91,19 @@ public class EnvioExceptionHandler {
 
         return problema;
     }
+
+    @ExceptionHandler(RetiroEnvioDespachoInvalidoException.class)
+    public ProblemDetail retiroEnvioInvalido(
+            RetiroEnvioDespachoInvalidoException exception,
+            HttpServletRequest request) {
+
+        ProblemDetail problema = ProblemDetail.forStatusAndDetail(
+                HttpStatus.CONFLICT,
+                exception.getMessage());
+
+        problema.setTitle("No se puede retirar el envío");
+        problema.setInstance(URI.create(request.getRequestURI()));
+
+        return problema;
+    }
 }

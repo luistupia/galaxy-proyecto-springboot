@@ -1,17 +1,21 @@
 package com.gestionenvios.operaciones.despacho.application.service;
 
 import com.gestionenvios.operaciones.despacho.application.model.EnvioManifiesto;
+import com.gestionenvios.operaciones.despacho.application.model.ManifiestoListado;
 import com.gestionenvios.operaciones.despacho.application.port.in.DespachoUseCase;
 import com.gestionenvios.operaciones.despacho.application.port.out.AsignarEnviosDespachoPort;
 import com.gestionenvios.operaciones.despacho.application.port.out.ConsultarRepartidorDespachoPort;
 import com.gestionenvios.operaciones.despacho.application.port.out.ManifiestoRepositoryPort;
 import com.gestionenvios.operaciones.despacho.domain.exception.ManifiestoNoEncontradoException;
 import com.gestionenvios.operaciones.despacho.domain.exception.RegistroManifiestoInvalidoException;
+import com.gestionenvios.operaciones.despacho.domain.model.EstadoManifiesto;
 import com.gestionenvios.operaciones.despacho.domain.model.Manifiesto;
+import com.gestionenvios.operaciones.shared.model.Pagina;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.OffsetDateTime;
 import java.util.List;
 import java.util.UUID;
 
@@ -39,9 +43,14 @@ public class DespachoService implements DespachoUseCase {
             throw RegistroManifiestoInvalidoException.repartidorNoValido();
         }
 
+        int totalEnvios = Math.toIntExact(
+                codigosSeguimiento.stream().distinct().count()
+        );
+
         Manifiesto nuevoManifiesto  = Manifiesto.crear(
                 manifiesto.getRepartidorId(),
-                manifiesto.getZona()
+                manifiesto.getZona(),
+                totalEnvios
         );
 
         Manifiesto manifiestoGuardado = manifiestoRepositoryPort.guardarManifiesto(nuevoManifiesto);
@@ -69,5 +78,47 @@ public class DespachoService implements DespachoUseCase {
     public List<EnvioManifiesto> listarEnviosPorManifiestoId(UUID manifiestoId) {
         buscarManifiestoPorId(manifiestoId);
         return manifiestoRepositoryPort.listarEnviosPorManifiestoId(manifiestoId);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public Pagina<ManifiestoListado> listarManifiestos(
+            UUID repartidorId,
+            EstadoManifiesto estado,
+            OffsetDateTime fechaDesde,
+            OffsetDateTime fechaHasta,
+            int numeroPagina,
+            int tamanioPagina) {
+
+        return manifiestoRepositoryPort.listarManifiestos(
+                repartidorId,
+                estado,
+                fechaDesde,
+                fechaHasta,
+                numeroPagina,
+                tamanioPagina
+        );
+    }
+
+    @Override
+    @Transactional
+    public void retirarEnvioDelManifiesto(
+            UUID manifiestoId,
+            String codigoSeguimiento,
+            UUID registradoPor) {
+
+        Manifiesto manifiesto = manifiestoRepositoryPort
+                .buscarManifiestoParaActualizar(manifiestoId)
+                .orElseThrow(
+                        () -> ManifiestoNoEncontradoException.porId(manifiestoId));
+
+        Manifiesto actualizado = manifiesto.descontarEnvio();
+
+        asignarEnviosDespachoPort.retirarEnvioDelManifiesto(
+                manifiestoId,
+                codigoSeguimiento,
+                registradoPor);
+
+        manifiestoRepositoryPort.guardarManifiesto(actualizado);
     }
 }

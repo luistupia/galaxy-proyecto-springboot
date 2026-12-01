@@ -35,32 +35,11 @@ public class ClienteController {
     private final ClienteUseCase clienteUseCase;
     private final ClienteRestMapper clienteRestMapper;
 
-
-    @Operation(
-            summary = "Registrar un cliente",
-            description = "Crea un cliente nuevo."
-    )
+    @Operation(summary = "Registrar un cliente", description = "Crea un cliente nuevo.")
     @ApiResponses({
-            @ApiResponse(
-                    responseCode = "201",
-                    description = "Cliente registrado correctamente"
-            ),
-            @ApiResponse(
-                    responseCode = "400",
-                    description = "Datos inválidos en el cuerpo de la petición",
-                    content = @Content(
-                            mediaType = "application/problem+json",
-                            schema = @Schema(implementation = ProblemDetail.class)
-                    )
-            ),
-            @ApiResponse(
-                    responseCode = "409",
-                    description = "Ya existe un cliente con ese número de documento",
-                    content = @Content(
-                            mediaType = "application/problem+json",
-                            schema = @Schema(implementation = ProblemDetail.class)
-                    )
-            )
+            @ApiResponse(responseCode = "201", description = "Cliente registrado correctamente"),
+            @ApiResponse(responseCode = "400", description = "Datos inválidos en el cuerpo de la petición", content = @Content(mediaType = "application/problem+json", schema = @Schema(implementation = ProblemDetail.class))),
+            @ApiResponse(responseCode = "409", description = "Ya existe un cliente con ese número de documento", content = @Content(mediaType = "application/problem+json", schema = @Schema(implementation = ProblemDetail.class)))
     })
     @PostMapping
     public ResponseEntity<BaseResult<ClienteResponse>> registrarCliente(
@@ -74,33 +53,17 @@ public class ClienteController {
                 new BaseResult<>(
                         HttpStatus.CREATED.value(),
                         "Cliente registrado correctamente",
-                        response
-                )
-        );
+                        response));
     }
 
-    @Operation(
-            summary = "Buscar cliente por documento",
-            description = "Obtiene los datos de un cliente registrado."
-    )
+    @Operation(summary = "Buscar cliente por documento", description = "Obtiene los datos de un cliente registrado.")
     @ApiResponses({
-            @ApiResponse(
-                    responseCode = "200",
-                    description = "Cliente encontrado"
-            ),
-            @ApiResponse(
-                    responseCode = "404",
-                    description = "Cliente no encontrado",
-                    content = @Content(
-                            mediaType = "application/problem+json",
-                            schema = @Schema(implementation = ProblemDetail.class)
-                    )
-            )
+            @ApiResponse(responseCode = "200", description = "Cliente encontrado"),
+            @ApiResponse(responseCode = "404", description = "Cliente no encontrado", content = @Content(mediaType = "application/problem+json", schema = @Schema(implementation = ProblemDetail.class)))
     })
     @GetMapping("/documento/{numeroDocumento}")
     public ResponseEntity<BaseResult<ClienteResponse>> buscarClientePorNumeroDocumento(
-            @Parameter(description = "Número de documento", example = "12345678")
-            @PathVariable("numeroDocumento") String numeroDocumento) {
+            @Parameter(description = "Número de documento", example = "12345678") @PathVariable("numeroDocumento") String numeroDocumento) {
 
         Cliente cliente = clienteUseCase
                 .buscarClientePorNumeroDocumento(numeroDocumento);
@@ -111,54 +74,21 @@ public class ClienteController {
                 new BaseResult<>(
                         HttpStatus.CREATED.value(),
                         "Cliente encontrado correctamente",
-                        response
-                )
-        );
+                        response));
     }
 
-    @Operation(
-            summary = "Actualizar cliente",
-            description = """
-                Actualiza los datos del cliente.
-                """
-    )
+    @Operation(summary = "Actualizar cliente", description = """
+            Actualiza los datos del cliente.
+            """)
     @ApiResponses({
-            @ApiResponse(
-                    responseCode = "200",
-                    description = "Cliente actualizado correctamente"
-            ),
-            @ApiResponse(
-                    responseCode = "400",
-                    description = "Datos de entrada inválidos",
-                    content = @Content(
-                            mediaType = "application/problem+json",
-                            schema = @Schema(implementation = ProblemDetail.class)
-                    )
-            ),
-            @ApiResponse(
-                    responseCode = "404",
-                    description = "Cliente no encontrado",
-                    content = @Content(
-                            mediaType = "application/problem+json",
-                            schema = @Schema(implementation = ProblemDetail.class)
-                    )
-            ),
-            @ApiResponse(
-                    responseCode = "409",
-                    description = "El documento pertenece a otro cliente",
-                    content = @Content(
-                            mediaType = "application/problem+json",
-                            schema = @Schema(implementation = ProblemDetail.class)
-                    )
-            )
+            @ApiResponse(responseCode = "200", description = "Cliente actualizado correctamente"),
+            @ApiResponse(responseCode = "400", description = "Datos de entrada inválidos", content = @Content(mediaType = "application/problem+json", schema = @Schema(implementation = ProblemDetail.class))),
+            @ApiResponse(responseCode = "404", description = "Cliente no encontrado", content = @Content(mediaType = "application/problem+json", schema = @Schema(implementation = ProblemDetail.class))),
+            @ApiResponse(responseCode = "409", description = "El documento pertenece a otro cliente", content = @Content(mediaType = "application/problem+json", schema = @Schema(implementation = ProblemDetail.class)))
     })
     @PutMapping("/{id}")
     public ResponseEntity<BaseResult<ClienteResponse>> actualizarCliente(
-            @Parameter(
-                    description = "ID del cliente que se actualizará",
-                    example = "3b562e58-9e41-4dc0-a693-d8ec9aa3c225"
-            )
-            @PathVariable("id") UUID clienteId,
+            @Parameter(description = "ID del cliente que se actualizará", example = "3b562e58-9e41-4dc0-a693-d8ec9aa3c225") @PathVariable("id") UUID clienteId,
             @Valid @RequestBody ActualizarClienteRequest request) {
 
         Cliente cliente = clienteRestMapper.toDomain(request);
@@ -172,52 +102,26 @@ public class ClienteController {
                 new BaseResult<>(
                         HttpStatus.OK.value(),
                         "Cliente actualizado correctamente",
-                        response
-                )
-        );
+                        response));
     }
 
-
     @GetMapping
-    @Operation(
-            summary = "Listar clientes",
-            description = "Lista clientes paginados con búsqueda por nombre o documento."
-    )
+    @Operation(summary = "Listar clientes", description = "Lista clientes paginados con búsqueda por nombre o documento.")
     @ApiResponses({
-            @ApiResponse(
-                    responseCode = "200",
-                    description = "Consulta realizada correctamente"
-            ),
-            @ApiResponse(
-                    responseCode = "400",
-                    description = "Parámetros de paginación inválidos",
-                    content = @Content(
-                            mediaType = "application/problem+json",
-                            schema = @Schema(implementation = ProblemDetail.class)
-                    )
-            )
+            @ApiResponse(responseCode = "200", description = "Consulta realizada correctamente"),
+            @ApiResponse(responseCode = "400", description = "Parámetros de paginación inválidos", content = @Content(mediaType = "application/problem+json", schema = @Schema(implementation = ProblemDetail.class)))
     })
     public ResponseEntity<BaseResult<Pagina<ClienteResponse>>> listarClientes(
-            @RequestParam(defaultValue = "")
-            @Size(max = 100, message = "El filtro no puede superar 100 caracteres")
-            String filtro,
+            @RequestParam(defaultValue = "") @Size(max = 100, message = "El filtro no puede superar 100 caracteres") String filtro,
 
-            @Parameter(description = "Número de página, comienza en 1", example = "1")
-            @RequestParam(name = "page", defaultValue = "1")
-            @Min(value = 1, message = "El número de página debe ser mayor o igual a 1")
-            int numeroPagina,
+            @Parameter(description = "Número de página, comienza en 1", example = "1") @RequestParam(name = "page", defaultValue = "1") @Min(value = 1, message = "El número de página debe ser mayor o igual a 1") int numeroPagina,
 
-            @Parameter(description = "Cantidad por página, entre 1 y 100", example = "10")
-            @RequestParam(name = "size", defaultValue = "10")
-            @Min(value = 1, message = "El tamaño debe ser al menos 1")
-            @Max(value = 100, message = "El tamaño no puede superar 100")
-            int tamanioPagina) {
+            @Parameter(description = "Cantidad por página, entre 1 y 100", example = "10") @RequestParam(name = "size", defaultValue = "10") @Min(value = 1, message = "El tamaño debe ser al menos 1") @Max(value = 100, message = "El tamaño no puede superar 100") int tamanioPagina) {
 
         Pagina<Cliente> pagina = clienteUseCase.listarClientes(
                 filtro,
                 numeroPagina - 1,
-                tamanioPagina
-        );
+                tamanioPagina);
 
         var clientes = pagina.contenido()
                 .stream()
@@ -229,15 +133,12 @@ public class ClienteController {
                 pagina.numeroPagina() + 1,
                 pagina.tamanioPagina(),
                 pagina.totalElementos(),
-                pagina.totalPaginas()
-        );
+                pagina.totalPaginas());
 
         return ResponseEntity.ok(
                 new BaseResult<>(
                         HttpStatus.OK.value(),
                         "Consulta de clientes realizada correctamente",
-                        response
-                )
-        );
+                        response));
     }
 }

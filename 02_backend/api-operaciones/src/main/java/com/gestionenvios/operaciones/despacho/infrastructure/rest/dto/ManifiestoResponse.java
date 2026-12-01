@@ -11,5 +11,6 @@ public record ManifiestoResponse(
         String zona,
         EstadoManifiesto estado,
         OffsetDateTime fechaCreacion,
-        OffsetDateTime fechaSalida
+        OffsetDateTime fechaSalida,
+        int totalEnvios
 ) {}

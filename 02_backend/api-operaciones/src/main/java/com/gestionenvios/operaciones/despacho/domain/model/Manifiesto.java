@@ -6,6 +6,8 @@ import lombok.Getter;
 import java.time.OffsetDateTime;
 import java.util.UUID;
 
+import com.gestionenvios.operaciones.despacho.domain.exception.RetiroManifiestoInvalidoException;
+
 @Getter
 @AllArgsConstructor
 public class Manifiesto {
@@ -16,14 +18,36 @@ public class Manifiesto {
     private EstadoManifiesto estado;
     private OffsetDateTime fechaCreacion;
     private OffsetDateTime fechaSalida;
+    private int totalEnvios;
 
-    public static Manifiesto crear(UUID repartidorId, String zona) {
+    public static Manifiesto crear(
+            UUID repartidorId,
+            String zona,
+            int totalEnvios) {
+
         return new Manifiesto(
                 null,
                 repartidorId,
                 zona,
                 EstadoManifiesto.PREPARADO,
                 OffsetDateTime.now(),
-                null);
+                null,
+                totalEnvios);
+    }
+
+    public Manifiesto descontarEnvio() {
+
+        if (this.estado != EstadoManifiesto.PREPARADO || this.totalEnvios <= 0) {
+            throw new RetiroManifiestoInvalidoException();
+        }
+
+        return new Manifiesto(
+                this.id,
+                this.repartidorId,
+                this.zona,
+                this.estado,
+                this.fechaCreacion,
+                this.fechaSalida,
+                this.totalEnvios - 1);
     }
 }

@@ -1,13 +1,21 @@
 package com.gestionenvios.operaciones.despacho.infrastructure.persistence.adapter;
 
 import com.gestionenvios.operaciones.despacho.application.model.EnvioManifiesto;
+import com.gestionenvios.operaciones.despacho.application.model.ManifiestoListado;
 import com.gestionenvios.operaciones.despacho.application.port.out.ManifiestoRepositoryPort;
+import com.gestionenvios.operaciones.despacho.domain.model.EstadoManifiesto;
 import com.gestionenvios.operaciones.despacho.domain.model.Manifiesto;
 import com.gestionenvios.operaciones.despacho.infrastructure.persistence.mapper.ManifiestoMapper;
 import com.gestionenvios.operaciones.despacho.infrastructure.persistence.repository.ManifiestoRepository;
+import com.gestionenvios.operaciones.shared.model.Pagina;
+
 import lombok.RequiredArgsConstructor;
+
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Repository;
 
+import java.time.OffsetDateTime;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -39,5 +47,41 @@ public class ManifiestoRepositoryAdapter implements ManifiestoRepositoryPort {
                 .stream()
                 .map(manifiestoMapper::toEnvioManifiesto)
                 .toList();
+    }
+
+    @Override
+    public Pagina<ManifiestoListado> listarManifiestos(
+            UUID repartidorId,
+            EstadoManifiesto estado,
+            OffsetDateTime fechaDesde,
+            OffsetDateTime fechaHasta,
+            int numeroPagina,
+            int tamanioPagina) {
+
+        var paginacion = PageRequest.of(
+                numeroPagina,
+                tamanioPagina,
+                Sort.by("fechaCreacion").descending()
+                        .and(Sort.by("id").descending()));
+
+        var pagina = manifiestoRepository.buscarManifiestos(
+                repartidorId,
+                estado,
+                fechaDesde,
+                fechaHasta,
+                paginacion).map(manifiestoMapper::toListado);
+
+        return new Pagina<>(
+                pagina.getContent(),
+                pagina.getNumber(),
+                pagina.getSize(),
+                pagina.getTotalElements(),
+                pagina.getTotalPages());
+    }
+
+    @Override
+    public Optional<Manifiesto> buscarManifiestoParaActualizar(UUID manifiestoId) {
+        return manifiestoRepository.buscarParaActualizar(manifiestoId)
+                .map(manifiestoMapper::toDomain);
     }
 }

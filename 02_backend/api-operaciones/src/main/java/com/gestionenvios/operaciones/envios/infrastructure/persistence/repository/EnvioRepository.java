@@ -44,8 +44,8 @@ public interface EnvioRepository extends JpaRepository<EnvioEntity, UUID> {
             )
             AND (:estado IS NULL OR e.estado = :estado)
             AND (:ciudadEntrega IS NULL OR LOWER(e.ciudadEntrega) = LOWER(:ciudadEntrega))
-            AND (CAST(:fechaDesde AS OffsetDateTime) IS NULL OR e.fechaRegistro >= :fechaDesde)
-            AND (CAST(:fechaHasta AS OffsetDateTime) IS NULL OR e.fechaRegistro <  :fechaHasta)
+            AND (e.fechaRegistro >= :fechaDesde)
+            AND (e.fechaRegistro < :fechaHasta)
             """)
     Page<EnvioListadoProjection> buscarEnvios(
             @Param("filtro") String filtro,
@@ -53,8 +53,7 @@ public interface EnvioRepository extends JpaRepository<EnvioEntity, UUID> {
             @Param("ciudadEntrega") String ciudadEntrega,
             @Param("fechaDesde") OffsetDateTime fechaDesde,
             @Param("fechaHasta") OffsetDateTime fechaHasta,
-            Pageable paginacion
-    );
+            Pageable paginacion);
 
     @Lock(LockModeType.PESSIMISTIC_WRITE)
     @Query("""
@@ -62,6 +61,5 @@ public interface EnvioRepository extends JpaRepository<EnvioEntity, UUID> {
             WHERE e.codigoSeguimiento = :codigoSeguimiento
             """)
     Optional<EnvioEntity> buscarPorCodigoParaActualizar(
-            @Param("codigoSeguimiento") String codigoSeguimiento
-    );
+            @Param("codigoSeguimiento") String codigoSeguimiento);
 }

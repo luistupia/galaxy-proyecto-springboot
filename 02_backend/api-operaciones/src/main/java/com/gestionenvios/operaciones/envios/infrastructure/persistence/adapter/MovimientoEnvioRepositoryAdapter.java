@@ -1,6 +1,7 @@
 package com.gestionenvios.operaciones.envios.infrastructure.persistence.adapter;
 
 import com.gestionenvios.operaciones.envios.application.port.out.MovimientoEnvioRepositoryPort;
+import com.gestionenvios.operaciones.envios.domain.model.EstadoEnvio;
 import com.gestionenvios.operaciones.envios.domain.model.MovimientoEnvio;
 import com.gestionenvios.operaciones.envios.infrastructure.persistence.mapper.MovimientoEnvioMapper;
 import com.gestionenvios.operaciones.envios.infrastructure.persistence.repository.MovimientoEnvioRepository;
@@ -48,5 +49,22 @@ public class MovimientoEnvioRepositoryAdapter
                 .stream()
                 .map(movimientoEnvioMapper::toDomain)
                 .toList();
+    }
+
+    @Override
+    public boolean envioEstaEnManifiesto(UUID envioId, UUID manifiestoId) {
+        return movimientoEnvioRepository
+                .existsByEnvioIdAndManifiestoIdAndEstado(
+                        envioId,
+                        manifiestoId,
+                        EstadoEnvio.ASIGNADO_A_REPARTIDOR);
+    }
+
+    @Override
+    public void eliminarAsignacion(UUID envioId, UUID manifiestoId) {
+        movimientoEnvioRepository.deleteByEnvioIdAndManifiestoIdAndEstado(
+                envioId,
+                manifiestoId,
+                EstadoEnvio.ASIGNADO_A_REPARTIDOR);
     }
 }

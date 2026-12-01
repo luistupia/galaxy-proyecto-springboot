@@ -30,17 +30,21 @@ public interface EnvioUseCase {
             Envio datosDestinatario);
 
     Pagina<EnvioListado> listarEnvios(
-        String filtro,
-        EstadoEnvio estado,
-        String ciudadEntrega,
-        OffsetDateTime fechaDesde,
-        OffsetDateTime fechaHasta,
-        int numeroPagina,
-        int tamanioPagina
-    );
+            String filtro,
+            EstadoEnvio estado,
+            String ciudadEntrega,
+            OffsetDateTime fechaDesde,
+            OffsetDateTime fechaHasta,
+            int numeroPagina,
+            int tamanioPagina);
 
     void asignarEnviosAManifiesto(
             UUID manifiestoId,
             List<String> codigosSeguimiento,
+            UUID registradoPor);
+
+    void retirarEnvioDelManifiestoDespacho(
+            UUID manifiestoId,
+            String codigoSeguimiento,
             UUID registradoPor);
 }
