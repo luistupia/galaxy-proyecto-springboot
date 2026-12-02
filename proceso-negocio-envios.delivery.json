@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "8e4d242a-f745-4aa3-baf3-e99f792bf1b0",
+  "status": "current",
+  "command": "deliver",
+  "type": "workflow",
+  "input": "D:\\Cursos\\SpringBoot_Galaxy_112026\\PROYECTO_FINAL\\.archify\\workflow-negocio-envios-compacto-20261201\\candidate.json",
+  "output": "D:\\Cursos\\SpringBoot_Galaxy_112026\\PROYECTO_FINAL\\proceso-negocio-envios.html",
+  "specification": {
+    "sha256": "195df5dd1a646ce2b367eefd74463a131a544ed7f9c9aab613aba19a5ad686dd",
+    "bytes": 7132
+  },
+  "artifact": {
+    "sha256": "066f4b944eab442c25d10140e14a28795c57ff28a701f49c407857ea451f01be",
+    "bytes": 957869
+  }
+}

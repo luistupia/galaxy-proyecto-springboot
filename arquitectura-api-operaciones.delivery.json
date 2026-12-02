@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "015f60c4-398f-4c0a-acc8-fa303d47ff3e",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "D:\\Cursos\\SpringBoot_Galaxy_112026\\PROYECTO_FINAL\\.archify\\architecture-api-operaciones-capas-20261201-153500\\candidate.json",
+  "output": "D:\\Cursos\\SpringBoot_Galaxy_112026\\PROYECTO_FINAL\\arquitectura-api-operaciones.html",
+  "specification": {
+    "sha256": "4836ed0e5cb670860fadecb73b8c86f9fa3c31cc61f669c082aefc6ef6cf6751",
+    "bytes": 17501
+  },
+  "artifact": {
+    "sha256": "583bf27ab754107615b665e61b8d7bb307255033a1eba9d44c26ff095e7ef59d",
+    "bytes": 978935
+  }
+}

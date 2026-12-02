@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "workflow",
+  "quality": "showcase",
+  "specification": {
+    "path": "D:\\Cursos\\SpringBoot_Galaxy_112026\\PROYECTO_FINAL\\.archify\\workflow-negocio-envios-compacto-20261201\\candidate.json",
+    "sha256": "883d5e42b80917871a3d70c8ef3a87adc0187f69198978d4638749d15a4839e5",
+    "bytes": 7114
+  },
+  "artifact": {
+    "path": "D:\\Cursos\\SpringBoot_Galaxy_112026\\PROYECTO_FINAL\\proceso-negocio-envios.html",
+    "sha256": "27bf25e1daff7ed3debe657cf05cf647e91dc542d6561b24b50c6023f0bce659",
+    "bytes": 957921
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "D:\\Cursos\\SpringBoot_Galaxy_112026\\PROYECTO_FINAL\\.archify\\workflow-negocio-envios-compacto-20261201\\verificacion\\proceso-negocio-envios.finalize.json",
+    "summaryReceipt": "D:\\Cursos\\SpringBoot_Galaxy_112026\\PROYECTO_FINAL\\.archify\\workflow-negocio-envios-compacto-20261201\\verificacion\\proceso-negocio-envios.finalize-summary.json",
+    "browserCheckReceipt": "D:\\Cursos\\SpringBoot_Galaxy_112026\\PROYECTO_FINAL\\.archify\\workflow-negocio-envios-compacto-20261201\\verificacion\\proceso-negocio-envios.browser-check.json"
+  },
+  "update": {
+    "status": "update_available",
+    "installedVersion": "3.3.2",
+    "availableVersion": "3.3.4",
+    "releaseNotes": "https://github.com/tt-a1i/archify/releases/tag/v3.3.4",
+    "severity": "normal",
+    "summary": "Defaults Explainer to lightweight offer mode with opt-in proactive and opt-out on-demand, and links contributor card replies to archify.si.",
+    "checkedAt": "2026-12-01T19:43:50.533Z",
+    "source": "cache",
+    "noticeRequired": true,
+    "noticeText": "Archify update: 3.3.2 → 3.3.4. A previous check at 2026-12-01T19:43:50.533Z found a newer release. Release notes: https://github.com/tt-a1i/archify/releases/tag/v3.3.4. Would you like me to update Archify?",
+    "eventKey": "archify@sha256:5fe3dc8ea44ba520fb85bdd7ab7f0ceff6ee8c8957eef91d6540dc947d8c5f99"
+  },
+  "visualReview": "not-requested",
+  "durationMs": 4070,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  }
+}

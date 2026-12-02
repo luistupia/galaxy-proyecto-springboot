@@ -1,0 +1,266 @@
+{
+  "schemaVersion": 1,
+  "ok": false,
+  "command": "finalize",
+  "status": "fail",
+  "type": "workflow",
+  "quality": "showcase",
+  "startedAt": "2026-12-01T20:13:21.991Z",
+  "specification": {
+    "path": "D:\\Cursos\\SpringBoot_Galaxy_112026\\PROYECTO_FINAL\\.archify\\workflow-negocio-envios-20261201-160500\\candidate.json",
+    "sha256": "aa041b69515663ce6dacbb992dcc00381544e63321eab651bda93807fde88c52",
+    "bytes": 6870
+  },
+  "artifact": {
+    "path": "D:\\Cursos\\SpringBoot_Galaxy_112026\\PROYECTO_FINAL\\proceso-negocio-envios.html"
+  },
+  "stages": {
+    "validate": {
+      "status": "fail",
+      "exitCode": 1,
+      "durationMs": null,
+      "command": [
+        "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt\\dependencies\\node\\bin\\node.exe",
+        "C:\\Users\\Home\\.agents\\skills\\archify\\bin\\archify.mjs",
+        "deliver",
+        "workflow",
+        "D:\\Cursos\\SpringBoot_Galaxy_112026\\PROYECTO_FINAL\\.archify\\workflow-negocio-envios-20261201-160500\\candidate.json",
+        "D:\\Cursos\\SpringBoot_Galaxy_112026\\PROYECTO_FINAL\\proceso-negocio-envios.html",
+        "--quality",
+        "showcase",
+        "--json"
+      ],
+      "receipt": {
+        "schemaVersion": 1,
+        "ok": false,
+        "command": "deliver",
+        "receiptId": "8ff0ca17-295a-4561-aa99-60e661947a09",
+        "stage": "render",
+        "type": "workflow",
+        "input": "D:\\Cursos\\SpringBoot_Galaxy_112026\\PROYECTO_FINAL\\.archify\\workflow-negocio-envios-20261201-160500\\candidate.json",
+        "output": "D:\\Cursos\\SpringBoot_Galaxy_112026\\PROYECTO_FINAL\\proceso-negocio-envios.html",
+        "error": "Workflow layout validation failed:\n- Label \"¿Todos los envíos han sido gestionados?\" (~265px) is wider than component \"gestionados\" (200px) — shorten the label or increase node.width.\n- [composition/ambiguous-corridor] showcase workflow edges[2] id \"paso2\" \"manifiesto\" -> \"revision\" shares a 40px corridor with edges[5] id \"paso5\" \"retirar\" -> \"revision\" at [561.2, 237] -> [601.2, 237] (segments 0 and 2; minimum 8px) — if the authored route/fromSide/toSide are not required by the user, remove them so the renderer can re-plan; otherwise preserve that intent and adjust route/via, bias, or channel coordinates so unrelated edges do not visually merge.\n- [composition/arrowhead-collision] workflow arrows \"paso2\" and \"paso5\" overlap at their destination (clearance 0px; minimum 9.799999999999999px).\n- mainPath step \"reparto\" -> \"entrega\" moves backward from col 4 to 3 — use a return edge outside mainPath for loops.\n- mainPath step \"entrega\" -> \"entregado\" moves backward from col 3 to 2 — use a return edge outside mainPath for loops.",
+        "diagnostics": [
+          {
+            "code": "layout/constraint",
+            "severity": "error",
+            "message": "Label \"¿Todos los envíos han sido gestionados?\" (~265px) is wider than component \"gestionados\" (200px) — shorten the label or increase node.width.",
+            "subject": {
+              "diagramType": "workflow"
+            },
+            "evidence": {},
+            "supportedFixes": []
+          },
+          {
+            "code": "composition/ambiguous-corridor",
+            "severity": "error",
+            "message": "[composition/ambiguous-corridor] showcase workflow edges[2] id \"paso2\" \"manifiesto\" -> \"revision\" shares a 40px corridor with edges[5] id \"paso5\" \"retirar\" -> \"revision\" at [561.2, 237] -> [601.2, 237] (segments 0 and 2; minimum 8px) — if the authored route/fromSide/toSide are not required by the user, remove them so the renderer can re-plan; otherwise preserve that intent and adjust route/via, bias, or channel coordinates so unrelated edges do not visually merge.",
+            "subject": {
+              "diagramType": "workflow",
+              "collection": "edges",
+              "index": 2,
+              "id": "paso2",
+              "from": "manifiesto",
+              "to": "revision"
+            },
+            "evidence": {
+              "otherRelationship": {
+                "diagramType": "workflow",
+                "collection": "edges",
+                "index": 5,
+                "id": "paso5",
+                "from": "retirar",
+                "to": "revision"
+              },
+              "overlapLengthPx": 40,
+              "minimumPx": 8,
+              "from": [
+                561.2,
+                237
+              ],
+              "to": [
+                601.2,
+                237
+              ],
+              "segmentIndex": 0,
+              "otherSegmentIndex": 2
+            },
+            "supportedFixes": [
+              "if the authored route/fromSide/toSide are not required by the user, remove them so the renderer can re-plan; otherwise preserve that intent and adjust route/via, bias, or channel coordinates so unrelated edges do not visually merge"
+            ]
+          },
+          {
+            "code": "composition/arrowhead-collision",
+            "severity": "error",
+            "message": "[composition/arrowhead-collision] workflow arrows \"paso2\" and \"paso5\" overlap at their destination (clearance 0px; minimum 9.799999999999999px).",
+            "subject": {
+              "diagramType": "workflow",
+              "edge": "paso2",
+              "from": "manifiesto",
+              "to": "revision"
+            },
+            "evidence": {
+              "otherEdge": "paso5",
+              "distancePx": 0,
+              "minimumPx": 9.799999999999999
+            },
+            "supportedFixes": [
+              "use separate destination sides or ports with clearance for both arrow markers"
+            ]
+          },
+          {
+            "code": "layout/constraint",
+            "severity": "error",
+            "message": "mainPath step \"reparto\" -> \"entrega\" moves backward from col 4 to 3 — use a return edge outside mainPath for loops.",
+            "subject": {
+              "diagramType": "workflow"
+            },
+            "evidence": {},
+            "supportedFixes": []
+          },
+          {
+            "code": "layout/constraint",
+            "severity": "error",
+            "message": "mainPath step \"entrega\" -> \"entregado\" moves backward from col 3 to 2 — use a return edge outside mainPath for loops.",
+            "subject": {
+              "diagramType": "workflow"
+            },
+            "evidence": {},
+            "supportedFixes": []
+          }
+        ],
+        "provenance": "absent",
+        "update": {
+          "status": "unavailable",
+          "installedVersion": null,
+          "availableVersion": null,
+          "releaseNotes": null,
+          "checkedAt": null,
+          "source": null,
+          "noticeRequired": false,
+          "noticeText": null,
+          "reason": "disabled"
+        }
+      },
+      "execution": "embedded-in-deliver"
+    },
+    "deliver": {
+      "status": "not-run",
+      "execution": "blocked-by-validate"
+    }
+  },
+  "browserCheck": {
+    "requested": true,
+    "ran": false
+  },
+  "diagnostics": [
+    {
+      "code": "layout/constraint",
+      "severity": "error",
+      "message": "Label \"¿Todos los envíos han sido gestionados?\" (~265px) is wider than component \"gestionados\" (200px) — shorten the label or increase node.width.",
+      "subject": {
+        "diagramType": "workflow"
+      },
+      "evidence": {},
+      "supportedFixes": []
+    },
+    {
+      "code": "composition/ambiguous-corridor",
+      "severity": "error",
+      "message": "[composition/ambiguous-corridor] showcase workflow edges[2] id \"paso2\" \"manifiesto\" -> \"revision\" shares a 40px corridor with edges[5] id \"paso5\" \"retirar\" -> \"revision\" at [561.2, 237] -> [601.2, 237] (segments 0 and 2; minimum 8px) — if the authored route/fromSide/toSide are not required by the user, remove them so the renderer can re-plan; otherwise preserve that intent and adjust route/via, bias, or channel coordinates so unrelated edges do not visually merge.",
+      "subject": {
+        "diagramType": "workflow",
+        "collection": "edges",
+        "index": 2,
+        "id": "paso2",
+        "from": "manifiesto",
+        "to": "revision"
+      },
+      "evidence": {
+        "otherRelationship": {
+          "diagramType": "workflow",
+          "collection": "edges",
+          "index": 5,
+          "id": "paso5",
+          "from": "retirar",
+          "to": "revision"
+        },
+        "overlapLengthPx": 40,
+        "minimumPx": 8,
+        "from": [
+          561.2,
+          237
+        ],
+        "to": [
+          601.2,
+          237
+        ],
+        "segmentIndex": 0,
+        "otherSegmentIndex": 2
+      },
+      "supportedFixes": [
+        "if the authored route/fromSide/toSide are not required by the user, remove them so the renderer can re-plan; otherwise preserve that intent and adjust route/via, bias, or channel coordinates so unrelated edges do not visually merge"
+      ]
+    },
+    {
+      "code": "composition/arrowhead-collision",
+      "severity": "error",
+      "message": "[composition/arrowhead-collision] workflow arrows \"paso2\" and \"paso5\" overlap at their destination (clearance 0px; minimum 9.799999999999999px).",
+      "subject": {
+        "diagramType": "workflow",
+        "edge": "paso2",
+        "from": "manifiesto",
+        "to": "revision"
+      },
+      "evidence": {
+        "otherEdge": "paso5",
+        "distancePx": 0,
+        "minimumPx": 9.799999999999999
+      },
+      "supportedFixes": [
+        "use separate destination sides or ports with clearance for both arrow markers"
+      ]
+    },
+    {
+      "code": "layout/constraint",
+      "severity": "error",
+      "message": "mainPath step \"reparto\" -> \"entrega\" moves backward from col 4 to 3 — use a return edge outside mainPath for loops.",
+      "subject": {
+        "diagramType": "workflow"
+      },
+      "evidence": {},
+      "supportedFixes": []
+    },
+    {
+      "code": "layout/constraint",
+      "severity": "error",
+      "message": "mainPath step \"entrega\" -> \"entregado\" moves backward from col 3 to 2 — use a return edge outside mainPath for loops.",
+      "subject": {
+        "diagramType": "workflow"
+      },
+      "evidence": {},
+      "supportedFixes": []
+    }
+  ],
+  "evidence": {
+    "receipt": "D:\\Cursos\\SpringBoot_Galaxy_112026\\PROYECTO_FINAL\\.archify\\workflow-negocio-envios-20261201-160500\\verificacion\\proceso-negocio-envios.finalize.json",
+    "summaryReceipt": "D:\\Cursos\\SpringBoot_Galaxy_112026\\PROYECTO_FINAL\\.archify\\workflow-negocio-envios-20261201-160500\\verificacion\\proceso-negocio-envios.finalize-summary.json"
+  },
+  "visualReview": "not-requested",
+  "failedStage": "validate",
+  "finishedAt": "2026-12-01T20:13:22.640Z",
+  "durationMs": 648,
+  "update": {
+    "status": "update_available",
+    "installedVersion": "3.3.2",
+    "availableVersion": "3.3.4",
+    "releaseNotes": "https://github.com/tt-a1i/archify/releases/tag/v3.3.4",
+    "severity": "normal",
+    "summary": "Defaults Explainer to lightweight offer mode with opt-in proactive and opt-out on-demand, and links contributor card replies to archify.si.",
+    "checkedAt": "2026-12-01T19:43:50.533Z",
+    "source": "cache",
+    "noticeRequired": true,
+    "noticeText": "Archify update: 3.3.2 → 3.3.4. A previous check at 2026-12-01T19:43:50.533Z found a newer release. Release notes: https://github.com/tt-a1i/archify/releases/tag/v3.3.4. Would you like me to update Archify?",
+    "eventKey": "archify@sha256:5fe3dc8ea44ba520fb85bdd7ab7f0ceff6ee8c8957eef91d6540dc947d8c5f99"
+  }
+}

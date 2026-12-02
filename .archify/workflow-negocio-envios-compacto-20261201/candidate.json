@@ -1,0 +1,328 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Proceso de gestión de envíos",
+    "locale": "es",
+    "output": "proceso-negocio-envios.html",
+    "legend": {
+      "mode": "hidden"
+    },
+    "quality_profile": "showcase"
+  },
+  "lanes": [
+    {
+      "id": "operador",
+      "label": "Operador · preparación"
+    },
+    {
+      "id": "repartidor",
+      "label": "Repartidor"
+    },
+    {
+      "id": "sistema",
+      "label": "Sistema"
+    },
+    {
+      "id": "cierre",
+      "label": "Operador · cierre"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "inicio",
+      "lane": "operador",
+      "col": 0,
+      "type": "backend",
+      "label": "Inicio",
+      "sublabel": "Solicitud de envío",
+      "icon": "start",
+      "yOffset": -45,
+      "height": 52
+    },
+    {
+      "id": "registro",
+      "lane": "operador",
+      "col": 1,
+      "type": "backend",
+      "label": "Registrar envío",
+      "sublabel": "INGRESADO",
+      "icon": "none",
+      "yOffset": -45,
+      "height": 52
+    },
+    {
+      "id": "manifiesto",
+      "lane": "operador",
+      "col": 2,
+      "type": "backend",
+      "label": "Crear manifiesto",
+      "sublabel": "Repartidor, zona y envíos",
+      "icon": "none",
+      "yOffset": -45,
+      "height": 52
+    },
+    {
+      "id": "revision",
+      "lane": "operador",
+      "col": 3,
+      "type": "security",
+      "label": "¿Retirar un envío?",
+      "sublabel": "Manifiesto PREPARADO",
+      "icon": "decision",
+      "yOffset": -45,
+      "height": 52
+    },
+    {
+      "id": "salida",
+      "lane": "operador",
+      "col": 4,
+      "type": "backend",
+      "label": "Confirmar salida",
+      "sublabel": "Manifiesto y envíos EN_RUTA",
+      "icon": "none",
+      "yOffset": -45,
+      "height": 52
+    },
+    {
+      "id": "retirar",
+      "lane": "operador",
+      "col": 3,
+      "type": "backend",
+      "label": "Retirar del manifiesto",
+      "sublabel": "El envío vuelve a INGRESADO",
+      "icon": "none",
+      "yOffset": 45,
+      "height": 52
+    },
+    {
+      "id": "reparto",
+      "lane": "repartidor",
+      "col": 4,
+      "type": "backend",
+      "label": "Realizar reparto",
+      "sublabel": "Gestionar el siguiente envío",
+      "icon": "none",
+      "yOffset": -45,
+      "height": 52
+    },
+    {
+      "id": "entrega",
+      "lane": "repartidor",
+      "col": 3,
+      "type": "security",
+      "label": "¿Se entregó?",
+      "sublabel": "Resultado de la visita",
+      "icon": "decision",
+      "yOffset": -45,
+      "height": 52
+    },
+    {
+      "id": "entregado",
+      "lane": "repartidor",
+      "col": 2,
+      "type": "backend",
+      "label": "Registrar entrega",
+      "sublabel": "ENTREGADO · recibido por",
+      "icon": "none",
+      "yOffset": -45,
+      "height": 52
+    },
+    {
+      "id": "noentregado",
+      "lane": "repartidor",
+      "col": 2,
+      "type": "backend",
+      "label": "Registrar no entrega",
+      "sublabel": "NO_ENTREGADO · observación",
+      "icon": "none",
+      "yOffset": 45,
+      "height": 52
+    },
+    {
+      "id": "guardar",
+      "lane": "sistema",
+      "col": 2,
+      "type": "backend",
+      "label": "Guardar resultado",
+      "sublabel": "Actualizar envío y movimiento",
+      "icon": "none",
+      "height": 52
+    },
+    {
+      "id": "gestionados",
+      "lane": "sistema",
+      "col": 3,
+      "type": "security",
+      "label": "¿Todos los envíos han sido gestionados?",
+      "sublabel": "ENTREGADO o NO_ENTREGADO",
+      "icon": "decision",
+      "width": 290,
+      "height": 52
+    },
+    {
+      "id": "correo",
+      "lane": "sistema",
+      "col": 1,
+      "type": "backend",
+      "label": "Notificar entrega",
+      "sublabel": "Correo tras confirmar guardado",
+      "icon": "none",
+      "height": 52
+    },
+    {
+      "id": "cerrar",
+      "lane": "cierre",
+      "col": 3,
+      "type": "backend",
+      "label": "Cerrar manifiesto",
+      "sublabel": "CERRADO",
+      "icon": "none",
+      "height": 52
+    },
+    {
+      "id": "fin",
+      "lane": "cierre",
+      "col": 4,
+      "type": "backend",
+      "label": "Fin",
+      "sublabel": "Manifiesto cerrado",
+      "icon": "stop",
+      "height": 52
+    }
+  ],
+  "edges": [
+    {
+      "id": "paso0",
+      "from": "inicio",
+      "to": "registro"
+    },
+    {
+      "id": "paso1",
+      "from": "registro",
+      "to": "manifiesto"
+    },
+    {
+      "id": "paso2",
+      "from": "manifiesto",
+      "to": "revision"
+    },
+    {
+      "id": "paso3",
+      "from": "revision",
+      "to": "salida",
+      "label": "No"
+    },
+    {
+      "id": "paso4",
+      "from": "revision",
+      "to": "retirar",
+      "label": "Sí",
+      "role": "branch"
+    },
+    {
+      "id": "paso5",
+      "from": "retirar",
+      "to": "revision",
+      "label": "Revisar",
+      "role": "return",
+      "fromSide": "right",
+      "toSide": "right"
+    },
+    {
+      "id": "paso6",
+      "from": "salida",
+      "to": "reparto"
+    },
+    {
+      "id": "paso7",
+      "from": "reparto",
+      "to": "entrega"
+    },
+    {
+      "id": "paso8",
+      "from": "entrega",
+      "to": "entregado",
+      "label": "Sí"
+    },
+    {
+      "id": "paso9",
+      "from": "entrega",
+      "to": "noentregado",
+      "label": "No",
+      "role": "branch"
+    },
+    {
+      "id": "paso10",
+      "from": "entregado",
+      "to": "guardar"
+    },
+    {
+      "id": "paso11",
+      "from": "noentregado",
+      "to": "guardar"
+    },
+    {
+      "id": "paso12",
+      "from": "guardar",
+      "to": "gestionados"
+    },
+    {
+      "id": "paso13",
+      "from": "guardar",
+      "to": "correo",
+      "label": "Solo entregado",
+      "role": "branch"
+    },
+    {
+      "id": "paso14",
+      "from": "gestionados",
+      "to": "reparto",
+      "label": "No",
+      "role": "return",
+      "fromSide": "right",
+      "toSide": "right",
+      "route": "outside-right"
+    },
+    {
+      "id": "paso15",
+      "from": "gestionados",
+      "to": "cerrar",
+      "label": "Sí"
+    },
+    {
+      "id": "paso16",
+      "from": "cerrar",
+      "to": "fin"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Preparación del despacho",
+      "items": [
+        "El envío incluye remitente, destinatario y paquetes opcionales.",
+        "Solo se asignan envíos INGRESADOS.",
+        "Se pueden retirar envíos mientras el manifiesto está PREPARADO."
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Resultado y cierre",
+      "items": [
+        "Cada envío EN_RUTA se registra como ENTREGADO o NO_ENTREGADO.",
+        "El manifiesto puede cerrarse cuando todos sus envíos han sido gestionados.",
+        "El operador aparece en dos carriles para separar preparación y cierre."
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Lectura del diagrama",
+      "items": [
+        "Flujo de negocio acordado; apariencia de carriles, sin formato BPMN formal.",
+        "La notificación es una rama posterior al guardado; un fallo del correo no revierte la entrega.",
+        "Tracking es una consulta independiente: código → datos, paquetes y movimientos."
+      ]
+    }
+  ]
+}

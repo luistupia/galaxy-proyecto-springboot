@@ -1,0 +1,560 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Arquitectura de envíos",
+    "locale": "es",
+    "output": "arquitectura-api-operaciones.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/luistupia/galaxy-proyecto-springboot.git",
+      "revision": "82c3f10457b65c6f69fdd320c5afc0838e15e157",
+      "provider": "github",
+      "link_mode": "local-only"
+    },
+    "views": [
+      {
+        "id": "capas",
+        "label": "1 · Capas y recorrido",
+        "focus": [
+          "cliente",
+          "rest",
+          "servicios",
+          "salida",
+          "adaptadores",
+          "postgres",
+          "dominio"
+        ],
+        "note": "Infraestructura rodea la aplicación; el dominio conserva las reglas y estados."
+      },
+      {
+        "id": "nucleo",
+        "label": "2 · Núcleo del negocio",
+        "focus": [
+          "servicios",
+          "salida",
+          "dominio"
+        ],
+        "note": "UseCase y servicios dependen de contratos y modelos, no de los adaptadores de la base de datos."
+      },
+      {
+        "id": "correo",
+        "label": "3 · Correo tras el commit",
+        "focus": [
+          "servicios",
+          "evento",
+          "listener",
+          "correo",
+          "mailadapter",
+          "mailtrap"
+        ],
+        "note": "El evento se publica en la transacción y el listener notifica después de confirmar."
+      }
+    ]
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "cliente",
+      "type": "external",
+      "label": "Usuarios internos",
+      "sublabel": "Operador y repartidor",
+      "explanation": "El operador gestiona clientes, empleados, envíos y manifiestos; el repartidor inicia el reparto y registra sus resultados. La demostración usa Postman o Swagger UI. El acceso se simula mediante los identificadores y roles validados por los servicios; no se representa un frontend desplegado.",
+      "sources": [
+        {
+          "path": "02_backend/api-operaciones/src/main/java/com/gestionenvios/operaciones/despacho/application/service/DespachoService.java",
+          "line": 40,
+          "end_line": 72
+        },
+        {
+          "path": "02_backend/api-operaciones/src/main/java/com/gestionenvios/operaciones/despacho/application/service/RepartoService.java",
+          "line": 40,
+          "end_line": 72
+        },
+        {
+          "path": "02_backend/api-operaciones/src/main/java/com/gestionenvios/operaciones/envios/application/service/EnvioService.java",
+          "line": 43,
+          "end_line": 49
+        }
+      ],
+      "pos": [
+        40,
+        160
+      ],
+      "size": [
+        140,
+        66
+      ]
+    },
+    {
+      "id": "rest",
+      "type": "backend",
+      "label": "Controllers REST",
+      "sublabel": "HTTP · DTOs · MapStruct",
+      "tag": "Infraestructura",
+      "explanation": "Controllers de clientes, empleados, envíos, despacho y reparto. Validan los DTOs y convierten las entradas y salidas con MapStruct. Las operaciones se delegan a los puertos de entrada.",
+      "sources": [
+        {
+          "path": "02_backend/api-operaciones/src/main/java/com/gestionenvios/operaciones/envios/infrastructure/rest/EnvioController.java",
+          "line": 44,
+          "end_line": 65
+        },
+        {
+          "path": "02_backend/api-operaciones/src/main/java/com/gestionenvios/operaciones/despacho/infrastructure/rest/RepartoController.java",
+          "line": 29,
+          "end_line": 34
+        },
+        {
+          "path": "02_backend/api-operaciones/src/main/java/com/gestionenvios/operaciones/clientes/infrastructure/rest/ClienteController.java",
+          "line": 31,
+          "end_line": 36
+        }
+      ],
+      "pos": [
+        300,
+        160
+      ],
+      "size": [
+        180,
+        80
+      ]
+    },
+    {
+      "id": "servicios",
+      "type": "backend",
+      "label": "UseCase y servicios",
+      "sublabel": "Coordinación · transacciones",
+      "tag": "Aplicación",
+      "explanation": "La capa de aplicación contiene los puertos de entrada UseCase y los servicios que los implementan. Clientes, empleados, envíos y despacho/reparto coordinan sus operaciones aquí. Los servicios consultan el dominio, usan puertos de salida y delimitan las transacciones.",
+      "sources": [
+        {
+          "path": "02_backend/api-operaciones/src/main/java/com/gestionenvios/operaciones/envios/application/service/EnvioService.java",
+          "line": 27,
+          "end_line": 93
+        },
+        {
+          "path": "02_backend/api-operaciones/src/main/java/com/gestionenvios/operaciones/despacho/application/service/DespachoService.java",
+          "line": 31,
+          "end_line": 72
+        },
+        {
+          "path": "02_backend/api-operaciones/src/main/java/com/gestionenvios/operaciones/despacho/application/service/RepartoService.java",
+          "line": 74,
+          "end_line": 105
+        }
+      ],
+      "pos": [
+        600,
+        160
+      ],
+      "size": [
+        210,
+        80
+      ]
+    },
+    {
+      "id": "dominio",
+      "type": "backend",
+      "label": "Dominio",
+      "sublabel": "Modelos, estados y reglas",
+      "tag": "Negocio",
+      "explanation": "Cliente, Empleado, Envio, Paquete, MovimientoEnvio y Manifiesto representan el negocio. Por ejemplo, Envio permite registrar un resultado solo cuando está EN_RUTA. Los modelos están separados de las entidades JPA.",
+      "sources": [
+        {
+          "path": "02_backend/api-operaciones/src/main/java/com/gestionenvios/operaciones/envios/domain/model/Envio.java",
+          "line": 123,
+          "end_line": 152
+        },
+        {
+          "path": "02_backend/api-operaciones/src/main/java/com/gestionenvios/operaciones/despacho/domain/model/Manifiesto.java"
+        },
+        {
+          "path": "02_backend/api-operaciones/src/main/java/com/gestionenvios/operaciones/clientes/domain/model/Cliente.java"
+        }
+      ],
+      "pos": [
+        940,
+        340
+      ],
+      "size": [
+        190,
+        80
+      ]
+    },
+    {
+      "id": "salida",
+      "type": "backend",
+      "label": "Puertos de salida",
+      "sublabel": "Persistencia y consultas",
+      "tag": "Aplicación",
+      "explanation": "Los servicios conocen interfaces como EnvioRepositoryPort y MovimientoEnvioRepositoryPort. Sus contratos permiten guardar y consultar sin importar clases del SDK de persistencia. Algunas consultas entre funcionalidades se conectan mediante adaptadores internos.",
+      "sources": [
+        {
+          "path": "02_backend/api-operaciones/src/main/java/com/gestionenvios/operaciones/envios/infrastructure/persistence/adapter/EnvioRepositoryAdapter.java",
+          "line": 24,
+          "end_line": 35,
+          "label": "Implementación del puerto"
+        },
+        {
+          "path": "02_backend/api-operaciones/src/main/java/com/gestionenvios/operaciones/despacho/application/service/DespachoService.java",
+          "line": 33,
+          "end_line": 38
+        },
+        {
+          "path": "02_backend/api-operaciones/src/main/java/com/gestionenvios/operaciones/envios/application/service/EnvioService.java",
+          "line": 31,
+          "end_line": 35
+        }
+      ],
+      "pos": [
+        940,
+        160
+      ],
+      "size": [
+        190,
+        80
+      ]
+    },
+    {
+      "id": "adaptadores",
+      "type": "backend",
+      "label": "Persistencia JPA",
+      "sublabel": "Adaptadores · entidades · mappers",
+      "tag": "Infraestructura",
+      "explanation": "Los adaptadores implementan los puertos de persistencia y delegan en los repositorios Spring Data JPA. MapStruct convierte entre modelos y entidades. Se emplean consultas derivadas, JPQL y SQL nativo para leer y escribir en PostgreSQL.",
+      "sources": [
+        {
+          "path": "02_backend/api-operaciones/src/main/java/com/gestionenvios/operaciones/envios/infrastructure/persistence/adapter/EnvioRepositoryAdapter.java",
+          "line": 24,
+          "end_line": 48
+        },
+        {
+          "path": "02_backend/api-operaciones/src/main/java/com/gestionenvios/operaciones/despacho/infrastructure/persistence/adapter/RepartoEnviosAdapter.java",
+          "line": 10,
+          "end_line": 21
+        },
+        {
+          "path": "02_backend/api-operaciones/src/main/java/com/gestionenvios/operaciones/envios/infrastructure/persistence/repository/EnvioRepository.java",
+          "line": 20
+        }
+      ],
+      "pos": [
+        1260,
+        160
+      ],
+      "size": [
+        190,
+        80
+      ]
+    },
+    {
+      "id": "postgres",
+      "type": "database",
+      "label": "PostgreSQL",
+      "sublabel": "Datos operativos",
+      "explanation": "Persistencia compartida por la única API: clientes, empleados, envíos, paquetes, manifiestos y movimientos. Las transacciones y bloqueos coordinan las modificaciones del proceso.",
+      "sources": [
+        {
+          "path": "02_backend/api-operaciones/pom.xml",
+          "label": "Driver PostgreSQL"
+        },
+        {
+          "path": "02_backend/api-operaciones/src/main/java/com/gestionenvios/operaciones/envios/infrastructure/persistence/entity/MovimientoEnvioEntity.java"
+        },
+        {
+          "path": "02_backend/api-operaciones/src/main/java/com/gestionenvios/operaciones/despacho/infrastructure/persistence/entity/ManifiestoEntity.java"
+        }
+      ],
+      "pos": [
+        1590,
+        160
+      ],
+      "size": [
+        140,
+        80
+      ]
+    },
+    {
+      "id": "mailadapter",
+      "type": "backend",
+      "label": "Adaptador Mailtrap",
+      "sublabel": "RestClient · plantilla",
+      "tag": "Shared",
+      "explanation": "MailtrapCorreoAdapter arma el JSON desde CorreoEntregaEnvio y hace un POST a /api/send/{id}. MailtrapConfig crea el RestClient con URL y token, registrados como propiedades. @Qualifier selecciona ese cliente específico.",
+      "sources": [
+        {
+          "path": "02_backend/api-operaciones/src/main/java/com/gestionenvios/operaciones/shared/mail/adapter/MailtrapCorreoAdapter.java",
+          "line": 15,
+          "end_line": 57
+        },
+        {
+          "path": "02_backend/api-operaciones/src/main/java/com/gestionenvios/operaciones/shared/mail/config/MailtrapConfig.java",
+          "line": 9,
+          "end_line": 20
+        },
+        {
+          "path": "02_backend/api-operaciones/src/main/java/com/gestionenvios/operaciones/shared/mail/template/CorreoEntregaEnvio.java"
+        }
+      ],
+      "pos": [
+        1260,
+        510
+      ],
+      "size": [
+        190,
+        80
+      ]
+    },
+    {
+      "id": "mailtrap",
+      "type": "external",
+      "label": "Mailtrap Sandbox",
+      "sublabel": "Correo de pruebas",
+      "explanation": "La API envía los mensajes a https://sandbox.api.mailtrap.io. El sandbox permite inspeccionarlos; esta configuración no entrega correos al buzón real del destinatario.",
+      "sources": [
+        {
+          "path": "02_backend/api-operaciones/src/main/resources/application-dev.yaml",
+          "line": 16,
+          "end_line": 18
+        },
+        {
+          "path": "02_backend/api-operaciones/src/main/java/com/gestionenvios/operaciones/shared/mail/adapter/MailtrapCorreoAdapter.java",
+          "line": 44,
+          "end_line": 51
+        }
+      ],
+      "pos": [
+        1590,
+        510
+      ],
+      "size": [
+        140,
+        80
+      ]
+    },
+    {
+      "id": "evento",
+      "type": "backend",
+      "label": "EnvioEntregado",
+      "sublabel": "Evento de aplicación",
+      "tag": "Aplicación",
+      "explanation": "RepartoService publica el evento después de solicitar el guardado del resultado y su movimiento, todavía dentro de @Transactional. El evento transporta el código de seguimiento y el destinatario del correo. No representa una cola persistente.",
+      "sources": [
+        {
+          "path": "02_backend/api-operaciones/src/main/java/com/gestionenvios/operaciones/despacho/application/event/EnvioEntregado.java",
+          "line": 1,
+          "end_line": 6
+        },
+        {
+          "path": "02_backend/api-operaciones/src/main/java/com/gestionenvios/operaciones/despacho/application/service/RepartoService.java",
+          "line": 74,
+          "end_line": 105
+        }
+      ],
+      "pos": [
+        600,
+        510
+      ],
+      "size": [
+        210,
+        80
+      ]
+    },
+    {
+      "id": "listener",
+      "type": "backend",
+      "label": "Listener de entrega",
+      "sublabel": "AFTER_COMMIT",
+      "tag": "Infraestructura",
+      "explanation": "EnvioEntregadoListener usa @TransactionalEventListener(AFTER_COMMIT). Solo notifica si la transacción confirma. Se ejecuta de forma síncrona, captura los errores de correo y los registra en logs; no implementa persistencia ni reintentos.",
+      "sources": [
+        {
+          "path": "02_backend/api-operaciones/src/main/java/com/gestionenvios/operaciones/despacho/infrastructure/listener/EnvioEntregadoListener.java",
+          "line": 11,
+          "end_line": 31
+        }
+      ],
+      "pos": [
+        600,
+        690
+      ],
+      "size": [
+        210,
+        80
+      ]
+    },
+    {
+      "id": "correo",
+      "type": "backend",
+      "label": "CorreoPort",
+      "sublabel": "Contrato compartido",
+      "tag": "Shared",
+      "explanation": "El contrato expone notificarEntregaEnvio(codigoSeguimiento, destinatario). El listener depende de esta interfaz, no de la API de Mailtrap. El adaptador concreto la implementa.",
+      "sources": [
+        {
+          "path": "02_backend/api-operaciones/src/main/java/com/gestionenvios/operaciones/shared/mail/CorreoPort.java",
+          "line": 1,
+          "end_line": 9
+        },
+        {
+          "path": "02_backend/api-operaciones/src/main/java/com/gestionenvios/operaciones/despacho/infrastructure/listener/EnvioEntregadoListener.java",
+          "line": 16,
+          "end_line": 24
+        }
+      ],
+      "pos": [
+        940,
+        510
+      ],
+      "size": [
+        190,
+        80
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Infraestructura · API Spring Boot",
+      "wraps": [
+        "rest",
+        "servicios",
+        "salida",
+        "adaptadores",
+        "dominio",
+        "evento",
+        "correo",
+        "mailadapter",
+        "listener"
+      ],
+      "pad": 20
+    },
+    {
+      "kind": "region",
+      "label": "Aplicación · casos de uso y puertos",
+      "wraps": [
+        "servicios",
+        "salida",
+        "dominio",
+        "evento",
+        "correo"
+      ],
+      "pad": 20
+    },
+    {
+      "kind": "region",
+      "label": "Dominio · núcleo",
+      "wraps": [
+        "dominio"
+      ],
+      "pad": 12
+    }
+  ],
+  "connections": [
+    {
+      "id": "http",
+      "from": "cliente",
+      "to": "rest",
+      "label": "HTTP / JSON",
+      "variant": "emphasis"
+    },
+    {
+      "id": "invoca",
+      "from": "rest",
+      "to": "servicios",
+      "label": "Invoca UseCase",
+      "variant": "emphasis"
+    },
+    {
+      "id": "contratos",
+      "from": "servicios",
+      "to": "salida",
+      "label": "Usa contratos",
+      "variant": "emphasis"
+    },
+    {
+      "id": "resuelve",
+      "from": "salida",
+      "to": "adaptadores",
+      "label": "Implementación",
+      "variant": "emphasis"
+    },
+    {
+      "id": "sql",
+      "from": "adaptadores",
+      "to": "postgres",
+      "label": "SQL",
+      "variant": "emphasis"
+    },
+    {
+      "id": "reglas",
+      "from": "servicios",
+      "to": "dominio",
+      "label": "Valida estados"
+    },
+    {
+      "id": "publica",
+      "from": "servicios",
+      "to": "evento",
+      "label": "Publica entrega"
+    },
+    {
+      "id": "confirmado",
+      "from": "evento",
+      "to": "listener",
+      "label": "AFTER_COMMIT"
+    },
+    {
+      "id": "notifica",
+      "from": "listener",
+      "to": "correo",
+      "label": "Notifica"
+    },
+    {
+      "id": "correo-adapter",
+      "from": "correo",
+      "to": "mailadapter",
+      "label": "Implementación"
+    },
+    {
+      "id": "http-mail",
+      "from": "mailadapter",
+      "to": "mailtrap",
+      "label": "HTTPS / JSON"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Separación hexagonal",
+      "items": [
+        "Dominio: modelos, estados e invariantes.",
+        "Aplicación: casos de uso, coordinación y contratos de entrada/salida.",
+        "Infraestructura: REST, persistencia, listeners e integración HTTP.",
+        "Los contenedores expresan capas lógicas, no servidores ni microservicios."
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Un backend, cuatro features",
+      "items": [
+        "Clientes y empleados proporcionan los datos de operación.",
+        "Envíos reúne cabecera, paquetes, movimientos y tracking.",
+        "Despacho coordina manifiestos, reparto, resultados y cierre.",
+        "Las flechas muestran ejecución. Spring resuelve las implementaciones de los puertos."
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Entrega y notificación",
+      "items": [
+        "Estado y movimiento se confirman juntos en PostgreSQL.",
+        "El listener recibe EnvioEntregado después del commit.",
+        "Mailtrap Sandbox captura el mensaje de prueba. El correo no comparte la transacción de entrega.",
+        "Evento y listener son internos y síncronos; no hay una cola persistente."
+      ]
+    }
+  ]
+}

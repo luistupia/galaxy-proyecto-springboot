@@ -1,4 +1,4 @@
-$feature = "empleados"
+$feature = "despacho"
 $base = "src/main/java/com/gestionenvios/operaciones/$feature"
 
 $carpetas = @(

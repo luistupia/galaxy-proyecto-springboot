@@ -1,0 +1,668 @@
+{
+  "info": {
+    "_postman_id": "851a132d-9f95-4189-929c-329828036e82",
+    "name": "proyecto-final-galaxy",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "1488048"
+  },
+  "item": [
+    {
+      "name": "api-operaciones",
+      "item": [
+        {
+          "name": "clientes",
+          "item": [
+            {
+              "name": "Registrar Cliente",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"nombreCompleto\": \"Ana Pérez\",\r\n  \"numeroDocumento\": \"12345678\",\r\n  \"telefono\": \"987654321\",\r\n  \"correo\": \"ana@example.com\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{url_operaciones}}/clientes",
+                  "host": [
+                    "{{url_operaciones}}"
+                  ],
+                  "path": [
+                    "clientes"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Consultar Cliente",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{url_operaciones}}/clientes/documento/12345678",
+                  "host": [
+                    "{{url_operaciones}}"
+                  ],
+                  "path": [
+                    "clientes",
+                    "documento",
+                    "12345678"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Actualizar Cliente",
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"nombreCompleto\": \"Empresa ABC SAC\",\r\n  \"numeroDocumento\": \"12345678910\",\r\n  \"telefono\": \"999888777\",\r\n  \"correo\": \"ana.perez@example.com\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{url_operaciones}}/clientes/9a17c6e8-9b61-4103-8f5f-a6d72b44ad72",
+                  "host": [
+                    "{{url_operaciones}}"
+                  ],
+                  "path": [
+                    "clientes",
+                    "9a17c6e8-9b61-4103-8f5f-a6d72b44ad72"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "empleados",
+          "item": [
+            {
+              "name": "Registrar repartidor",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"nombreCompleto\": \"Juan Pérez\",\r\n  \"rol\": \"REPARTIDOR\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{url_operaciones}}/empleados",
+                  "host": [
+                    "{{url_operaciones}}"
+                  ],
+                  "path": [
+                    "empleados"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Registrar operador",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"nombreCompleto\": \"María López\",\r\n  \"rol\": \"OPERADOR\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{url_operaciones}}/empleados",
+                  "host": [
+                    "{{url_operaciones}}"
+                  ],
+                  "path": [
+                    "empleados"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Actualizar empleado",
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"nombreCompleto\": \"Juan Pérez Gómez\",\r\n  \"rol\": \"REPARTIDOR\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{url_operaciones}}/empleados/e11f0889-e228-413d-a0fe-dd5360ad8f88",
+                  "host": [
+                    "{{url_operaciones}}"
+                  ],
+                  "path": [
+                    "empleados",
+                    "e11f0889-e228-413d-a0fe-dd5360ad8f88"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Cambiar estado",
+              "request": {
+                "method": "PATCH",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"activo\": true\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{url_operaciones}}/empleados/e11f0889-e228-413d-a0fe-dd5360ad8f88/estado",
+                  "host": [
+                    "{{url_operaciones}}"
+                  ],
+                  "path": [
+                    "empleados",
+                    "e11f0889-e228-413d-a0fe-dd5360ad8f88",
+                    "estado"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Consultar empleado",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{url_operaciones}}/empleados/e11f0889-e228-413d-a0fe-dd5360ad8f88",
+                  "host": [
+                    "{{url_operaciones}}"
+                  ],
+                  "path": [
+                    "empleados",
+                    "e11f0889-e228-413d-a0fe-dd5360ad8f88"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Listar empleados",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{url_operaciones}}/empleados?filtro=&rol=&activo=true&page=1&size=10",
+                  "host": [
+                    "{{url_operaciones}}"
+                  ],
+                  "path": [
+                    "empleados"
+                  ],
+                  "query": [
+                    {
+                      "key": "filtro",
+                      "value": ""
+                    },
+                    {
+                      "key": "rol",
+                      "value": ""
+                    },
+                    {
+                      "key": "activo",
+                      "value": "true"
+                    },
+                    {
+                      "key": "page",
+                      "value": "1"
+                    },
+                    {
+                      "key": "size",
+                      "value": "10"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "envios",
+          "item": [
+            {
+              "name": "Registrar envio",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"clienteId\": \"9a17c6e8-9b61-4103-8f5f-a6d72b44ad72\",\r\n  \"nombreRemitente\": \"Juan Perez\",\r\n  \"contenido\": \"Zapatillas\",\r\n  \"nombreDestinatario\": \"Pedro Suarez\",\r\n  \"telefonoDestinatario\": \"987654321\",\r\n  \"direccionEntrega\": \"Av. Arequipa 123\",\r\n  \"referenciaEntrega\": \"Frente al parque\",\r\n  \"registradoPor\": \"f26b5008-938b-47ef-bfa9-4105c41aed5c\",\r\n  \"ciudadEntrega\":\"Jesus Maria\",\r\n  \"paquetes\": []\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{url_operaciones}}/envios",
+                  "host": [
+                    "{{url_operaciones}}"
+                  ],
+                  "path": [
+                    "envios"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Agregar paquetes",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "[\r\n  {\r\n    \"descripcion\": \"Caja con libros\",\r\n    \"pesoKg\": 2.50\r\n  },\r\n  {\r\n    \"descripcion\": \"Caja con ropa\",\r\n    \"pesoKg\": 1.20\r\n  }\r\n]",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{url_operaciones}}/envios/codigo/1000000001/paquetes",
+                  "host": [
+                    "{{url_operaciones}}"
+                  ],
+                  "path": [
+                    "envios",
+                    "codigo",
+                    "1000000001",
+                    "paquetes"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Consulta envio",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{url_operaciones}}/envios/1000000001?incluirPaquetes=true",
+                  "host": [
+                    "{{url_operaciones}}"
+                  ],
+                  "path": [
+                    "envios",
+                    "1000000001"
+                  ],
+                  "query": [
+                    {
+                      "key": "incluirPaquetes",
+                      "value": "true"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Listar envios",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{url_operaciones}}/envios?fechaDesde=2026-11-01&fechaHasta=2026-12-10&page=1&size=10",
+                  "host": [
+                    "{{url_operaciones}}"
+                  ],
+                  "path": [
+                    "envios"
+                  ],
+                  "query": [
+                    {
+                      "key": "fechaDesde",
+                      "value": "2026-11-01"
+                    },
+                    {
+                      "key": "fechaHasta",
+                      "value": "2026-12-10"
+                    },
+                    {
+                      "key": "page",
+                      "value": "1"
+                    },
+                    {
+                      "key": "size",
+                      "value": "10"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Tracking",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{url_operaciones}}/envios/1000000002/tracking",
+                  "host": [
+                    "{{url_operaciones}}"
+                  ],
+                  "path": [
+                    "envios",
+                    "1000000002",
+                    "tracking"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Actualizar destinatario",
+              "request": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"nombreDestinatario\": \"Luis Gómez\",\r\n  \"telefonoDestinatario\": \"987654321\",\r\n  \"direccionEntrega\": \"Av. Perú 456\",\r\n  \"ciudadEntrega\": \"Lima\",\r\n  \"referenciaEntrega\": \"Frente al parque\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{url_operaciones}}/envios/1000000001/destinatario",
+                  "host": [
+                    "{{url_operaciones}}"
+                  ],
+                  "path": [
+                    "envios",
+                    "1000000001",
+                    "destinatario"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "despacho",
+          "item": [
+            {
+              "name": "Asignar envios a repartidor",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"repartidorId\": \"ca4ec885-5174-4284-9471-950c4b65a7a3\",\r\n  \"zona\": \"Lima Norte\",\r\n  \"registradoPor\": \"f26b5008-938b-47ef-bfa9-4105c41aed5c\",\r\n  \"codigosSeguimiento\": [\r\n    \"1000000004\"\r\n  ]\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{url_operaciones}}/despachos/manifiestos",
+                  "host": [
+                    "{{url_operaciones}}"
+                  ],
+                  "path": [
+                    "despachos",
+                    "manifiestos"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Iniciar ruta",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"repartidorId\": \"ca4ec885-5174-4284-9471-950c4b65a7a3\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{url_operaciones}}/reparto/manifiestos/17caef23-df14-41f2-89e5-a2216c10672a/salida",
+                  "host": [
+                    "{{url_operaciones}}"
+                  ],
+                  "path": [
+                    "reparto",
+                    "manifiestos",
+                    "17caef23-df14-41f2-89e5-a2216c10672a",
+                    "salida"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Reportar Entrega",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"repartidorId\": \"ca4ec885-5174-4284-9471-950c4b65a7a3\",\r\n  \"recibidoPor\": \"Ana Pérez\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{url_operaciones}}/reparto/manifiestos/17caef23-df14-41f2-89e5-a2216c10672a/envios/1000000004/entrega",
+                  "host": [
+                    "{{url_operaciones}}"
+                  ],
+                  "path": [
+                    "reparto",
+                    "manifiestos",
+                    "17caef23-df14-41f2-89e5-a2216c10672a",
+                    "envios",
+                    "1000000004",
+                    "entrega"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Reportar No Entrega",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"repartidorId\": \"ca4ec885-5174-4284-9471-950c4b65a7a3\",\r\n  \"observacion\":\"Destinatario Ausente\",\r\n  \"recibidoPor\": \"Ana Pérez\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{url_operaciones}}/reparto/manifiestos/bbeb0beb-5444-4d0b-bad0-41e0e25c5a7d/envios/1000000003/no-entrega",
+                  "host": [
+                    "{{url_operaciones}}"
+                  ],
+                  "path": [
+                    "reparto",
+                    "manifiestos",
+                    "bbeb0beb-5444-4d0b-bad0-41e0e25c5a7d",
+                    "envios",
+                    "1000000003",
+                    "no-entrega"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Cerrar Manifiesto",
+              "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"repartidorId\": \"ca4ec885-5174-4284-9471-950c4b65a7a3\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{url_operaciones}}/reparto/manifiestos/786949e4-f068-4b37-b50a-2c1ffaf72a5e/cierre",
+                  "host": [
+                    "{{url_operaciones}}"
+                  ],
+                  "path": [
+                    "reparto",
+                    "manifiestos",
+                    "786949e4-f068-4b37-b50a-2c1ffaf72a5e",
+                    "cierre"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Listar envios por manifiesto",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{url_operaciones}}/despachos/manifiestos/786949e4-f068-4b37-b50a-2c1ffaf72a5e/envios",
+                  "host": [
+                    "{{url_operaciones}}"
+                  ],
+                  "path": [
+                    "despachos",
+                    "manifiestos",
+                    "786949e4-f068-4b37-b50a-2c1ffaf72a5e",
+                    "envios"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Listar manifiestos despacho",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{url_operaciones}}/despachos/manifiestos?fechaDesde=2026-11-30&fechaHasta=2026-12-01&page=1&size=10",
+                  "host": [
+                    "{{url_operaciones}}"
+                  ],
+                  "path": [
+                    "despachos",
+                    "manifiestos"
+                  ],
+                  "query": [
+                    {
+                      "key": "fechaDesde",
+                      "value": "2026-11-30"
+                    },
+                    {
+                      "key": "fechaHasta",
+                      "value": "2026-12-01"
+                    },
+                    {
+                      "key": "page",
+                      "value": "1"
+                    },
+                    {
+                      "key": "size",
+                      "value": "10"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "Retirar un envio de un manifiesto",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{url_operaciones}}/despachos/manifiestos/786949e4-f068-4b37-b50a-2c1ffaf72a5e/envios/1000000001?registradoPor=f26b5008-938b-47ef-bfa9-4105c41aed5c",
+                  "host": [
+                    "{{url_operaciones}}"
+                  ],
+                  "path": [
+                    "despachos",
+                    "manifiestos",
+                    "786949e4-f068-4b37-b50a-2c1ffaf72a5e",
+                    "envios",
+                    "1000000001"
+                  ],
+                  "query": [
+                    {
+                      "key": "registradoPor",
+                      "value": "f26b5008-938b-47ef-bfa9-4105c41aed5c"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "url_operaciones",
+      "value": ""
+    }
+  ]
+}
