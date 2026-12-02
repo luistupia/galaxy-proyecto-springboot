@@ -115,3 +115,4 @@ build/
 .pnpm-store/
 .cache/
 .parcel-cache/
+.archify
