@@ -15,12 +15,4 @@ public class RegistroManifiestoInvalidoException extends RuntimeException {
         return new RegistroManifiestoInvalidoException(
                 "El manifiesto debe incluir al menos un envío");
     }
-
-    public static RegistroManifiestoInvalidoException envioNoDisponible(
-            String codigoSeguimiento) {
-
-        return new RegistroManifiestoInvalidoException(
-                "El envío " + codigoSeguimiento
-                        + " debe estar INGRESADO y sin otro manifiesto pendiente");
-    }
 }
