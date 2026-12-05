@@ -1,15 +1,40 @@
-  services:
-    api-gestion-envios:
-      container_name: api-gestion-envios
-      build: .
-      image: api-gestion-envios:1.0
-      ports:
-        - "8081:8081"
-      environment:
-        SPRING_PROFILES_ACTIVE: prod
-        DB_URL: jdbc:postgresql://host.docker.internal:5432/db_gestion_envios
-        DB_USERNAME: postgres
-        DB_PASSWORD: Abcd.123
-        MAILTRAP_TOKEN: ca9baba08b7e7e353b314ddd14a1ffd6
-        MAILTRAP_SANDBOX_ID: "5066254"
-      restart: unless-stopped
+services:
+  postgres-gestion-envios:
+    container_name: postgres-gestion-envios
+    image: postgres:18
+    ports:
+      - "5433:5432"
+    environment:
+      POSTGRES_DB: db_gestion_envios
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: Abcd.123
+    volumes:
+      - postgres-data:/var/lib/postgresql
+      - ../../01_database:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d db_gestion_envios"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+  api-gestion-envios:
+    container_name: api-gestion-envios
+    build: .
+    image: api-gestion-envios:1.0
+    ports:
+      - "8081:8081"
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+      DB_URL: jdbc:postgresql://postgres-gestion-envios:5432/db_gestion_envios
+      DB_USERNAME: postgres
+      DB_PASSWORD: Abcd.123
+      MAILTRAP_TOKEN: ca9baba08b7e7e353b314ddd14a1ffd6
+      MAILTRAP_SANDBOX_ID: "5066254"
+    depends_on:
+      postgres-gestion-envios:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  postgres-data:

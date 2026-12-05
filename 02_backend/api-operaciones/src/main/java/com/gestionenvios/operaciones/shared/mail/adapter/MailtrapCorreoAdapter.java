@@ -5,6 +5,7 @@ import com.gestionenvios.operaciones.shared.mail.config.MailtrapProperties;
 import com.gestionenvios.operaciones.shared.mail.dto.MailtrapRequest;
 import com.gestionenvios.operaciones.shared.mail.template.CorreoEntregaEnvio;
 import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.context.annotation.Profile;
 import org.springframework.http.MediaType;
 import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestClient;
@@ -13,6 +14,7 @@ import org.springframework.web.client.RestClientException;
 import java.util.List;
 
 @Component
+@Profile("prod")
 public class MailtrapCorreoAdapter implements CorreoPort {
 
     private final RestClient cliente;
