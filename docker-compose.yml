@@ -31,7 +31,7 @@ services:
       DB_URL: jdbc:postgresql://postgres-gestion-envios:5432/db_gestion_envios
       DB_USERNAME: postgres
       DB_PASSWORD: Abcd.123
-      MAILTRAP_TOKEN: ca9baba08b7e7e353b314ddd14a1ffd6
+      MAILTRAP_TOKEN: token_mailtrap
       MAILTRAP_SANDBOX_ID: "5066254"
     depends_on:
       postgres-gestion-envios:
