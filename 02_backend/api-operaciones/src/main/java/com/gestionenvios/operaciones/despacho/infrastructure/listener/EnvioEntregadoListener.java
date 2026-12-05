@@ -20,7 +20,7 @@ public class EnvioEntregadoListener {
         try {
             correoPort.notificarEntregaEnvio(
                     evento.codigoSeguimiento(),
-                    evento.destinatario()
+                    evento.correoDestinatario()
             );
         } catch (RuntimeException exception) {
             log.error(

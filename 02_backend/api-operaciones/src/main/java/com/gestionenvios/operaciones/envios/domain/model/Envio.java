@@ -132,8 +132,10 @@ public class Envio {
 
         if (this.estado != EstadoEnvio.EN_RUTA) {
             throw new EstadoEnvioInvalidoException(
-                    "El envío " + this.codigoSeguimiento
-                            + " debe estar EN_RUTA para registrar la entrega");
+                    "El envío %s debe estar %s para registrarlo como %s."
+                            .formatted(codigoSeguimiento,
+                                    EstadoEnvio.EN_RUTA.getDescripcion(),
+                                    nuevoEstado.getDescripcion()));
         }
 
         return new Envio(

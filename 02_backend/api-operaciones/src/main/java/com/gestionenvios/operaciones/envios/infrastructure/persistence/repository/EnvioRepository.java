@@ -35,7 +35,7 @@ public interface EnvioRepository extends JpaRepository<EnvioEntity, UUID> {
                 e.fechaRegistro AS fechaRegistro
             FROM EnvioEntity e
             JOIN ClienteEntity c ON c.id = e.clienteId
-            WHERE (LOWER(e.codigoSeguimiento)  LIKE :filtro
+            WHERE (e.codigoSeguimiento  LIKE :filtro
                 OR LOWER(e.nombreDestinatario) LIKE :filtro
                 OR LOWER(c.nombreCompleto)     LIKE :filtro)
               AND (:estado IS NULL OR e.estado = :estado)

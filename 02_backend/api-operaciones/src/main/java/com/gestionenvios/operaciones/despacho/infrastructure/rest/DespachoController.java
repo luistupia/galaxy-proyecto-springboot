@@ -115,9 +115,9 @@ public class DespachoController {
     })
     @GetMapping
     public ResponseEntity<BaseResult<Pagina<ManifiestoListadoResponse>>> listarManifiestos(
-            @Parameter(description = "Fecha inicial inclusiva", example = "2026-11-01") @RequestParam("fechaDesde") @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate fechaDesde,
+            @Parameter(description = "Fecha inicial", example = "2026-11-01") @RequestParam("fechaDesde") @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate fechaDesde,
 
-            @Parameter(description = "Fecha final inclusiva", example = "2026-11-30") @RequestParam("fechaHasta") @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate fechaHasta,
+            @Parameter(description = "Fecha final", example = "2026-11-30") @RequestParam("fechaHasta") @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate fechaHasta,
 
             @Parameter(description = "ID del repartidor") @RequestParam(name = "repartidorId", required = false) UUID repartidorId,
 

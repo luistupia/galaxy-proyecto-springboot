@@ -1,4 +1,4 @@
-package com.gestionenvios.config;
+package com.gestionenvios.operaciones.config;
 
 import io.swagger.v3.oas.models.OpenAPI;
 import io.swagger.v3.oas.models.info.Info;

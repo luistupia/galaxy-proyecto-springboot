@@ -136,13 +136,13 @@ public class DespachoService implements DespachoUseCase {
                     manifiestoId);
         }
 
-        Envio retirado = envio.retirarDelManifiestoDespacho();
+        Envio envioRetirado = envio.retirarDelManifiestoDespacho();
 
         movimientoEnvioRepositoryPort.eliminarAsignacion(
                 envio.getId(),
                 manifiestoId);
 
-        envioRepositoryPort.guardarEnvio(retirado);
+        envioRepositoryPort.guardarEnvio(envioRetirado);
         manifiestoRepositoryPort.guardarManifiesto(actualizado);
     }
 }
