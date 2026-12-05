@@ -17,6 +17,7 @@ PROYECTO_FINAL/
 │       ├── src/main/java/...    # Código de la API
 │       ├── Dockerfile
 │       └── docker-compose.yml
+├── 03_colecciones/              # Colección Postman
 ├── arquitectura-api-operaciones.html
 └── proceso-negocio-envios.html
 ```
@@ -67,7 +68,7 @@ Todas las rutas usan el prefijo `/api` (por defecto en `http://localhost:8081/ap
 | MapStruct | 1.6.3 | Mapeo entidad ↔ DTO |
 | Springdoc OpenAPI | 3.2.1 | Swagger UI |
 | Maven Wrapper | 3.10.1 | Maven incluido en el proyecto |
-| PostgreSQL | 16+ | Base de datos |
+| PostgreSQL | 18 | Base de datos |
 | Docker Desktop | Opcional | Ejecución con contenedores |
 
 ## Requisitos
@@ -76,6 +77,15 @@ Todas las rutas usan el prefijo `/api` (por defecto en `http://localhost:8081/ap
 - PostgreSQL (local o con Docker).
 - IntelliJ IDEA o VS Code.
 - Docker Desktop, solo si usarás Docker.
+
+## Perfiles
+
+| Perfil | Archivo | Correo de entrega |
+|---|---|---|
+| `dev` | `application-dev.yaml` | Se muestra en consola |
+| `prod` | `application-prod.yaml` | Se envía por Mailtrap |
+
+El perfil se elige con la variable `SPRING_PROFILES_ACTIVE`.
 
 ## 1. Preparar la base de datos
 
@@ -107,7 +117,9 @@ En VS Code también puedes usar la configuración incluida en `.vscode/launch.js
 
 ## 3. Ejecutar con Docker
 
-1. Asegúrate de que Docker Desktop y PostgreSQL estén en ejecución.
+El `docker-compose.yml` levanta la API y un PostgreSQL 18 propio. La base `db_gestion_envios` se crea y los scripts de `01_database` se ejecutan automáticamente la primera vez.
+
+1. Asegúrate de que Docker Desktop esté en ejecución.
 2. Abre una terminal en `02_backend/api-operaciones`.
 3. Ejecuta:
 
@@ -121,11 +133,15 @@ docker compose up --build -d
 docker compose down
 ```
 
-La API queda disponible en el puerto **8081**. Con Docker, Swagger se abre en:
+Para borrar también la base y volver a cargar los scripts, usa `docker compose down -v`.
 
-**http://localhost:8081/api/swagger-ui/index.html**
+La API queda en el puerto **8081**. El PostgreSQL de Docker se expone en **5433** (para no chocar con uno local en 5432); conéctate desde pgAdmin o DBeaver a `localhost:5433`.
 
 Si cambias el nombre de la base o las credenciales, actualiza `docker-compose.yml`.
+
+## Postman
+
+Importa la colección de `03_colecciones` y asigna a la variable `url_operaciones` el valor `http://localhost:8081/api`.
 
 ## URLs útiles
 
