@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Operador · Gestión de Envíos</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <nav class="navbar navbar-expand">
+    <div class="container flex-wrap gap-2">
+      <a class="navbar-brand mb-0" href="index.html">Gestión de Envíos</a>
+      <div class="d-flex flex-wrap align-items-center gap-3 ms-auto">
+        <ul class="navbar-nav flex-row gap-3">
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="operador.html">Operador</a></li>
+          <li class="nav-item"><a class="nav-link" href="repartidor.html">Repartidor</a></li>
+        </ul>
+        <span class="navbar-text small">María López, Operador</span>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container py-4">
+    <header class="page-header">
+      <p class="eyebrow mb-1">Operador</p>
+      <h1 class="h4 mb-1">Panel del operador</h1>
+      <p class="texto-vacio mb-0">Registra envíos y arma manifiestos para el repartidor.</p>
+    </header>
+
+    <ul class="nav nav-tabs" role="tablist">
+      <li class="nav-item" role="presentation">
+        <button class="nav-link active" id="tab-envio-btn" data-bs-toggle="tab" data-bs-target="#tab-envio"
+                type="button" role="tab" aria-controls="tab-envio" aria-selected="true">Crear envío</button>
+      </li>
+      <li class="nav-item" role="presentation">
+        <button class="nav-link" id="tab-manifiesto-btn" data-bs-toggle="tab" data-bs-target="#tab-manifiesto"
+                type="button" role="tab" aria-controls="tab-manifiesto" aria-selected="false">Crear manifiesto</button>
+      </li>
+    </ul>
+
+    <div class="tab-content pt-4">
+
+      <!-- ============ TAB: CREAR ENVÍO ============ -->
+      <div class="tab-pane show active" id="tab-envio" role="tabpanel" aria-labelledby="tab-envio-btn">
+        <form id="formEnvio">
+
+          <div class="card mb-3">
+            <div class="card-header">
+              <h2 class="h6 mb-0">Cliente</h2>
+            </div>
+            <div class="card-body">
+              <div class="row g-2 align-items-end">
+                <div class="col-12 col-md-8">
+                  <label class="form-label" for="buscarCliente">Buscar por nombre o documento</label>
+                  <input class="form-control" id="buscarCliente" maxlength="100" placeholder="Ej. Empresa ABC o 12345678">
+                </div>
+                <div class="col-12 col-md-4">
+                  <button type="button" class="btn btn-outline-secondary w-100" id="btnBuscarCliente">Buscar cliente</button>
+                </div>
+              </div>
+              <div class="list-group mt-3" id="resultadosClientes"></div>
+              <p class="texto-vacio small mt-3 mb-0" id="clienteSeleccionado">Ningún cliente seleccionado.</p>
+            </div>
+          </div>
+
+          <div class="card mb-3">
+            <div class="card-header">
+              <h2 class="h6 mb-0">Datos del envío</h2>
+            </div>
+            <div class="card-body">
+              <div class="row g-3">
+                <div class="col-12 col-md-6">
+                  <label class="form-label" for="nombreRemitente">Nombre del remitente</label>
+                  <input class="form-control" id="nombreRemitente" name="nombreRemitente" maxlength="150" required>
+                </div>
+                <div class="col-12 col-md-6">
+                  <label class="form-label" for="contenido">Contenido</label>
+                  <input class="form-control" id="contenido" name="contenido" maxlength="500">
+                </div>
+                <div class="col-12 col-md-6">
+                  <label class="form-label" for="nombreDestinatario">Nombre del destinatario</label>
+                  <input class="form-control" id="nombreDestinatario" name="nombreDestinatario" maxlength="150" required>
+                </div>
+                <div class="col-12 col-md-6">
+                  <label class="form-label" for="telefonoDestinatario">Teléfono del destinatario</label>
+                  <input class="form-control" id="telefonoDestinatario" name="telefonoDestinatario" maxlength="20" required>
+                </div>
+                <div class="col-12">
+                  <label class="form-label" for="direccionEntrega">Dirección de entrega</label>
+                  <input class="form-control" id="direccionEntrega" name="direccionEntrega" maxlength="250" required>
+                </div>
+                <div class="col-12 col-md-6">
+                  <label class="form-label" for="referenciaEntrega">Referencia de entrega</label>
+                  <input class="form-control" id="referenciaEntrega" name="referenciaEntrega" maxlength="250">
+                </div>
+                <div class="col-12 col-md-6">
+                  <label class="form-label" for="ciudadEntrega">Ciudad de entrega</label>
+                  <input class="form-control" id="ciudadEntrega" name="ciudadEntrega" maxlength="100" required>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card mb-3">
+            <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
+              <h2 class="h6 mb-0">Paquetes (opcional)</h2>
+              <button type="button" class="btn btn-outline-secondary" id="btnAgregarPaquete">Agregar paquete</button>
+            </div>
+            <div class="card-body">
+              <div class="d-flex flex-column gap-2" id="paquetes"></div>
+              <p class="estado-vacio" id="paquetesVacio">Sin paquetes.</p>
+            </div>
+          </div>
+
+          <div class="d-flex flex-column flex-sm-row gap-2">
+            <button type="submit" class="btn btn-primary btn-principal" id="btnCrearEnvio">Crear envío</button>
+          </div>
+          <div class="mt-3" id="resultadoEnvio"></div>
+        </form>
+      </div>
+
+      <!-- ============ TAB: CREAR MANIFIESTO ============ -->
+      <div class="tab-pane" id="tab-manifiesto" role="tabpanel" aria-labelledby="tab-manifiesto-btn">
+        <form id="formManifiesto">
+
+          <div class="card mb-3">
+            <div class="card-header">
+              <h2 class="h6 mb-0">Envíos disponibles (estado INGRESADO)</h2>
+            </div>
+            <div class="card-body">
+              <div class="row g-2 align-items-end">
+                <div class="col-6 col-md-3">
+                  <label class="form-label" for="fechaDesde">Desde</label>
+                  <input type="date" class="form-control" id="fechaDesde" required>
+                </div>
+                <div class="col-6 col-md-3">
+                  <label class="form-label" for="fechaHasta">Hasta</label>
+                  <input type="date" class="form-control" id="fechaHasta" required>
+                </div>
+                <div class="col-12 col-md-3">
+                  <button type="button" class="btn btn-outline-secondary w-100" id="btnBuscarEnvios">Buscar</button>
+                </div>
+              </div>
+
+              <p class="estado-vacio mt-3" id="enviosVacio">Pulsa "Buscar" para ver los envíos ingresados.</p>
+
+              <div class="table-responsive mt-3 d-none" id="contenedorTablaEnvios">
+                <table class="table table-hover align-middle">
+                  <thead>
+                    <tr>
+                      <th scope="col" class="col-check"><span class="visually-hidden">Seleccionar</span></th>
+                      <th scope="col">Código</th>
+                      <th scope="col">Destinatario</th>
+                      <th scope="col" class="d-none d-md-table-cell">Dirección</th>
+                      <th scope="col" class="d-none d-md-table-cell">Ciudad</th>
+                      <th scope="col" class="d-none d-lg-table-cell">Fecha de registro</th>
+                    </tr>
+                  </thead>
+                  <tbody id="tablaEnvios"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2 class="h6 mb-0">Datos del manifiesto</h2>
+            </div>
+            <div class="card-body">
+              <div class="row g-3">
+                <div class="col-12 col-md-6">
+                  <label class="form-label" for="zona">Zona</label>
+                  <input class="form-control" id="zona" name="zona" maxlength="150" required placeholder="Ej. Lima Norte">
+                </div>
+                <div class="col-12 col-md-6">
+                  <label class="form-label" for="repartidor">Repartidor</label>
+                  <input class="form-control" id="repartidor" value="Juan Pérez" readonly>
+                </div>
+              </div>
+
+              <div class="d-flex flex-column flex-sm-row align-items-sm-center gap-2 mt-3">
+                <button type="button" class="btn btn-primary btn-principal" id="btnCrearManifiesto" disabled>Crear manifiesto</button>
+                <span class="texto-vacio small" id="contadorSeleccion">0 envíos seleccionados</span>
+              </div>
+              <div class="mt-3" id="resultadoManifiesto"></div>
+            </div>
+          </div>
+        </form>
+      </div>
+
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script type="module" src="js/operador.js"></script>
+</body>
+</html>

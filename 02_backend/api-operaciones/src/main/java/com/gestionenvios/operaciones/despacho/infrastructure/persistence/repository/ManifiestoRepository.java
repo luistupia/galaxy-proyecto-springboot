@@ -111,4 +111,24 @@ public interface ManifiestoRepository extends JpaRepository<ManifiestoEntity, UU
             """, nativeQuery = true)
     long contarEnviosFinalizados(@Param("manifiestoId") UUID manifiestoId);
 
+    @Query("""
+        SELECT
+            m.id AS id,
+            m.repartidorId AS repartidorId,
+            e.nombreCompleto AS nombreRepartidor,
+            m.zona AS zona,
+            m.totalEnvios AS totalEnvios,
+            m.estado AS estado,
+            m.fechaCreacion AS fechaCreacion,
+            m.fechaSalida AS fechaSalida
+        FROM ManifiestoEntity m
+        JOIN EmpleadoEntity e ON e.id = m.repartidorId
+        WHERE m.repartidorId = :repartidorId
+          AND m.estado = :estado
+        ORDER BY m.fechaCreacion ASC
+    """)
+    List<ManifiestoListadoProjection> buscarManifiestosPorRepartidorYEstado(
+        @Param("repartidorId") UUID repartidorId,
+        @Param("estado") EstadoManifiesto estado);
+
 }

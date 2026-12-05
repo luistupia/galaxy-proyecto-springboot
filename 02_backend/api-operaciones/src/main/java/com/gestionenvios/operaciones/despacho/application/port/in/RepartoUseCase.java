@@ -1,7 +1,9 @@
 package com.gestionenvios.operaciones.despacho.application.port.in;
 
+import com.gestionenvios.operaciones.despacho.application.model.ManifiestoListado;
 import com.gestionenvios.operaciones.despacho.domain.model.Manifiesto;
 
+import java.util.List;
 import java.util.UUID;
 
 public interface RepartoUseCase {
@@ -25,4 +27,6 @@ public interface RepartoUseCase {
     Manifiesto cerrarManifiesto(
             UUID manifiestoId,
             UUID repartidorId);
+
+    List<ManifiestoListado> listarManifiestosPendientes(UUID repartidorId);
 }

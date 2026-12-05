@@ -84,4 +84,16 @@ public class ManifiestoRepositoryAdapter implements ManifiestoRepositoryPort {
     public long contarEnviosFinalizados(UUID manifiestoId) {
         return manifiestoRepository.contarEnviosFinalizados(manifiestoId);
     }
+
+    @Override
+    public List<ManifiestoListado> listarManifiestosPorRepartidorYEstado(
+            UUID repartidorId,
+            EstadoManifiesto estado) {
+
+        return manifiestoRepository
+                .buscarManifiestosPorRepartidorYEstado(repartidorId, estado)
+                .stream()
+                .map(manifiestoMapper::toListado)
+                .toList();
+    }
 }

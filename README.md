@@ -15,9 +15,11 @@ PROYECTO_FINAL/
 ├── 02_backend/
 │   └── api-operaciones/         # Proyecto Spring Boot
 │       ├── src/main/java/...    # Código de la API
-│       ├── Dockerfile
-│       └── docker-compose.yml
+│       └── Dockerfile
 ├── 03_colecciones/              # Colección Postman
+├── 04_front/                    # Front Node + HTML + Bootstrap (operador / repartidor)
+│   └── Dockerfile
+├── docker-compose.yml           # Levanta PostgreSQL, API y front
 ├── arquitectura-api-operaciones.html
 └── proceso-negocio-envios.html
 ```
@@ -117,10 +119,10 @@ En VS Code también puedes usar la configuración incluida en `.vscode/launch.js
 
 ## 3. Ejecutar con Docker
 
-El `docker-compose.yml` levanta la API y un PostgreSQL 18 propio. La base `db_gestion_envios` se crea y los scripts de `01_database` se ejecutan automáticamente la primera vez.
+El `docker-compose.yml` de la raíz levanta un PostgreSQL 18 propio, la API y el front. La base `db_gestion_envios` se crea y los scripts de `01_database` se ejecutan automáticamente la primera vez.
 
 1. Asegúrate de que Docker Desktop esté en ejecución.
-2. Abre una terminal en `02_backend/api-operaciones`.
+2. Abre una terminal en la raíz del proyecto (`PROYECTO_FINAL`).
 3. Ejecuta:
 
 ```bash
@@ -135,7 +137,7 @@ docker compose down
 
 Para borrar también la base y volver a cargar los scripts, usa `docker compose down -v`.
 
-La API queda en el puerto **8081**. El PostgreSQL de Docker se expone en **5433** (para no chocar con uno local en 5432); conéctate desde pgAdmin o DBeaver a `localhost:5433`.
+La API queda en el puerto **8081** y el front en **http://localhost:3000**. El PostgreSQL de Docker se expone en **5433** (para no chocar con uno local en 5432); conéctate desde pgAdmin o DBeaver a `localhost:5433`.
 
 Si cambias el nombre de la base o las credenciales, actualiza `docker-compose.yml`.
 

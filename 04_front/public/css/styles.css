@@ -1,0 +1,504 @@
+:root {
+  --azul-oscuro: #0f1e3d;
+  --azul-medio: #1e3a6e;
+  --gris-900: #212529;
+  --gris-600: #6c757d;
+  --gris-300: #dee2e6;
+  --gris-100: #f4f5f7;
+  --blanco: #ffffff;
+
+  --bs-primary: var(--azul-oscuro);
+  --bs-primary-rgb: 15, 30, 61;
+  --bs-body-bg: var(--gris-100);
+  --bs-body-color: var(--gris-900);
+  --bs-secondary-color: var(--gris-600);
+  --bs-border-color: var(--gris-300);
+  --bs-link-color: var(--azul-medio);
+  --bs-link-hover-color: var(--azul-oscuro);
+}
+
+/* ---------- Base ---------- */
+body {
+  background-color: var(--gris-100);
+  color: var(--gris-900);
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-weight: 600;
+  color: var(--azul-oscuro);
+  letter-spacing: -0.01em;
+}
+
+/* Utilidad para ocultar por JS sin pisar las clases responsive de Bootstrap */
+.oculto {
+  display: none !important;
+}
+
+/* ---------- Navbar ---------- */
+.navbar {
+  background-color: var(--azul-oscuro);
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+
+  --bs-navbar-color: rgba(255, 255, 255, 0.72);
+  --bs-navbar-hover-color: var(--blanco);
+  --bs-navbar-active-color: var(--blanco);
+  --bs-navbar-brand-color: var(--blanco);
+  --bs-navbar-brand-hover-color: var(--blanco);
+}
+
+.navbar .navbar-brand {
+  color: var(--blanco);
+  font-weight: 600;
+}
+
+.navbar .nav-link {
+  color: var(--blanco);
+  opacity: 0.72;
+  padding: 0.25rem 0.125rem;
+  font-weight: 500;
+}
+
+.navbar .nav-link:hover,
+.navbar .nav-link:focus {
+  color: var(--blanco);
+  opacity: 1;
+}
+
+.navbar .nav-link.active {
+  color: var(--blanco);
+  opacity: 1;
+  font-weight: 600;
+  box-shadow: inset 0 -2px 0 var(--blanco);
+}
+
+.navbar .navbar-text {
+  color: var(--blanco);
+  opacity: 0.72;
+  font-size: 0.8125rem;
+}
+
+/* En móvil el nombre del usuario fijo pasa a su propia línea */
+@media (max-width: 575.98px) {
+  .navbar-text {
+    width: 100%;
+    text-align: right;
+  }
+}
+
+/* ---------- Cabecera de página y etiquetas ---------- */
+.page-header {
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--gris-300);
+}
+
+.eyebrow {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gris-600);
+}
+
+/* ---------- Cards ---------- */
+.card {
+  background-color: var(--blanco);
+  border: 1px solid var(--gris-300);
+  border-radius: 0.75rem;
+  box-shadow: 0 1px 2px rgba(15, 30, 61, 0.04);
+}
+
+.card-header {
+  background-color: var(--blanco);
+  border-bottom: 1px solid var(--gris-300);
+  padding: 0.875rem 1.25rem;
+}
+
+.card-body {
+  padding: 1.25rem;
+}
+
+@media (max-width: 575.98px) {
+  .card-header {
+    padding: 0.75rem 1rem;
+  }
+
+  .card-body {
+    padding: 1rem;
+  }
+}
+
+.card-opcion:hover {
+  border-color: var(--azul-medio);
+  box-shadow: 0 4px 12px rgba(15, 30, 61, 0.08);
+}
+
+/* ---------- Botones ---------- */
+.btn {
+  --bs-btn-font-size: 0.875rem;
+  --bs-btn-font-weight: 500;
+  --bs-btn-padding-y: 0.5rem;
+  --bs-btn-padding-x: 1rem;
+  --bs-btn-border-radius: 0.5rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.5rem;
+  white-space: nowrap;
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--azul-medio);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+.btn-primary {
+  --bs-btn-bg: var(--azul-oscuro);
+  --bs-btn-border-color: var(--azul-oscuro);
+  --bs-btn-hover-bg: var(--azul-medio);
+  --bs-btn-hover-border-color: var(--azul-medio);
+  --bs-btn-active-bg: var(--azul-medio);
+  --bs-btn-active-border-color: var(--azul-medio);
+  --bs-btn-disabled-bg: var(--azul-oscuro);
+  --bs-btn-disabled-border-color: var(--azul-oscuro);
+}
+
+.btn-outline-secondary {
+  --bs-btn-color: var(--gris-600);
+  --bs-btn-border-color: var(--gris-300);
+  --bs-btn-hover-bg: var(--gris-100);
+  --bs-btn-hover-color: var(--azul-oscuro);
+  --bs-btn-hover-border-color: var(--gris-600);
+  --bs-btn-active-bg: var(--gris-300);
+  --bs-btn-active-color: var(--azul-oscuro);
+  --bs-btn-active-border-color: var(--gris-600);
+}
+
+/* Acciones de tabla: mismo ancho para "Entregado" y "No entregado" */
+.btn-accion {
+  min-width: 8rem;
+}
+
+/* Acciones del detalle: mismo ancho en escritorio */
+.acciones-detalle .btn {
+  min-width: 9.5rem;
+}
+
+/* En móvil la acción principal ocupa todo el ancho */
+@media (max-width: 575.98px) {
+  .btn-principal {
+    width: 100%;
+  }
+}
+
+/* ---------- Formularios ---------- */
+.form-label {
+  color: var(--gris-600);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  margin-bottom: 0.375rem;
+}
+
+.form-control,
+.form-select {
+  min-height: 2.5rem;
+  background-color: var(--blanco);
+  border-color: var(--gris-300);
+  border-radius: 0.5rem;
+  font-size: 0.9375rem;
+}
+
+.form-control::placeholder {
+  color: var(--gris-600);
+  opacity: 0.6;
+}
+
+.form-control[readonly] {
+  background-color: var(--gris-100);
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--azul-medio);
+  box-shadow: 0 0 0 0.25rem rgba(30, 58, 110, 0.15);
+}
+
+.form-check-input {
+  border-color: var(--gris-300);
+}
+
+.form-check-input:checked {
+  background-color: var(--azul-oscuro);
+  border-color: var(--azul-oscuro);
+}
+
+.form-check-input:focus {
+  border-color: var(--azul-medio);
+  box-shadow: 0 0 0 0.25rem rgba(30, 58, 110, 0.15);
+}
+
+/* ---------- Tabs ---------- */
+.nav-tabs {
+  gap: 1.25rem;
+  border-bottom-color: var(--gris-300);
+}
+
+.nav-tabs .nav-item {
+  margin-bottom: -1px;
+}
+
+.nav-tabs .nav-link {
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  background: transparent;
+  color: var(--gris-600);
+  font-weight: 500;
+  padding: 0.625rem 0.125rem;
+}
+
+.nav-tabs .nav-link:hover {
+  color: var(--azul-oscuro);
+  border-bottom-color: var(--gris-300);
+}
+
+.nav-tabs .nav-link.active {
+  color: var(--azul-oscuro);
+  font-weight: 600;
+  background: transparent;
+  border-bottom-color: var(--azul-oscuro);
+}
+
+/* ---------- Tablas ---------- */
+.table {
+  --bs-table-bg: transparent;
+  --bs-table-color: var(--gris-900);
+  --bs-table-border-color: var(--gris-300);
+  margin-bottom: 0;
+}
+
+.table > thead th {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--gris-600);
+  border-bottom-width: 1px;
+  white-space: nowrap;
+}
+
+.table > tbody > tr > td {
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+}
+
+.table-hover > tbody > tr:hover > * {
+  --bs-table-bg-state: var(--gris-100);
+}
+
+.col-check {
+  width: 2.5rem;
+}
+
+/* ---------- Listas y metadatos ---------- */
+.meta {
+  display: grid;
+  gap: 0.25rem;
+  margin: 0;
+  font-size: 0.8125rem;
+}
+
+.meta > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.meta dt {
+  font-weight: 400;
+  color: var(--gris-600);
+}
+
+.meta dd {
+  margin: 0;
+  text-align: right;
+  color: var(--gris-900);
+}
+
+/* ---------- Estados vacíos ---------- */
+.estado-vacio {
+  color: var(--gris-600);
+  font-size: 0.875rem;
+  text-align: center;
+  padding: 1rem;
+  margin: 0;
+  border: 1px dashed var(--gris-300);
+  border-radius: 0.5rem;
+  background-color: var(--blanco);
+}
+
+/* ---------- Avisos de resultado ---------- */
+.aviso {
+  background-color: var(--blanco);
+  border: 1px solid var(--gris-300);
+  border-left: 3px solid var(--azul-oscuro);
+  border-radius: 0.5rem;
+  padding: 0.75rem 1rem;
+  font-size: 0.875rem;
+}
+
+/* ---------- Lista de resultados del buscador de clientes ---------- */
+.list-group-item {
+  background-color: var(--blanco);
+  border-color: var(--gris-300);
+  padding: 0.625rem 0.875rem;
+}
+
+.list-group-item-action:hover {
+  background-color: var(--gris-100);
+  color: var(--gris-900);
+}
+
+.list-group-item.active {
+  background-color: var(--azul-oscuro);
+  border-color: var(--azul-oscuro);
+  color: var(--blanco);
+}
+
+.list-group-item.active .texto-vacio {
+  color: var(--gris-300);
+}
+
+/* ---------- Modales y toasts ---------- */
+.modal-content {
+  background-color: var(--blanco);
+  border: 1px solid var(--gris-300);
+  border-radius: 0.75rem;
+}
+
+.modal-header,
+.modal-footer {
+  border-color: var(--gris-300);
+  padding: 1rem 1.25rem;
+}
+
+.modal-body {
+  padding: 1.25rem;
+}
+
+.modal-footer {
+  gap: 0.5rem;
+}
+
+.modal-footer .btn {
+  min-width: 8.5rem;
+}
+
+@media (max-width: 575.98px) {
+  .modal-footer {
+    flex-direction: column-reverse;
+  }
+
+  .modal-footer .btn {
+    width: 100%;
+  }
+}
+
+/* Avisos: badge minimalista abajo al centro, con transición suave */
+.toast-container {
+  position: fixed;
+  left: 50%;
+  bottom: 0;
+  z-index: 1090;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  width: max-content;
+  max-width: 100%;
+  padding: 1rem;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.aviso-toast {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  max-width: 100%;
+  padding: 0.375rem 0.5rem 0.375rem 0.75rem;
+  border: 1px solid var(--gris-300);
+  border-radius: 999px;
+  background-color: var(--blanco);
+  color: var(--gris-900);
+  font-size: 0.8125rem;
+  line-height: 1.35;
+  box-shadow: 0 0.375rem 1rem rgba(15, 30, 61, 0.14);
+  opacity: 0;
+  transform: translateY(0.75rem) scale(0.98);
+  transition:
+    opacity 0.22s ease,
+    transform 0.22s ease;
+  pointer-events: auto;
+}
+
+.aviso-toast.visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.aviso-toast-punto {
+  flex: 0 0 auto;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background-color: var(--gris-600);
+}
+
+.aviso-toast-texto {
+  max-width: min(24rem, calc(100vw - 5.5rem));
+}
+
+.aviso-toast-cerrar {
+  flex: 0 0 auto;
+  padding: 0 0.25rem;
+  border: 0;
+  background: none;
+  color: var(--gris-600);
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.aviso-toast-cerrar:hover,
+.aviso-toast-cerrar:focus-visible {
+  color: var(--gris-900);
+}
+
+.aviso-toast-success .aviso-toast-punto {
+  background-color: #198754;
+}
+
+.aviso-toast-danger .aviso-toast-punto {
+  background-color: #dc3545;
+}
+
+.aviso-toast-secondary .aviso-toast-punto {
+  background-color: var(--gris-600);
+}
+
+/* ---------- Texto secundario ---------- */
+.texto-vacio {
+  color: var(--gris-600);
+}

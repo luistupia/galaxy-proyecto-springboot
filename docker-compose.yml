@@ -1,3 +1,5 @@
+name: api-operaciones
+
 services:
   postgres-gestion-envios:
     container_name: postgres-gestion-envios
@@ -10,7 +12,7 @@ services:
       POSTGRES_PASSWORD: Abcd.123
     volumes:
       - postgres-data:/var/lib/postgresql
-      - ../../01_database:/docker-entrypoint-initdb.d:ro
+      - ./01_database:/docker-entrypoint-initdb.d:ro
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U postgres -d db_gestion_envios"]
       interval: 5s
@@ -20,7 +22,7 @@ services:
 
   api-gestion-envios:
     container_name: api-gestion-envios
-    build: .
+    build: ./02_backend/api-operaciones
     image: api-gestion-envios:1.0
     ports:
       - "8081:8081"
@@ -34,6 +36,18 @@ services:
     depends_on:
       postgres-gestion-envios:
         condition: service_healthy
+    restart: unless-stopped
+
+  front-gestion-envios:
+    container_name: front-gestion-envios
+    build: ./04_front
+    image: front-gestion-envios:1.0
+    ports:
+      - "3000:3000"
+    environment:
+      PORT: "3000"
+    depends_on:
+      - api-gestion-envios
     restart: unless-stopped
 
 volumes:

@@ -1,6 +1,7 @@
 package com.gestionenvios.operaciones.despacho.application.service;
 
 import com.gestionenvios.operaciones.despacho.application.event.EnvioEntregado;
+import com.gestionenvios.operaciones.despacho.application.model.ManifiestoListado;
 import com.gestionenvios.operaciones.despacho.application.port.in.RepartoUseCase;
 import com.gestionenvios.operaciones.despacho.application.port.out.ConsultarRepartidorDespachoPort;
 import com.gestionenvios.operaciones.despacho.application.port.out.ManifiestoRepositoryPort;
@@ -22,6 +23,7 @@ import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.List;
 import java.util.UUID;
 
 @Slf4j
@@ -203,5 +205,14 @@ public class RepartoService implements RepartoUseCase {
         }
 
         return envio;
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<ManifiestoListado> listarManifiestosPendientes(UUID repartidorId) {
+
+        return manifiestoRepositoryPort.listarManifiestosPorRepartidorYEstado(
+                repartidorId,
+                EstadoManifiesto.PREPARADO);
     }
 }

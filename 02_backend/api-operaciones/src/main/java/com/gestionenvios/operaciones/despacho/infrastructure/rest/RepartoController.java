@@ -3,6 +3,7 @@ package com.gestionenvios.operaciones.despacho.infrastructure.rest;
 import com.gestionenvios.operaciones.despacho.application.port.in.RepartoUseCase;
 import com.gestionenvios.operaciones.despacho.infrastructure.rest.dto.CerrarManifiestoRequest;
 import com.gestionenvios.operaciones.despacho.infrastructure.rest.dto.IniciarRepartoRequest;
+import com.gestionenvios.operaciones.despacho.infrastructure.rest.dto.ManifiestoListadoResponse;
 import com.gestionenvios.operaciones.despacho.infrastructure.rest.dto.ManifiestoResponse;
 import com.gestionenvios.operaciones.despacho.infrastructure.rest.dto.RegistrarEntregaRequest;
 import com.gestionenvios.operaciones.despacho.infrastructure.rest.dto.RegistrarNoEntregaRequest;
@@ -22,6 +23,7 @@ import org.springframework.http.ProblemDetail;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
 import java.util.UUID;
 
 @Tag(name = "Reparto", description = "Gestión de salidas y entregas")
@@ -129,5 +131,27 @@ public class RepartoController {
                         HttpStatus.OK.value(),
                         "Manifiesto cerrado correctamente",
                         manifiestoRestMapper.toResponse(manifiesto)));
+    }
+
+
+    @Operation(summary = "Listar manifiestos pendientes", description = "Lista los manifiestos en estado PREPARADO del repartidor.")
+    @ApiResponses({
+            @ApiResponse(responseCode = "200", description = "Lista de manifiestos pendientes"),
+            @ApiResponse(responseCode = "400", description = "Parámetros inválidos", content = @Content(mediaType = "application/problem+json", schema = @Schema(implementation = ProblemDetail.class)))
+    })
+    @GetMapping("/pendientes")
+    public ResponseEntity<BaseResult<List<ManifiestoListadoResponse>>> listarManifiestosPendientes(
+            @Parameter(description = "ID del repartidor") @RequestParam("repartidorId") UUID repartidorId) {
+
+        var manifiestos = repartoUseCase.listarManifiestosPendientes(repartidorId)
+                .stream()
+                .map(manifiestoRestMapper::toResponse)
+                .toList();
+
+        return ResponseEntity.ok(
+                new BaseResult<>(
+                        HttpStatus.OK.value(),
+                        manifiestos.size() > 0 ? "Manifiestos pendientes listados correctamente" : "No hay manifiestos pendientes",
+                        manifiestos));
     }
 }
